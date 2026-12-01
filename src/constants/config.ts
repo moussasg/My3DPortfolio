@@ -67,7 +67,7 @@ export const config: TConfig = {
   hero: {
     name: "Moussa Souag",
     role: "QA Automation Engineer · Playwright | TypeScript | JavaScript",
-    claim: "2 years testing at the UAE's #1 digital storytelling media company, which reached 6 billion views in its first year.",
+    claim: "2 years testing at the first digital-native storytelling hub in MENA, which reached 6 billion views in its first year.",
     /** My own result, shown under the press badge. */
     result: "5,000+ verified defects across web, mobile & TV",
     // Press article behind the claim (6 billion views in year one).
