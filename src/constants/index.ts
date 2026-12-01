@@ -121,10 +121,10 @@ const skillGroups: TSkillGroup[] = [
 const experiences: TExperience[] = [
   {
     title: "QA Engineer (Manual + Automation)",
-    companyName: "Blinx — UAE",
+    companyName: "Blinx — UAE (#1 digital storytelling media company)",
     icon: Blinx,
     iconBg: "#383E56",
-    date: "Apr 2025 - Present",
+    date: "Apr 2025 - Nov 2026",
     points: [
       "Reported, tracked and verified fixes for 5,000+ defects across web, mobile and TV applications of a media platform that crossed 6 billion views in its first year.",
       "Designed and executed test cases for every release, covering functional, regression, smoke and exploratory testing.",
@@ -160,12 +160,12 @@ const experiences: TExperience[] = [
   },
   {
     title: "Data Quality Assurance",
-    companyName: "Well Test Operations (Oil & Gas) — Algeria",
+    companyName: " the world's second-largest oilfield services company (Oil & Gas) — Algeria",
     icon: Halliburton,
     iconBg: "#E6DEDD",
     date: "Feb 2023 - Aug 2023",
     points: [
-      "Performed operational data validation, accuracy checks and quality control on-site for a major US multinational petroleum company.",
+      "Performed operational data validation, accuracy checks and quality control on-site for the world's second-largest oilfield services company in the world.",
     ],
     link: "https://www.halliburton.com/",
   },
@@ -188,6 +188,7 @@ const certifications: TEducation[] = [
   { title: "Build Your First End-to-End Test with Playwright", place: "Microsoft" },
   { title: "Full-Stack Development with React & Next.js 14", place: "Udemy", detail: "40.5 hours" },
   { title: "JavaScript and Data Structures", place: "freeCodeCamp", detail: "300 hours" },
+  { title: "One Million Prompters (Prompt Engineering for AI) — Dubai Future Foundation", place: "omp.dub.ai" },
 ];
 
 const languages = [

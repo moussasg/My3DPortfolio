@@ -58,7 +58,7 @@ type TConfig = {
 
 export const config: TConfig = {
   html: {
-    title: "Moussa Souag | Junior QA Automation Engineer",
+    title: "Moussa Souag |  QA Automation Engineer",
     fullName: "Moussa Souag",
     email: "moussaswag5@gmail.com",
     cvUrl: "/Moussa_Souag_Junior_QA_Automation_CV.pdf",
@@ -66,8 +66,8 @@ export const config: TConfig = {
   // Kept in line with the CV (Moussa_Souag_Junior_QA_Automation_CV.pdf).
   hero: {
     name: "Moussa Souag",
-    role: "Junior QA Automation Engineer · Playwright | TypeScript | JavaScript",
-    claim: "1.5+ years testing a media platform with 6 billion views in its first year",
+    role: "QA Automation Engineer · Playwright | TypeScript | JavaScript",
+    claim: "2 years testing at the UAE's #1 digital storytelling media company, which reached 6 billion views in its first year.",
     /** My own result, shown under the press badge. */
     result: "5,000+ verified defects across web, mobile & TV",
     // Press article behind the claim (6 billion views in year one).
@@ -101,7 +101,7 @@ export const config: TConfig = {
     about: {
       p: "Introduction", //
       h2: "Overview.",
-      content: "QA Engineer with 1.5+ years of hands-on testing experience on a high-traffic media platform (6 billion views in its first year) across web, mobile and TV, reporting 5,000+ verified defects. Strong JavaScript/TypeScript foundation from front-end development (React, Next.js) and a 6-month full-stack JavaScript bootcamp. I build Playwright (TypeScript) test suites with the Page Object Model, API tests, multi-browser execution and automated GitHub Actions CI/CD workflows, with a focus on stable locators, flaky-test resolution and clear test reporting. Seeking a Junior QA Automation Engineer role.",
+      content: "QA Engineer with ~ 2 years of hands-on testing experience on a high-traffic media platform (6 billion views in its first year) across web, mobile and TV, reporting 5,000+ verified defects. Strong JavaScript/TypeScript foundation from front-end development (React, Next.js) and a 6-month full-stack JavaScript bootcamp. I build Playwright (TypeScript) test suites with the Page Object Model, API tests, multi-browser execution and automated GitHub Actions CI/CD workflows, with a focus on stable locators, flaky-test resolution and clear test reporting. Seeking QA Automation Engineer role.",
     },
     experience: {
       p: "What I have done so far",
