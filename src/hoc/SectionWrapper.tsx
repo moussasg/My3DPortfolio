@@ -1,6 +1,7 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 import { styles } from "../constants/styles";
+import { sectionReveal } from "../utils/motion";
 
 interface Props {
   Component: React.ElementType;
@@ -12,12 +13,11 @@ const SectionWrapper = (
   idName: Props["idName"]
 ) =>
   function HOC() {
-    // Visitors who ask their OS to reduce motion see the content right away, without a fade-in.
-    const reduceMotion = useReducedMotion();
     return (
       <motion.section
-        initial={reduceMotion ? "show" : "hidden"}
+        initial="hidden"
         whileInView="show"
+        variants={sectionReveal}
         // Start the entrance animation once the section's top is 10% into the screen.
         // (A share of the section, like the old `amount: 0.25`, can never be on screen
         // for very tall sections on phones, which left their content stuck out of place.)

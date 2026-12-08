@@ -3,6 +3,7 @@ import { ArrowUpRight, BadgeCheck, Hand, MapPin, Rotate3d } from "lucide-react";
 import { useEffect, useState } from "react";
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
+import { sectionReveal } from "../../utils/motion";
 import { ComputersCanvas } from "../canvas";
 
 /** True when the browser can draw the 3D model (the hint would be misleading otherwise). */
@@ -36,7 +37,10 @@ const Hero = () => {
       </div>
 
       {/* z-10 keeps the text above the 3D scene; pointer-events-none still lets visitors drag the model behind it. */}
-      <div
+      <motion.div
+        initial="hidden"
+        animate="show"
+        variants={sectionReveal}
         className={`pointer-events-none relative z-10 mx-auto flex max-w-7xl flex-row items-start gap-5 pb-64 pt-[88px] xs:pb-44 sm:pt-[120px] ${styles.paddingX}`}
       >
         <div className="mt-5 flex flex-col items-center justify-center">
@@ -100,7 +104,7 @@ const Hero = () => {
             </a>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* "Drag to rotate" hint next to the 3D model (screens where the model is shown). */}
       {showRotationHint && (

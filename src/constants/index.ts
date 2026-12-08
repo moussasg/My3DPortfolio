@@ -9,6 +9,7 @@ import type {
   TEducation,
 } from "../types";
 import portfolioTestReport from "../assets/portfolio-test-report.png";
+import qaAutomated from "../assets/qa-automated.jpeg";
 
 import {
   mobile,
@@ -200,13 +201,31 @@ const languages = [
 
 const qaProjects: TQAProject[] = [
   {
+    title: "Blinx.com – Automated QA with Playwright (private company project)",
+    description:
+      "Designed and developed an automated QA framework with Playwright and TypeScript for Blinx.com, a Next.js media platform. Covered desktop and mobile cross-browser testing, API reliability, responsive interactions, CI integration, and maintainable Page Object Model infrastructure. Custom fixtures and HTTP 200 API payload checks validated navigation and responsive UI, reducing manual regression work by 40%.",
+    url: "https://blinx.com",
+    image: qaAutomated,
+    imageAlt: "Illustration of Playwright QA automation with cross-browser test results",
+    tags: ["Playwright", "TypeScript", "Next.js", "API Testing", "CI", "Page Object Model"],
+  },
+  {
     title: "Portfolio Test Suite",
     description:
-      "Automated tests for this website: E2E, cross-browser, iOS and Android phones, API and accessibility checks in GitHub Actions. Found and fixed 16 real bugs.",
+      "Developed Playwright end-to-end tests for critical user journeys: navigation, contact form validation, and responsive layout. • Ran the suite across 4 desktop browsers and 6 emulated phones. • Added an axe-core WCAG 2.1 AA accessibility scan. • Generated screenshots and reports for failure diagnostics.",
     url: "https://github.com/moussasg/My3DPortfolio",
     image: portfolioTestReport,
     imageAlt: "Playwright test report of this website",
-    tags: ["Playwright", "axe-core", "GitHub Actions", "Bug Reports"],
+    tags: [
+      "Playwright",
+      "TypeScript",
+      "Cross-Browser Testing",
+      "Mobile Testing",
+      "axe-core WCAG 2.1 AA",
+      "GitHub Actions",
+      "HTML Test Reports",
+      "Failure Screenshots",
+    ],
   },
 ];
 

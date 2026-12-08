@@ -1,10 +1,19 @@
+import { motion } from "framer-motion";
 import { skillGroups, technologies } from "../../constants";
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
+import { sectionReveal } from "../../utils/motion";
 
 export const Tech = () => {
   return (
-    <section id="skills" className="sm:px-16 px-2 sm:py-16 py-10 relative z-0 mx-auto max-w-7xl">
+    <motion.section
+      id="skills"
+      initial="hidden"
+      whileInView="show"
+      variants={sectionReveal}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -10% 0px" }}
+      className="sm:px-16 px-2 sm:py-16 py-10 relative z-0 mx-auto max-w-7xl"
+    >
       <h2 className={`${styles.sectionHeadText}`}>{config.sections.skills.h2}</h2>
       <br />
       <div className="flex flex-row flex-wrap justify-center gap-10">
@@ -25,6 +34,6 @@ export const Tech = () => {
           </div>
         ))}
       </dl>
-    </section>
+    </motion.section>
   );
 };
