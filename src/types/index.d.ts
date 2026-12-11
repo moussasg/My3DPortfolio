@@ -21,6 +21,10 @@ export type TProject = {
     color: string;
   }[];
   image: string;
+  /** A full-page capture of the site: the card scrolls through it like a live preview. */
+  preview?: string;
+  /** A short screen recording of the site, played muted and looping on the card. */
+  video?: string;
   url: string;
 } & Required<Pick<TCommonProps, "name">>;
 
@@ -37,7 +41,26 @@ interface TNavLink {
   }[];
 }
 
-export type TService = Required<Omit<TCommonProps, "name">>;
+/** A role card in the Overview section. */
+export type TService = {
+  title: string;
+  /** One line on what I do in this role. */
+  description: string;
+  /** Key tools, shown as chips. */
+  stack: string[];
+  /** Tailwind gradient classes for the card's glowing border. */
+  accent: string;
+  icon: "automation" | "testing" | "frontend" | "seo";
+  /** The project group this role links to, for example "#projects-seo". */
+  projects: string;
+};
+
+/** A count-up number in the Overview section. */
+export type TStat = {
+  value: number;
+  suffix: string;
+  label: string;
+};
 
 export type TMotion = {
   direction: "up" | "down" | "left" | "right" | "";
@@ -57,11 +80,24 @@ export type TEducation = {
   detail?: string;
 };
 
+/** An animated preview drawn in code on a QA / SEO project card. */
+export type TDemo =
+  | { kind: "tests"; command: string; tests: string[] }
+  | { kind: "apply" }
+  | { kind: "seo" };
+
 export type TQAProject = {
+  /** Badge on the picture, for example "QA AUTOMATION". */
+  category: string;
   title: string;
   description: string;
-  url: string;
+  /** Leave out for a private project: the card then shows `privateNote` instead of linking anywhere. */
+  url?: string;
+  /** Why the project is not public (shown on hover / tap). */
+  privateNote?: string;
   image: string;
   imageAlt: string;
+  /** Plays an animated preview in place of the picture. */
+  demo?: TDemo;
   tags: string[];
 };

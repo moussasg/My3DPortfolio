@@ -22,6 +22,31 @@ test.describe('Navigation', () => {
     }
   });
 
+  test('"View Projects" jumps to the projects of the role picked for the CV', async ({ portfolio, page }) => {
+    const roles = [
+      { role: 'SEO', link: 'View SEO Projects', group: '#projects-seo' },
+      { role: 'Frontend', link: 'View Front-End Projects', group: '#projects-frontend' },
+      { role: 'QA Automation', link: 'View QA Projects', group: '#projects-qa' },
+    ];
+    for (const { role, link, group } of roles) {
+      await portfolio.goto();
+      await portfolio.cvRoleChip(role).click();
+      await page.getByRole('link', { name: link, exact: true }).click();
+      await expect(page.locator(group)).toBeInViewport();
+    }
+  });
+
+  test('each role card links to its projects', async ({ portfolio, page }) => {
+    for (const { card, group } of [
+      { card: 'SEO', group: '#projects-seo' },
+      { card: 'Front-End Development', group: '#projects-frontend' },
+    ]) {
+      await portfolio.goto();
+      await page.getByRole('link', { name: `View ${card} projects` }).click();
+      await expect(page.locator(group)).toBeInViewport();
+    }
+  });
+
   test('hamburger menu opens and its links work', async ({ portfolio, page, isMobile }) => {
     test.skip(!isMobile, 'Only phones have the hamburger menu');
 

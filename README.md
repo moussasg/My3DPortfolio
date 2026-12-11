@@ -2,8 +2,8 @@
 
 [![Playwright Tests](https://github.com/moussasg/My3DPortfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/moussasg/My3DPortfolio/actions/workflows/playwright.yml)
 
-**Moussa Souag, Junior QA Automation Engineer** (Playwright · TypeScript · JavaScript)
-🌐 [Live site](https://moussasg.vercel.app/) · 📄 [CV](https://moussasg.vercel.app/Moussa_Souag_Junior_QA_Automation_CV.pdf) · 💼 [LinkedIn](https://www.linkedin.com/in/moussasouag) · 🐞 [Bug reports](docs/BUG_REPORTS.md)
+**Moussa Souag, Software Engineer** · 3 years in software (QA Automation · Frontend · SEO)
+🌐 [Live site](https://moussasg.vercel.app/) · 📄 [CV](https://moussasg.vercel.app/Software_Engineer_CV.pdf) · 💼 [LinkedIn](https://www.linkedin.com/in/moussasouag) · 🐞 [Bug reports](docs/BUG_REPORTS.md)
 
 This repository contains my portfolio website **and a Playwright test suite** (TypeScript) that checks it on desktop browsers and on iOS and Android phones. GitHub Actions runs the tests automatically.
 
@@ -169,7 +169,7 @@ Live website: https://moussasg.vercel.app/
 
 ## 👨‍💻 About Me
 
-I'm Moussa, a **Junior QA Automation Engineer** looking for my next role (remote worldwide & on-site: UAE, GCC). I have:
+I'm Moussa, a **Software Engineer** (QA automation, frontend, SEO) looking for my next role (remote worldwide & on-site: UAE, GCC). I have:
 
 - **1.5+ years of hands-on QA** on a media platform with 6 billion views in its first year: 5,000+ verified defects across web, mobile and TV
 - **Test automation** with Playwright and TypeScript: Page Object Model, API tests, multi-browser runs and GitHub Actions CI/CD
@@ -178,7 +178,7 @@ I'm Moussa, a **Junior QA Automation Engineer** looking for my next role (remote
 ## 📫 Connect With Me
 
 - **Portfolio:** https://moussasg.vercel.app/
-- **CV:** https://moussasg.vercel.app/Moussa_Souag_Junior_QA_Automation_CV.pdf
+- **CVs:** [Software Engineer](https://moussasg.vercel.app/Software_Engineer_CV.pdf) · [QA Automation](https://moussasg.vercel.app/QA_Automation_CV.pdf) · [Frontend](https://moussasg.vercel.app/Frontend_Developer_CV.pdf) · [SEO](https://moussasg.vercel.app/SEO_Specialist_CV.pdf)
 - **GitHub:** https://github.com/moussasg
 - **LinkedIn:** https://www.linkedin.com/in/moussasouag
 

@@ -11,7 +11,7 @@ export class PortfolioPage {
 
   // Hero (first screen)
   readonly heroHeading: Locator;
-  readonly downloadCvButton: Locator;
+  readonly downloadCvButton: Locator; // one button; its CV depends on the role picked above it
   readonly pressSourceLink: Locator; // "Verified by Campaign Middle East" link after the 6 billion views claim
 
   // Navigation
@@ -25,7 +25,9 @@ export class PortfolioPage {
   readonly sendButton: Locator;
   readonly successMessage: Locator;
   readonly errorMessage: Locator;
-  readonly openEmailAppLink: Locator; // link shown after "Send": opens the visitor's email app
+  readonly openEmailAppLink: Locator; // shown after "Send" when no email service is set up: opens the visitor's email app
+  readonly messageSentHeading: Locator; // the back of the contact card, after it flips over
+  readonly writeAnotherButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -43,7 +45,19 @@ export class PortfolioPage {
     this.sendButton = page.getByRole('button', { name: 'Send' });
     this.successMessage = page.getByRole('status');
     this.errorMessage = page.getByRole('alert');
-    this.openEmailAppLink = page.getByRole('link', { name: 'Click here to send it from your email app' });
+    this.openEmailAppLink = page.getByRole('link', { name: 'Open my email app' });
+    this.messageSentHeading = page.getByRole('heading', { name: /Message sent!|Almost there!/ });
+    this.writeAnotherButton = page.getByRole('button', { name: 'Write another message' });
+  }
+
+  /** The radio button behind a role chip in the CV picker, for example "SEO". */
+  cvRole(name: string): Locator {
+    return this.page.getByRole('radio', { name, exact: true });
+  }
+
+  /** The visible chip (the radio's label) that a visitor clicks. */
+  cvRoleChip(name: string): Locator {
+    return this.page.locator('label').filter({ has: this.cvRole(name) });
   }
 
   async goto() {

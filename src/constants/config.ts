@@ -9,17 +9,32 @@ type Tskils = {
   h2:string;
 };
 
+export type TCv = {
+  id: string;
+  /** Label on the role chip. */
+  label: string;
+  /** Shorter label for phones, so the four chips fit on one row. */
+  short: string;
+  /** Full role name, used in the download link's accessible name. */
+  role: string;
+  url: string;
+  /** Where "View Projects" goes for this role (a project group in the Projects section). */
+  projects: { href: string; label: string };
+};
+
 type TConfig = {
   html: {
     title: string;
     fullName: string;
     email: string;
-    /** Public path of the CV PDF (served from the /public folder). */
-    cvUrl: string;
   };
+  /** One CV per role (PDFs in the /public folder). The first one is selected by default. */
+  cvs: TCv[];
   hero: {
     name: string;
     role: string;
+    /** Big number shown on the first screen. */
+    experience: { value: number; label: string };
     /** The press badge sits right under this claim, to prove it. */
     claim: string;
     result: string;
@@ -58,18 +73,24 @@ type TConfig = {
 
 export const config: TConfig = {
   html: {
-    title: "Moussa Souag |  QA Automation Engineer",
+    title: "Moussa Souag | Software Engineer",
     fullName: "Moussa Souag",
     email: "moussaswag5@gmail.com",
-    cvUrl: "/Moussa_Souag_Junior_QA_Automation_CV.pdf",
   },
-  // Kept in line with the CV (Moussa_Souag_Junior_QA_Automation_CV.pdf).
+  cvs: [
+    { id: "software", label: "Software Engineer", short: "Software", role: "Software Engineer", url: "/Software_Engineer_CV.pdf", projects: { href: "#projects", label: "View Projects" } },
+    { id: "qa", label: "QA Automation", short: "QA", role: "QA Automation Engineer", url: "/QA_Automation_CV.pdf", projects: { href: "#projects-qa", label: "View QA Projects" } },
+    { id: "frontend", label: "Frontend", short: "Frontend", role: "Frontend Developer", url: "/Frontend_Developer_CV.pdf", projects: { href: "#projects-frontend", label: "View Front-End Projects" } },
+    { id: "seo", label: "SEO", short: "SEO", role: "SEO Specialist", url: "/SEO_Specialist_CV.pdf", projects: { href: "#projects-seo", label: "View SEO Projects" } },
+  ],
+  // Kept in line with the CVs in /public.
   hero: {
     name: "Moussa Souag",
-    role: "QA Automation Engineer · Playwright | TypeScript | JavaScript",
-    claim: "2 years testing at the first digital-native storytelling hub in MENA, which reached 6 billion views in its first year.",
+    role: "Software Engineer",
+    experience: { value: 3, label: "Years in Software" },
+    claim: "Almost 2 years at MENA's first digital-native storytelling hub: 6 billion views in its first year.",
     /** My own result, shown under the press badge. */
-    result: "5,000+ verified defects across web, mobile & TV",
+    result: "5,000+ defects verified across web, mobile & TV",
     // Press article behind the claim (6 billion views in year one).
     pressSource: {
       publisher: "Campaign Middle East",
@@ -101,7 +122,7 @@ export const config: TConfig = {
     about: {
       p: "Introduction", //
       h2: "Overview.",
-      content: "QA Engineer with ~ 2 years of hands-on testing experience on a high-traffic media platform (6 billion views in its first year) across web, mobile and TV, reporting 5,000+ verified defects. Strong JavaScript/TypeScript foundation from front-end development (React, Next.js) and a 6-month full-stack JavaScript bootcamp. I build Playwright (TypeScript) test suites with the Page Object Model, API tests, multi-browser execution and automated GitHub Actions CI/CD workflows, with a focus on stable locators, flaky-test resolution and clear test reporting. Seeking QA Automation Engineer role.",
+      content: "Software Engineer with 3 years in software across QA automation, frontend development and SEO, including almost 2 years at Blinx (6 billion views in its first year) building Playwright (TypeScript) frameworks with the Page Object Model and GitHub Actions CI, and reporting 5,000+ verified defects across web, mobile and TV. I build React and Next.js interfaces, backed by a 6-month full-stack JavaScript bootcamp, and created an AI-powered SEO script that pushed 20,000+ metadata entries live.",
     },
     experience: {
       p: "What I have done so far",

@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 
@@ -8,8 +8,16 @@ import WhenVisible from "./WhenVisible";
 
 const Earth = () => {
   const earth = useGLTF("./earth_hologram/scene.gltf");
+  // Keep only the globe and its rings: the model's "holo room" walls showed as a black box on the page.
+  useMemo(() => {
+    earth.scene.traverse((node) => {
+      // three.js turns spaces in names into underscores ("holo room" → "holo_room").
+      if (/holo[ _]?room|boards/i.test(node.name)) node.visible = false;
+    });
+  }, [earth.scene]);
   return (
-    <primitive object={earth.scene} scale={2.5} position-y={0} rotation-y={0} />
+    // Smaller now that the room is gone, so the rings fit inside the canvas instead of being cut off.
+    <primitive object={earth.scene} scale={1.7} position-y={0.4} rotation-y={0} />
   );
 };
 

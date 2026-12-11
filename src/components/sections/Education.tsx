@@ -5,7 +5,7 @@ import { TEducation } from "../../types";
 import { Header } from "../atoms/Header";
 
 const EntryList = ({ heading, entries }: { heading: string; entries: TEducation[] }) => (
-  <div className="bg-tertiary rounded-2xl p-6">
+  <div className="bg-tertiary rounded-2xl border border-white/10 p-6">
     <h3 className="mb-4 text-[20px] font-bold text-white">{heading}</h3>
     <ul className="space-y-4">
       {entries.map((entry) => (
@@ -31,7 +31,7 @@ const Education = () => {
         <EntryList heading="Certifications" entries={certifications} />
       </div>
 
-      <div className="bg-tertiary mt-6 rounded-2xl p-6">
+      <div className="bg-tertiary mt-6 rounded-2xl border border-white/10 p-6">
         <h3 className="mb-4 text-[20px] font-bold text-white">Languages</h3>
         <ul className="flex flex-wrap gap-3">
           {languages.map(({ name, level }) => (

@@ -1,6 +1,4 @@
 import { BrowserRouter } from "react-router-dom"; //
-import 'animate.css';
-import confetti from "canvas-confetti";
 import { ArrowUp } from "lucide-react";
 import ReactGA from "react-ga" // this is for google analytics
 import { inject } from '@vercel/analytics'; 
@@ -11,20 +9,20 @@ import {
   Hero,
   Navbar,
   Works,
-  StarsCanvas,
 } from "./components";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { config } from "./constants/config";
 import { Tech } from "./components/sections/Tech";
 import Education from "./components/sections/Education";
 import SectionDivider from "./components/atoms/SectionDivider";
+import { ScrollBackground, ScrollProgress } from "./components/layout/ScrollEffects";
+import { DESKTOP_3D_QUERY, useMediaQuery } from "./utils/useMediaQuery";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-setTimeout(() => {
-  confetti({ disableForReducedMotion: true });
-}, 1000);
+// The stars behind Contact are at the bottom of the page: their code loads on its own.
+const StarsCanvas = lazy(() => import("./components/canvas/Stars"));
 
 /** The "To Top" button appears once the visitor has scrolled this far (px). */
 const SCROLL_TOP_THRESHOLD = 800;
@@ -32,6 +30,7 @@ const SCROLL_TOP_THRESHOLD = 800;
 const App = () => {
   const tracking_id = "G-X5S7FXJPC0";
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const show3D = useMediaQuery(DESKTOP_3D_QUERY);
   useEffect(() => {
     ReactGA.initialize(tracking_id)
     ReactGA.pageview(window.location.pathname + window.location.search); // this is for google analytics
@@ -52,6 +51,9 @@ const App = () => {
       {/* Visitors who ask their OS to reduce motion get no sliding, bouncing or looping animations. */}
       <MotionConfig reducedMotion="user">
       <div className="bg-primary relative z-0">
+      <ScrollProgress />
+      {/* 3D shapes behind every section; the camera travels through them as the page scrolls. */}
+      <ScrollBackground />
       {showScrollTop && (
         <button
           type="button"
@@ -75,7 +77,11 @@ const App = () => {
         <Education />
         <div className="relative z-0">
           <Contact />
-          <StarsCanvas />
+          {show3D && (
+            <Suspense fallback={null}>
+              <StarsCanvas />
+            </Suspense>
+          )}
         </div>
       </div>
       </MotionConfig>

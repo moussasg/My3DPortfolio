@@ -1,139 +1,158 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, BadgeCheck, Hand, MapPin, Rotate3d } from "lucide-react";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
+import { lazy, Suspense, useRef } from "react";
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
 import { sectionReveal } from "../../utils/motion";
-import { ComputersCanvas } from "../canvas";
+import CvPicker from "../atoms/CvPicker";
+import { useMediaQuery } from "../../utils/useMediaQuery";
 
-/** True when the browser can draw the 3D model (the hint would be misleading otherwise). */
-const supportsWebGL = () => {
-  try {
-    const gl = document.createElement("canvas").getContext("webgl");
-    gl?.getExtension("WEBGL_lose_context")?.loseContext(); // free the test context right away
-    return gl !== null;
-  } catch {
-    return false;
-  }
-};
+// three.js and the 3D logo load after the text, so the first screen shows up immediately.
+const HeroMarkCanvas = lazy(() => import("../canvas/HeroMark"));
+
+/** Wide screens only: there the logo has its own column beside the text (tablets and phones keep the hero light). */
+const HERO_3D_QUERY = "(min-width: 1024px)";
+
+/** "3 Years in Software": a big number in a ring of light that turns slowly. */
+const ExperienceBadge = () => (
+  <div className="relative inline-flex self-start rounded-2xl p-[2px]">
+    <span
+      aria-hidden="true"
+      className="absolute inset-0 overflow-hidden rounded-2xl"
+    >
+      <span className="absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#915eff,#22d3ee,#ec4899,#915eff)] animate-spin-slow" />
+    </span>
+    <span className="sr-only">
+      {config.hero.experience.value} {config.hero.experience.label}
+    </span>
+    <span aria-hidden="true" className="relative flex items-center gap-2.5 rounded-[14px] bg-primary px-3 py-1.5">
+      <span className="bg-gradient-to-br from-white to-[#c4b5fd] bg-clip-text text-[28px] font-black leading-none text-transparent sm:text-[32px]">
+        {config.hero.experience.value}
+      </span>
+      <span className="flex flex-col text-[10px] font-bold uppercase leading-tight tracking-[0.18em] text-white sm:text-[11px]">
+        {config.hero.experience.label.split(" ").slice(0, 1).join(" ")}
+        <span className="text-[#22d3ee]">{config.hero.experience.label.split(" ").slice(1).join(" ")}</span>
+      </span>
+    </span>
+  </div>
+);
+
+// "…hub: 6 billion views in its first year.": on desktop the second half stays on one line with the press link.
+const claimSplit = config.hero.claim.indexOf(": ") + 1;
+const claimStart = config.hero.claim.slice(0, claimSplit);
+const claimEnd = config.hero.claim.slice(claimSplit).trim();
+
+/** "Verified by Campaign Middle East": the press article behind the 6 billion views claim. */
+const PressLink = ({ className = "" }: { className?: string }) => (
+  <a
+    href={config.hero.pressSource.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`group pointer-events-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#915eff]/40 bg-[#915eff]/10 py-0.5 pl-0.5 pr-2.5 leading-none text-white transition hover:border-[#915eff] hover:bg-[#915eff]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2 sm:py-1 sm:pl-1 sm:pr-3 sm:backdrop-blur-sm ${className}`}
+  >
+    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#915eff] sm:h-6 sm:w-6">
+      <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 text-white sm:h-4 sm:w-4" strokeWidth={2.5} />
+    </span>
+    <span className="text-[12px] sm:text-[13px]">
+      <span className="text-[#c4b5fd]">Verified by</span>{" "}
+      <span className="font-semibold">{config.hero.pressSource.publisher}</span>
+    </span>
+    <ArrowUpRight
+      aria-hidden="true"
+      strokeWidth={2.5}
+      className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+    />
+  </a>
+);
 
 const Hero = () => {
-  const [showRotationHint, setShowRotationHint] = useState(false);
   const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const show3D = useMediaQuery(HERO_3D_QUERY);
 
-  useEffect(() => {
-    if (!supportsWebGL()) return;
-    const timeoutId = setTimeout(() => setShowRotationHint(true), 1500);
-    return () => clearTimeout(timeoutId);
-  }, []);
+  // As the visitor scrolls past the hero, the text flies up and away and the logo tips back into the distance.
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -160]);
+  const textRotate = useTransform(scrollYProgress, [0, 1], [0, 28]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const modelScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
+  const modelRotate = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const modelY = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const modelOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.1]);
 
   return (
     // min-h-screen with the text in normal flow: on short screens the hero grows instead of overlapping.
-    <section className="relative mx-auto min-h-screen w-full">
-      {/* The 3D scene fills the hero behind the text. */}
-      {/* The hint has done its job once the visitor grabs the model. */}
-      <div className="absolute inset-0" onPointerDown={() => setShowRotationHint(false)}>
-        <ComputersCanvas />
-      </div>
+    <section ref={sectionRef} className="relative mx-auto min-h-screen w-full overflow-hidden">
+      {/* The 3D logo in its own column on the right, beside the text. */}
+      <motion.div
+        className="absolute inset-y-0 right-0 hidden w-[42%] pt-[72px] lg:block xl:w-[44%]"
+        style={
+          reduceMotion
+            ? undefined
+            : { scale: modelScale, rotateX: modelRotate, y: modelY, opacity: modelOpacity, transformPerspective: 1200 }
+        }
+      >
+        {show3D && (
+          <Suspense fallback={null}>
+            <HeroMarkCanvas />
+          </Suspense>
+        )}
+      </motion.div>
 
+      <motion.div
+        style={
+          reduceMotion
+            ? undefined
+            : { y: textY, rotateX: textRotate, opacity: textOpacity, transformPerspective: 1200, transformOrigin: "50% 100%" }
+        }
+        className="pointer-events-none relative z-10"
+      >
       {/* z-10 keeps the text above the 3D scene; pointer-events-none still lets visitors drag the model behind it. */}
       <motion.div
         initial="hidden"
         animate="show"
         variants={sectionReveal}
-        className={`pointer-events-none relative z-10 mx-auto flex max-w-7xl flex-row items-start gap-5 pb-64 pt-[88px] xs:pb-44 sm:pt-[120px] ${styles.paddingX}`}
+        className={`pointer-events-none relative z-10 mx-auto flex max-w-7xl flex-row items-start gap-5 pb-36 pt-[112px] xs:pb-44 sm:pb-40 sm:pt-[120px] ${styles.paddingX}`}
       >
-        <div className="mt-5 flex flex-col items-center justify-center">
-          <div className="h-5 w-5 rounded-full bg-[#915EFF]" />
-          <div className="violet-gradient h-40 w-1 sm:h-80" />
+        {/* Decorative line: hidden on phones, where every pixel of width goes to the text. */}
+        <div className="mt-5 hidden flex-col items-center justify-center xs:flex">
+          <div className="h-4 w-4 rounded-full bg-[#915EFF]" />
+          <div className="violet-gradient h-32 w-[3px] sm:h-64" />
         </div>
 
-        <div className="flex flex-col gap-y-2 sm:gap-y-4">
-          <h1 className={`${styles.heroHeadText} text-white`}>
+        {/* A light first screen: name, role, one line of proof, then the CV. */}
+        <div className="flex max-w-3xl flex-col gap-y-3 sm:gap-y-4">
+          <h1 className="mt-2 text-[34px] font-black leading-tight text-white xs:text-[44px] sm:text-[54px] lg:text-[64px]">
             Hi, I'm <span className="text-[#915eff]">Moussa</span>
           </h1>
-          <p className={`${styles.heroSubText} font-semibold`}>{config.hero.role}</p>
-          <p className={styles.heroSubText}>{config.hero.claim}</p>
-          {/* Press badge right under the claim it proves. Glow and shine stop for visitors who reduce motion. */}
-          <a
-            href={config.hero.pressSource.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group pointer-events-auto relative inline-flex items-center gap-2 self-start overflow-hidden rounded-2xl border border-white/25 bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] py-2 pl-1.5 pr-3 text-white xs:gap-3 xs:pl-2 xs:pr-4 transition duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:border-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:animate-glow motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100"
-          >
-            {/* The sweeping shine (decoration only). */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent motion-safe:animate-shine motion-reduce:hidden"
-            />
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white xs:h-8 xs:w-8">
-              <BadgeCheck aria-hidden="true" className="h-4 w-4 text-[#7c3aed] xs:h-5 xs:w-5" strokeWidth={2.5} />
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/85">Verified by</span>{" "}
-              <span className="whitespace-nowrap text-[14px] font-bold xs:text-[15px] sm:text-[16px]">{config.hero.pressSource.publisher}</span>
-            </span>
-            <ArrowUpRight
-              aria-hidden="true"
-              strokeWidth={2.5}
-              className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </a>
-          <p className={styles.heroSubText}>{config.hero.result}</p>
-          {/* Dark see-through background: stays readable when the 3D monitor is behind it (short laptop screens). */}
-          <p className="text-secondary -ml-3 flex items-start gap-2 self-start rounded-xl bg-primary/80 px-3 py-1.5 text-[14px] backdrop-blur-sm sm:text-[16px]">
-            <MapPin size={18} className="mt-[2px] shrink-0" aria-hidden="true" />
-            <span>
-              {config.hero.location} · {config.hero.availability}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="text-[22px] font-bold leading-tight text-white xs:text-[24px] sm:text-[30px]">{config.hero.role}</p>
+            <ExperienceBadge />
+          </div>
+          {/* The press link proves the 6 billion views: on desktop it follows them on the same line. */}
+          <p className="text-secondary text-[15px] leading-relaxed sm:text-[17px] lg:leading-8">
+            {claimStart}{" "}
+            <span className="lg:whitespace-nowrap">
+              {claimEnd}{" "}
+              <PressLink className="ml-1 hidden align-middle lg:inline-flex" />
             </span>
           </p>
+          {/* Phones and tablets: the press link sits right under the claim. */}
+          <PressLink className="self-start lg:hidden" />
+          <p className="text-[14px] text-white xs:text-[15px] sm:text-[17px]">{config.hero.result}.</p>
 
-          <div className="pointer-events-auto mt-2 flex flex-wrap gap-3">
-            <a
-              href={config.html.cvUrl}
-              download
-              className="rounded-xl bg-[#7c3aed] px-6 py-3 text-[16px] font-bold text-white shadow-md transition-colors hover:bg-[#6d28d9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Download CV
-            </a>
-            <a
-              href="#projects"
-              className="rounded-xl border-2 border-[#915eff] bg-primary/80 px-6 py-[10px] text-[16px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-[#7c3aed] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              View QA Project
-            </a>
+          <div className="mt-2">
+            <CvPicker />
           </div>
+          <p className="text-secondary flex items-center gap-1.5 text-[13px]">
+            <MapPin size={14} className="shrink-0" aria-hidden="true" />
+            {config.hero.location} · {config.hero.availability}
+          </p>
         </div>
       </motion.div>
+      </motion.div>
 
-      {/* "Drag to rotate" hint next to the 3D model (screens where the model is shown). */}
-      {showRotationHint && (
-        <motion.div
-          aria-hidden="true" // a mouse/touch hint; the 3D model is not keyboard-operable
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="pointer-events-none absolute bottom-48 right-[6%] z-10 hidden items-center gap-3 rounded-full border border-[#915eff]/60 bg-primary/75 py-2 pl-3 pr-4 text-white shadow-lg shadow-[#915eff]/25 backdrop-blur-sm sm:flex"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7c3aed]">
-            <Rotate3d aria-hidden="true" className="h-5 w-5" />
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#c4b5fd]">Interactive 3D</span>
-            <span className="text-[14px] font-medium">Drag to rotate</span>
-          </span>
-          <motion.span
-            aria-hidden="true"
-            animate={reduceMotion ? undefined : { x: [-6, 6, -6] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="text-[#c4b5fd]"
-          >
-            <Hand className="h-5 w-5" />
-          </motion.span>
-        </motion.div>
-      )}
-
-      <div className="xs:bottom-10 absolute bottom-32 z-10 flex w-full items-center justify-center">
+      <div className="absolute bottom-6 z-10 flex w-full items-center justify-center xs:bottom-10">
         <a href="#about" className="flex flex-col items-center gap-y-2">
           <span>Scroll Down</span>
           <div className="border-secondary flex h-[64px] w-[35px] items-start justify-center rounded-3xl border-4 p-2">

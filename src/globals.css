@@ -250,3 +250,22 @@
   width: 0%;
   animation: splashProgress 2.2s ease-out forwards;
 }
+
+/* Experience timeline: a violet-to-cyan line instead of the library's plain white one. */
+.vertical-timeline::before {
+  background: linear-gradient(to bottom, #915eff, #22d3ee 55%, rgba(34, 211, 238, 0.1)) !important;
+}
+
+/* Nothing may widen the page sideways (entrance animations such as the timeline's bounce-in,
+   glows, 3D tilts): on phones a wider page makes the browser zoom the whole site out.
+   `clip` (unlike `hidden`) keeps sticky/fixed elements and smooth scrolling working. */
+html,
+body {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}

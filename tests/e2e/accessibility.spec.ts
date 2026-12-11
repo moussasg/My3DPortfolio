@@ -6,6 +6,10 @@ test('page has no accessibility violations (WCAG 2.1 AA)', async ({ page }) => {
 
   console.log('1. Opening the home page...');
   await page.goto('/');
+  // Let the hero's fade-in finish: mid-fade text has low contrast, which made the scan flaky
+  // when the machine was busy (the 3D logo loads at the same time).
+  await expect(page.getByRole('heading', { name: "Hi, I'm Moussa" })).toBeVisible();
+  await page.waitForTimeout(1500);
 
   // axe-core checks the page against the WCAG rules (contrast, labels, alt text...).
   console.log('2. Running the axe-core accessibility scan...');

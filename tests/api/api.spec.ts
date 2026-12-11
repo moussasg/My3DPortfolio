@@ -9,15 +9,17 @@ test.describe('API', () => {
     expect(response.headers()['content-type']).toContain('text/html');
   });
 
-  test('CV is available as a PDF', async ({ request }) => {
-    const response = await request.get('/Moussa_Souag_Junior_QA_Automation_CV.pdf');
-
-    expect(response.status()).toBe(200);
-    expect(response.headers()['content-type']).toContain('application/pdf');
+  test('every role CV is available as a PDF', async ({ request }) => {
+    for (const cv of ['/Software_Engineer_CV.pdf', '/QA_Automation_CV.pdf', '/Frontend_Developer_CV.pdf', '/SEO_Specialist_CV.pdf']) {
+      const response = await request.get(cv);
+      expect(response.status(), cv).toBe(200);
+      expect(response.headers()['content-type'], cv).toContain('application/pdf');
+    }
   });
 
   test('3D model files are available', async ({ request }) => {
-    for (const model of ['/desktop_pc/scene.gltf', '/earth_hologram/scene.gltf']) {
+    // The hero logo is built in code; the contact globe is the only model file left.
+    for (const model of ['/earth_hologram/scene.gltf']) {
       const response = await request.get(model);
       expect(response.status(), model).toBe(200);
     }

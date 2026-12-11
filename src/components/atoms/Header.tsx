@@ -1,28 +1,71 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
 import { styles } from "../../constants/styles";
-import { textVariant } from "../../utils/motion";
 
 interface IHeader {
-  useMotion: boolean;
+  /** Kept for the existing call sites: every header now animates on its own when it scrolls into view. */
+  useMotion?: boolean;
   p: string;
   h2: string;
 }
 
-export const Header: React.FC<IHeader> = ({ useMotion, p, h2 }) => {
-  const Content = () => (
-    <>
-      <p className={styles.sectionSubText}>{p}</p>
-      <h2 className={styles.sectionHeadText}>{h2}</h2>
-    </>
-  );
-
-  return useMotion === true ? (
-    <motion.div variants={textVariant()}>
-      <Content />
-    </motion.div>
-  ) : (
-    <Content />
-  );
+const line: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.035 } },
 };
+
+/** Each letter flips up from below in 3D, like a split-flap board. */
+const letter: Variants = {
+  hidden: { opacity: 0, rotateX: -90, y: 24 },
+  show: {
+    opacity: 1,
+    rotateX: 0,
+    y: 0,
+    transition: { type: "spring", damping: 14, stiffness: 160 },
+  },
+};
+
+/**
+ * Section title. The letters are decoration only: the heading's accessible name comes from
+ * aria-label, so screen readers (and tests) read the plain title, not one letter at a time.
+ */
+export const Header: React.FC<IHeader> = ({ p, h2 }) => (
+  <div>
+    <motion.p
+      className={`${styles.sectionSubText} flex items-center gap-3`}
+      initial={{ opacity: 0, x: -24 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+    >
+      <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-[#915eff] to-[#22d3ee]" />
+      {p}
+    </motion.p>
+    <motion.h2
+      aria-label={h2}
+      className={`${styles.sectionHeadText} [perspective:800px]`}
+      variants={line}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+    >
+      {h2.split(" ").map((word, w) => (
+        <React.Fragment key={`${word}-${w}`}>
+          {w > 0 && " "}
+          <span aria-hidden="true" className="inline-block whitespace-nowrap">
+            {word.split("").map((char, c) => (
+              <motion.span
+                key={c}
+                variants={letter}
+                className="inline-block origin-bottom [backface-visibility:hidden]"
+              >
+                {char}
+              </motion.span>
+            ))}
+          </span>
+        </React.Fragment>
+      ))}
+    </motion.h2>
+  </div>
+);

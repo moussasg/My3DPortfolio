@@ -6,12 +6,13 @@ test.describe('Home page', () => {
   });
 
   test('page has the right title', async ({ page }) => {
-    await expect(page).toHaveTitle('Moussa Souag | Junior QA Automation Engineer');
+    await expect(page).toHaveTitle('Moussa Souag | Software Engineer');
   });
 
-  test('hero shows my name and role', async ({ portfolio, page }) => {
+  test('hero shows my name, role and years in software', async ({ portfolio, page }) => {
     await expect(portfolio.heroHeading).toBeVisible();
-    await expect(page.getByText('Junior QA Automation Engineer · Playwright')).toBeVisible();
+    await expect(page.getByText('Software Engineer', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('3 Years in Software', { exact: true })).toBeAttached();
   });
 
   test('every section is on the page', async ({ portfolio }) => {
@@ -28,8 +29,26 @@ test.describe('Home page', () => {
     }
   });
 
-  test('"Download CV" button links to my CV', async ({ portfolio }) => {
-    await expect(portfolio.downloadCvButton).toHaveAttribute('href', '/Moussa_Souag_Junior_QA_Automation_CV.pdf');
+  test('"Download CV" downloads the Software Engineer CV by default', async ({ portfolio }) => {
+    await expect(portfolio.downloadCvButton).toHaveAttribute('href', '/Software_Engineer_CV.pdf');
+  });
+
+  test('picking a role switches the CV that "Download CV" downloads', async ({ portfolio }) => {
+    const roles = [
+      { role: 'QA Automation', file: '/QA_Automation_CV.pdf' },
+      { role: 'Frontend', file: '/Frontend_Developer_CV.pdf' },
+      { role: 'SEO', file: '/SEO_Specialist_CV.pdf' },
+      { role: 'Software Engineer', file: '/Software_Engineer_CV.pdf' },
+    ];
+    for (const { role, file } of roles) {
+      await portfolio.cvRoleChip(role).click(); // the visible chip, like a recruiter would
+      await expect(portfolio.cvRole(role)).toBeChecked();
+      await expect(portfolio.downloadCvButton).toHaveAttribute('href', file);
+    }
+  });
+
+  test('there is only one "Download CV" button on the page', async ({ page }) => {
+    await expect(page.getByRole('link', { name: /Download CV/ })).toHaveCount(1);
   });
 
   test('hero links to the press article that proves the 6 billion views', async ({ portfolio }) => {

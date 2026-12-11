@@ -1,8 +1,21 @@
-import logo from "./logo.png";
-import swagger from "./swagger.png"
+import logo from "./logo.svg";
+// REST API icon: the old Swagger logo was a wide dark wordmark that disappeared on the dark tile.
+import swagger from "./rest-api.svg"
 import katalon from "./katalonstudio.png"
 import linear from "./linear.png";
 import Blinxhome from "./blinxhome.jpg"
+// Full-page captures of the live front-end sites, scrolled through on each project card.
+import blinxScroll from "./projects/scroll/blinx.webp";
+import twentyoneiaScroll from "./projects/scroll/twentyoneia.webp";
+import oiltradingScroll from "./projects/scroll/oiltrading.webp";
+import damacScroll from "./projects/scroll/damac.webp";
+import gogovillageScroll from "./projects/scroll/gogovillage.webp";
+// A short screen recording of the UC Fashion site (re-encoded to 640 px, about 300 KB).
+import ucfashionVideo from "./projects/scroll/ucfashion.mp4";
+import ucfashionPoster from "./projects/scroll/ucfashion-poster.jpg";
+// The Magazine flip-book, recorded turning its pages (re-encoded to 640 px, about 420 KB).
+import magazineVideo from "./projects/scroll/magazine.mp4";
+import magazinePoster from "./projects/scroll/magazine-poster.jpg";
 import Blinx from "./company/blinx_logo.png"
 import content from "./../assets/content.png"
 import architecture from "./../assets/seo.png"
@@ -52,6 +65,15 @@ import seo from "./../assets/myseo.png"
 import cloud from "../assets/cube.png"
 export {
   Blinxhome,
+  blinxScroll,
+  twentyoneiaScroll,
+  oiltradingScroll,
+  damacScroll,
+  gogovillageScroll,
+  ucfashionVideo,
+  ucfashionPoster,
+  magazineVideo,
+  magazinePoster,
   scrolup,
   architecture,
   cloud,

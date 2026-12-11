@@ -1,6 +1,7 @@
 import type {
   TNavLink,
   TService,
+  TStat,
   TTechnology,
   TSkillGroup,
   TExperience,
@@ -10,9 +11,10 @@ import type {
 } from "../types";
 import portfolioTestReport from "../assets/portfolio-test-report.png";
 import qaAutomated from "../assets/qa-automated.jpeg";
+import aiJobAutomation from "../assets/projects/ai-job-automation.svg";
+import seoMetadata from "../assets/projects/seo-metadata.svg";
 
 import {
-  mobile,
   javascript,
   typescript,
   html,
@@ -22,20 +24,25 @@ import {
   Halliburton,
   twentyoneia,
   oiltrading,
-  ucfashion,
   gogowalpaper,
-  magazine,
   playwright,
   git,
   githubactions,
   postman,
   damac,
-  seo,
   Blinx,
   Blinxhome,
   swagger,
+  blinxScroll,
+  twentyoneiaScroll,
+  oiltradingScroll,
+  damacScroll,
+  gogovillageScroll,
+  ucfashionVideo,
+  ucfashionPoster,
+  magazineVideo,
+  magazinePoster,
   katalon,
-  cloud,
   docker,
   jira,
   mysql,
@@ -53,6 +60,10 @@ export const navLinks: TNavLink[] = [
     title: "Work",
   },
   {
+    id: "skills",
+    title: "Skills",
+  },
+  {
     id: "projects",
     title: "Projects",
   },
@@ -62,22 +73,46 @@ export const navLinks: TNavLink[] = [
   },
 ];
 
-// Everything below mirrors the CV (public/Moussa_Souag_Junior_QA_Automation_CV.pdf).
+// Everything below mirrors the CVs in /public (Software_Engineer_CV.pdf and the role CVs).
 // Update both together so recruiters see the same story in both places.
 
 const services: TService[] = [
   {
-    title: "Test Automation",
-    icon: mobile,
+    title: "QA Automation",
+    description: "Playwright (TypeScript) frameworks with the Page Object Model, API checks and GitHub Actions CI.",
+    stack: ["Playwright", "TypeScript", "POM", "CI/CD"],
+    accent: "from-[#915eff] via-[#6d28d9] to-[#22d3ee]",
+    icon: "automation", projects: "#projects-qa",
   },
   {
     title: "Manual & Exploratory Testing",
-    icon: cloud,
+    description: "Functional, regression and smoke testing across web, mobile and TV: 5,000+ verified defects.",
+    stack: ["Test design", "Jira", "Web · Mobile · TV"],
+    accent: "from-[#f59e0b] via-[#ec4899] to-[#915eff]",
+    icon: "testing", projects: "#projects-qa",
   },
   {
     title: "Front-End Development",
-    icon: seo,
+    description: "Responsive, accessible React and Next.js interfaces, from UI/UX wireframes to production.",
+    stack: ["React", "Next.js", "Tailwind", "Three.js"],
+    accent: "from-[#22d3ee] via-[#3b82f6] to-[#915eff]",
+    icon: "frontend", projects: "#projects-frontend",
   },
+  {
+    title: "SEO",
+    description: "Technical & on-page SEO for a 50,000+ page media site, plus an AI script that pushed 20,000+ metadata entries live.",
+    stack: ["Technical SEO", "Schema.org", "Search Console", "AI scripts"],
+    accent: "from-[#34d399] via-[#14b8a6] to-[#915eff]",
+    icon: "seo", projects: "#projects-seo",
+  },
+];
+
+/** The count-up numbers in the Overview section. */
+const stats: TStat[] = [
+  { value: 3, suffix: "", label: "Years in software" },
+  { value: 5000, suffix: "+", label: "Verified defects" },
+  { value: 200, suffix: "+", label: "Playwright tests" },
+  { value: 20000, suffix: "+", label: "SEO metadata entries pushed live" },
 ];
 
 const technologies: TTechnology[] = [
@@ -201,20 +236,55 @@ const languages = [
 
 const qaProjects: TQAProject[] = [
   {
-    title: "Blinx.com – Automated QA with Playwright (private company project)",
+    category: "QA AUTOMATION",
+    title: "Blinx.com – Automated QA with Playwright",
     description:
       "Designed and developed an automated QA framework with Playwright and TypeScript for Blinx.com, a Next.js media platform. Covered desktop and mobile cross-browser testing, API reliability, responsive interactions, CI integration, and maintainable Page Object Model infrastructure. Custom fixtures and HTTP 200 API payload checks validated navigation and responsive UI, reducing manual regression work by 40%.",
-    url: "https://blinx.com",
+    // No public link: the test framework belongs to Blinx. The card shows a "Private project" note instead.
+    privateNote: "Built inside Blinx's private codebase, so the test framework and its reports are not public.",
     image: qaAutomated,
+    demo: {
+      kind: "tests",
+      command: "npx playwright test · blinx.com",
+      tests: [
+        "home page renders the hero story",
+        "top navigation opens every section",
+        "video player starts and shows controls",
+        "GET /api/articles returns 200 + payload",
+        "mobile menu opens on Pixel 7",
+        "search returns matching stories",
+        "article page has title and meta",
+        "responsive layout on iPhone 14",
+        "footer links all return 200",
+        "language switch keeps the page",
+      ],
+    },
     imageAlt: "Illustration of Playwright QA automation with cross-browser test results",
     tags: ["Playwright", "TypeScript", "Next.js", "API Testing", "CI", "Page Object Model"],
   },
   {
+    category: "QA AUTOMATION",
     title: "Portfolio Test Suite",
     description:
       "Developed Playwright end-to-end tests for critical user journeys: navigation, contact form validation, and responsive layout. • Ran the suite across 4 desktop browsers and 6 emulated phones. • Added an axe-core WCAG 2.1 AA accessibility scan. • Generated screenshots and reports for failure diagnostics.",
     url: "https://github.com/moussasg/My3DPortfolio",
     image: portfolioTestReport,
+    demo: {
+      kind: "tests",
+      command: "npx playwright test · portfolio",
+      tests: [
+        "page has the right title",
+        "hero shows name, role and years",
+        "Download CV downloads the PDF",
+        "picking a role switches the CV",
+        "navbar links scroll to sections",
+        "hamburger menu opens on phones",
+        "contact form validates fields",
+        "no horizontal scroll on phones",
+        "axe-core: 0 WCAG 2.1 AA violations",
+        "CV PDFs are served (API)",
+      ],
+    },
     imageAlt: "Playwright test report of this website",
     tags: [
       "Playwright",
@@ -226,6 +296,33 @@ const qaProjects: TQAProject[] = [
       "HTML Test Reports",
       "Failure Screenshots",
     ],
+  },
+  {
+    category: "AI + AUTOMATION",
+    title: "AI-Assisted Job Application Automation | Playwright & TypeScript",
+    description:
+      "Designed a browser-automation workflow with Playwright (TypeScript), Playwright MCP and an AI assistant that searches job listings by title, location and experience filters, opens each posting and completes the application form from structured CV data. A human-in-the-loop step pauses on questions the profile does not cover instead of guessing, and every application is reported in a run log (submitted, skipped, needs review).",
+    url: "https://github.com/moussasg/automated-jobs",
+    image: aiJobAutomation,
+    demo: { kind: "apply" },
+    imageAlt: "Illustration: an AI core drives a browser that fills in a job application form, next to a run log of submitted, skipped and needs-review applications",
+    tags: ["Playwright", "TypeScript", "Playwright MCP", "AI Assistant", "Human-in-the-loop", "Run Logs"],
+  },
+];
+
+const seoProjects: TQAProject[] = [
+  {
+    category: "SEO AUTOMATION",
+    title: "AI-Powered SEO Metadata Script: 20,000+ Entries Pushed Live",
+    description:
+      "Built an AI-powered script for Blinx.com, a Next.js media platform of 50,000+ pages, that read article titles and bodies, generated the missing meta descriptions and keywords, and pushed 20,000+ metadata entries live, closing a large-scale metadata gap and improving search visibility. Backed by recurring technical SEO audits, internal linking and Schema.org JSON-LD structured data.",
+    // Private: no public link. The card explains this on hover (desktop) or tap (phones).
+    privateNote:
+      "Built for Blinx's internal content systems, so the script and its data are not public.",
+    image: seoMetadata,
+    demo: { kind: "seo" },
+    imageAlt: "Illustration: a search result with an AI-generated meta description, the number 20,000+ and a rising search-visibility chart",
+    tags: ["AI Scripting", "Node.js", "Technical SEO", "Meta Descriptions", "Keywords", "Schema.org"],
   },
 ];
 
@@ -262,6 +359,7 @@ const projects: TProject[] = [
       },
     ],
     image: Blinxhome,
+    preview: blinxScroll,
     url: "https://blinx.com",
   },
   {
@@ -283,6 +381,7 @@ const projects: TProject[] = [
       },
     ],
     image: twentyoneia,
+    preview: twentyoneiaScroll,
     url: "https://twentyoneia.vercel.app",
   },
   {
@@ -303,7 +402,8 @@ const projects: TProject[] = [
         color: "pink-text-gradient",
       },
     ],
-    image: ucfashion,
+    image: ucfashionPoster,
+    video: ucfashionVideo,
     url: "https://ucfashion.vercel.app",
   },
   {
@@ -321,6 +421,7 @@ const projects: TProject[] = [
       },
     ],
     image: oiltrading,
+    preview: oiltradingScroll,
     url: "https://oiltrading.vercel.app",
   },
   {
@@ -338,6 +439,7 @@ const projects: TProject[] = [
       },//
     ], //
     image: damac,
+    preview: damacScroll,
     url: "https://real-estate-dm51ghx5p-moussasg.vercel.app/",
   },
   {
@@ -351,6 +453,7 @@ const projects: TProject[] = [
       },
     ],
     image: gogowalpaper,
+    preview: gogovillageScroll,
     url: "https://gogovillage.ae",
   },
   {
@@ -367,7 +470,8 @@ const projects: TProject[] = [
         color: "green-text-gradient",
       },
     ],
-    image: magazine,
+    image: magazinePoster,
+    video: magazineVideo,
     url: "https://mymagazine.vercel.app/", ////
   }
 ];
@@ -378,6 +482,8 @@ export {
   skillGroups,
   experiences,
   qaProjects,
+  seoProjects,
+  stats,
   projects,
   education,
   certifications,

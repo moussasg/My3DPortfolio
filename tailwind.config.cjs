@@ -26,10 +26,23 @@ module.exports = {
           "0%": { transform: "translateX(-120%)" },
           "40%, 100%": { transform: "translateX(320%)" },
         },
+        "site-scroll": {
+          "0%, 10%": { transform: "translateY(0)" },
+          "90%, 100%": { transform: "translateY(var(--scroll-distance, 0px))" },
+        },
+        // Gentle up-and-down bob in 3D (role card icons).
+        float: {
+          "0%, 100%": { transform: "translateZ(60px) translateY(0)" },
+          "50%": { transform: "translateZ(60px) translateY(-8px)" },
+        },
       },
       animation: {
+        // Front-end project cards: scroll down the site, pause, scroll back up (distance set per card).
+        "site-scroll": "site-scroll 12s ease-in-out infinite alternate",
         glow: "glow 2.5s ease-in-out infinite",
         shine: "shine 3.5s ease-in-out infinite",
+        "spin-slow": "spin 6s linear infinite",
+        float: "float 6s ease-in-out infinite",
       },
       screens: {
         xs: "450px",
