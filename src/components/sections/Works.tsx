@@ -198,15 +198,16 @@ const Works = () => {
       <Header useMotion={true} {...config.sections.works} />
 
       <GroupTitle id="projects-qa" number="01" title="QA Automation" className="mt-10" />
-      {/* Grids instead of wrapping rows: no lonely card with an empty gap beside it. */}
-      <div className="mt-6 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+      {/* Grids instead of wrapping rows: no lonely card with an empty gap beside it.
+          grid-cols-1 (minmax(0, 1fr)) keeps the one-line demo text from widening a card past a phone screen. */}
+      <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3">
         {qaProjects.map((project, index) => (
           <QAProjectCard key={project.title} index={index} {...project} />
         ))}
       </div>
 
       <GroupTitle id="projects-seo" number="02" title="SEO" className="mt-16" />
-      <div className="mt-6 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3">
         {seoProjects.map((project, index) => (
           <QAProjectCard key={project.title} index={index} {...project} />
         ))}
@@ -222,7 +223,7 @@ const Works = () => {
         </motion.p>
       </div>
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
         {projects.map((project, index) => (
           <ProjectCard key={`project-${index}`} index={index} {...project} />
         ))}

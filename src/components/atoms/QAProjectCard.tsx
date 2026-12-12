@@ -148,7 +148,7 @@ export default function QAProjectCard({ category, title, description, url, priva
   return (
     // The card swings in from the back, like a door opening, as it scrolls into view.
     <motion.div
-      className="h-full [perspective:1200px]"
+      className="h-full min-w-0 [perspective:1200px]"
       initial={{ opacity: 0, rotateX: 35, y: 60 }}
       whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}

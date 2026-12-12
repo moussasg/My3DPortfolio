@@ -155,7 +155,8 @@ const SeoRun = () => {
   return (
     <div ref={ref} className="h-full">
       <Window address="node generate-meta.js --push">
-        <div className="mb-1.5 flex items-end justify-between">
+        {/* pr-12 keeps the counter clear of the card's round lock/play badge in the top-right corner. */}
+        <div className="mb-1.5 flex items-end justify-between pr-12">
           <span className="text-[10px] text-slate-500">entries pushed live</span>
           <span className="bg-gradient-to-r from-emerald-300 to-[#22d3ee] bg-clip-text font-sans text-[22px] font-black leading-none text-transparent">
             {count.toLocaleString("en-US")}
