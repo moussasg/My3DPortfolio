@@ -1,7 +1,7 @@
 import { BrowserRouter } from "react-router-dom"; //
 import { ArrowUp } from "lucide-react";
 import ReactGA from "react-ga" // this is for google analytics
-import { inject } from '@vercel/analytics'; 
+import { startAnalytics } from "./utils/analytics"; // Vercel Web Analytics, real people only
 import {
   About,
   Contact,
@@ -34,7 +34,7 @@ const App = () => {
   useEffect(() => {
     ReactGA.initialize(tracking_id)
     ReactGA.pageview(window.location.pathname + window.location.search); // this is for google analytics
-    inject(); // this is for web analytics for next.js
+    startAnalytics(); // Vercel Web Analytics, without bots, test robots or your own visits
     if (document.title !== config.html.title) {
       document.title = config.html.title;
     }
