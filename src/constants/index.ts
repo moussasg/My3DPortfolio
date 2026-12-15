@@ -269,20 +269,22 @@ const qaProjects: TQAProject[] = [
       "Developed Playwright end-to-end tests for critical user journeys: navigation, contact form validation, and responsive layout. • Ran the suite across 4 desktop browsers and 6 emulated phones. • Added an axe-core WCAG 2.1 AA accessibility scan. • Generated screenshots and reports for failure diagnostics.",
     url: "https://github.com/moussasg/My3DPortfolio",
     image: portfolioTestReport,
+    // A device grid instead of a terminal, so it does not look like the Blinx card above.
+    // The 10 projects are the ones in playwright.config.ts.
     demo: {
-      kind: "tests",
-      command: "npx playwright test · portfolio",
-      tests: [
-        "page has the right title",
-        "hero shows name, role and years",
-        "Download CV downloads the PDF",
-        "picking a role switches the CV",
-        "navbar links scroll to sections",
-        "hamburger menu opens on phones",
-        "contact form validates fields",
-        "no horizontal scroll on phones",
-        "axe-core: 0 WCAG 2.1 AA violations",
-        "CV PDFs are served (API)",
+      kind: "matrix",
+      command: "npx playwright test · 4 browsers + 6 phones",
+      devices: [
+        { name: "Chrome", type: "desktop" },
+        { name: "Edge", type: "desktop" },
+        { name: "Firefox", type: "desktop" },
+        { name: "Safari", type: "desktop" },
+        { name: "iPhone SE", type: "phone" },
+        { name: "iPhone 14", type: "phone" },
+        { name: "iPhone 15 Pro Max", type: "phone" },
+        { name: "Galaxy S24", type: "phone" },
+        { name: "Pixel 7", type: "phone" },
+        { name: "Pixel 9 Pro XL", type: "phone" },
       ],
     },
     imageAlt: "Playwright test report of this website",
@@ -296,6 +298,21 @@ const qaProjects: TQAProject[] = [
       "HTML Test Reports",
       "Failure Screenshots",
     ],
+  },
+];
+
+/** AI automation projects: their own group, so the QA group stays pure QA. */
+const aiProjects: TQAProject[] = [
+  {
+    category: "AI + WHATSAPP",
+    title: "AI WhatsApp Order Bot for Cash-on-Delivery Sellers",
+    description:
+      "Built a Node.js (Express) server for Algerian online sellers: when a customer orders, it sends an Arabic WhatsApp message with Confirm / Cancel buttons through the WhatsApp Cloud API and tracks each order's status (pending, confirmed, cancelled). Customer questions about delivery and prices are answered by Claude AI from the shop's own information, with a keyword-based free mode when no AI key is set. Includes a customer order page, Meta webhook handling and anti-spam limits.",
+    // Public repository (the API keys stay out of it: only .env.example with placeholders is published).
+    url: "https://github.com/moussasg/ia-order-whatsapp",
+    demo: { kind: "whatsapp" },
+    imageAlt: "Animated WhatsApp chat: the bot asks a customer to confirm an order with two buttons, the customer confirms, then Claude AI answers a delivery question",
+    tags: ["Node.js", "Express", "WhatsApp Cloud API", "Claude AI", "Webhooks", "Order Automation"],
   },
   {
     category: "AI + AUTOMATION",
@@ -482,6 +499,7 @@ export {
   skillGroups,
   experiences,
   qaProjects,
+  aiProjects,
   seoProjects,
   stats,
   projects,

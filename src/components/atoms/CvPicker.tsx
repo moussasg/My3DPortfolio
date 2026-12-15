@@ -16,7 +16,12 @@ const CvPicker = () => {
   return (
     <div className="pointer-events-auto flex flex-col gap-3 self-start">
       <fieldset>
-        <legend className="mb-2 text-[12px] font-medium text-secondary">
+        {/* Bright and bold with a pulsing dot: the first thing a recruiter should do on this screen. */}
+        <legend className="mb-2.5 flex items-center gap-2 text-[14px] font-semibold text-white sm:text-[15px]">
+          <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22d3ee] opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee]" />
+          </span>
           Pick the CV for your role
         </legend>
         <div className="inline-flex max-w-full gap-0.5 rounded-full border border-white/10 xs:gap-1 bg-primary/80 p-1 sm:bg-primary/60 sm:backdrop-blur-sm">
@@ -59,19 +64,23 @@ const CvPicker = () => {
       <a
         href={selected.url}
         download
-        className="group relative inline-flex items-center gap-3 self-start overflow-hidden rounded-xl bg-[#7c3aed] px-5 py-2.5 text-white shadow-md shadow-[#7c3aed]/30 transition hover:-translate-y-0.5 hover:bg-[#6d28d9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        className="group relative inline-flex items-center gap-3 self-start overflow-hidden rounded-xl bg-[#7c3aed] px-4 py-3 text-white xs:px-5 xs:py-2.5 shadow-md shadow-[#7c3aed]/30 transition hover:-translate-y-0.5 hover:bg-[#6d28d9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         <Download aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-y-0.5" strokeWidth={2.5} />
         <span className="flex flex-col leading-tight">
           <span className="text-[16px] font-bold">Download CV</span>
-          <span className="text-[12px] font-medium text-white">{selected.role} · PDF</span>
+          {/* Phones: the picked chip already says which CV, so this line is left out to keep both buttons on one row. */}
+          <span className="hidden text-[12px] font-medium text-white xs:block">{selected.role} · PDF</span>
         </span>
       </a>
       <a
         href={selected.projects.href}
-        className="group inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#7c3aed] sm:backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        // Phones show just "Projects"; the full name ("View SEO Projects") stays for screen readers.
+        aria-label={selected.projects.label}
+        className="group inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#7c3aed] xs:px-5 sm:backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        {selected.projects.label}
+        <span className="xs:hidden">Projects</span>
+        <span className="hidden xs:inline">{selected.projects.label}</span>
         <ArrowDown aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
       </a>
       </div>

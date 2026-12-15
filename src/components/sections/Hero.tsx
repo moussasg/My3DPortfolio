@@ -1,10 +1,13 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
-import { lazy, Suspense, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
 import { sectionReveal } from "../../utils/motion";
 import CvPicker from "../atoms/CvPicker";
+import HeroStats from "../atoms/HeroStats";
+import MobileHeroCube from "../atoms/MobileHeroCube";
+import { triggerHeroBurst } from "../../utils/heroBurst";
 import { useMediaQuery } from "../../utils/useMediaQuery";
 
 // three.js and the 3D logo load after the text, so the first screen shows up immediately.
@@ -78,7 +81,35 @@ const Hero = () => {
   const modelScale = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
   const modelRotate = useTransform(scrollYProgress, [0, 1], [0, 40]);
   const modelY = useTransform(scrollYProgress, [0, 1], [0, 180]);
-  const modelOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.1]);
+  // Fully visible for the first part of the scroll, so the burst (logo spin + stat cards) can be seen.
+  const modelOpacity = useTransform(scrollYProgress, [0, 0.35, 0.9], [1, 1, 0.1]);
+
+  // The visitor's first scroll fires the burst: the 3D logo spins and the stat cards fly out of it.
+  // It listens to the scroll *intent* too (mouse wheel, finger swipe, scroll keys), so the show
+  // starts on the very first input, before the page has even moved: fast scrollers still see it.
+  useEffect(() => {
+    const SCROLL_KEYS = ["ArrowDown", "PageDown", " ", "End"];
+    const onScroll = () => {
+      if (window.scrollY > 8) triggerHeroBurst();
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.deltaY > 0) triggerHeroBurst();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (SCROLL_KEYS.includes(e.key)) triggerHeroBurst();
+    };
+    onScroll(); // a reload part-way down the page shows the cards straight away
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchmove", triggerHeroBurst, { passive: true });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchmove", triggerHeroBurst);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   return (
     // min-h-screen with the text in normal flow: on short screens the hero grows instead of overlapping.
@@ -97,6 +128,8 @@ const Hero = () => {
             <HeroMarkCanvas />
           </Suspense>
         )}
+        {/* Very wide screens: the numbers recruiters look for burst out of the logo on the first scroll. */}
+        {show3D && <HeroStats />}
       </motion.div>
 
       <motion.div
@@ -112,7 +145,7 @@ const Hero = () => {
         initial="hidden"
         animate="show"
         variants={sectionReveal}
-        className={`pointer-events-none relative z-10 mx-auto flex max-w-7xl flex-row items-start gap-5 pb-36 pt-[112px] xs:pb-44 sm:pb-40 sm:pt-[120px] ${styles.paddingX}`}
+        className={`pointer-events-none relative z-10 mx-auto flex max-w-7xl flex-row items-start gap-5 pb-36 pt-[92px] xs:pb-44 sm:pb-40 sm:pt-[120px] ${styles.paddingX}`}
       >
         {/* Decorative line: hidden on phones, where every pixel of width goes to the text. */}
         <div className="mt-5 hidden flex-col items-center justify-center xs:flex">
@@ -121,10 +154,14 @@ const Hero = () => {
         </div>
 
         {/* A light first screen: name, role, one line of proof, then the CV. */}
-        <div className="flex max-w-3xl flex-col gap-y-3 sm:gap-y-4">
-          <h1 className="mt-2 text-[34px] font-black leading-tight text-white xs:text-[44px] sm:text-[54px] lg:text-[64px]">
-            Hi, I'm <span className="text-[#915eff]">Moussa</span>
-          </h1>
+        <div className="flex w-full max-w-3xl flex-col gap-y-5 lg:gap-y-4">
+          {/* Phones and tablets: the 3D cube sits right beside the name, visible as soon as the page opens. */}
+          <div className="flex items-center justify-between gap-2">
+            <h1 className="mt-2 text-[38px] font-black leading-[1.1] text-white xs:text-[44px] sm:text-[54px] lg:text-[64px] lg:leading-tight">
+              Hi, I'm <span className="text-[#915eff]">Moussa</span>
+            </h1>
+            <MobileHeroCube className="mr-1 sm:mr-8 sm:scale-125 lg:hidden" />
+          </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="text-[22px] font-bold leading-tight text-white xs:text-[24px] sm:text-[30px]">{config.hero.role}</p>
             <ExperienceBadge />
@@ -139,14 +176,17 @@ const Hero = () => {
           </p>
           {/* Phones and tablets: the press link sits right under the claim. */}
           <PressLink className="self-start lg:hidden" />
-          <p className="text-[14px] text-white xs:text-[15px] sm:text-[17px]">{config.hero.result}.</p>
+          {/* Phones and tablets: this number is on the 3D cube instead, so the screen stays light. */}
+          <p className="hidden text-[17px] text-white lg:block">{config.hero.result}.</p>
 
           <div className="mt-2">
             <CvPicker />
           </div>
           <p className="text-secondary flex items-center gap-1.5 text-[13px]">
             <MapPin size={14} className="shrink-0" aria-hidden="true" />
-            {config.hero.location} · {config.hero.availability}
+            {config.hero.location} ·{" "}
+            <span className="lg:hidden">{config.hero.availabilityShort}</span>
+            <span className="hidden lg:inline">{config.hero.availability}</span>
           </p>
         </div>
       </motion.div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
-import { Check, Loader2 } from "lucide-react";
+import { Check, Loader2, Monitor, Smartphone } from "lucide-react";
 import { TDemo } from "../../types";
 
 /**
@@ -184,6 +184,113 @@ const SeoRun = () => {
   );
 };
 
+/**
+ * Cross-browser matrix: every browser and phone the suite runs on lights up green one by one,
+ * then the accessibility scan and the report land. (A different picture from the Blinx terminal.)
+ */
+const MatrixRun = ({ command, devices }: { command: string; devices: { name: string; type: "desktop" | "phone" }[] }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const total = devices.length;
+  const step = useTicker(ref, total + 7, 380); // a few extra steps to hold the result
+  return (
+    <div ref={ref} className="h-full">
+      <Window address={command}>
+        <div className="grid grid-cols-5 gap-1.5 font-sans">
+          {devices.map((device, i) => {
+            const done = step > i;
+            const running = step === i;
+            const Icon = device.type === "phone" ? Smartphone : Monitor;
+            return (
+              <div
+                key={device.name}
+                className={`flex flex-col items-center gap-1 rounded-md border px-1 py-1.5 transition-colors duration-300 ${
+                  done
+                    ? "border-emerald-400/50 bg-emerald-400/10"
+                    : running
+                      ? "border-[#22d3ee]/60 bg-[#22d3ee]/10"
+                      : "border-white/10 bg-white/[0.03]"
+                }`}
+              >
+                <span className="relative">
+                  <Icon className={`h-4 w-4 ${done ? "text-emerald-300" : running ? "text-[#22d3ee]" : "text-slate-500"}`} />
+                  {done && <Check className="absolute -right-1.5 -top-1.5 h-2.5 w-2.5 rounded-full bg-emerald-400 text-[#0b0a1f]" strokeWidth={4} />}
+                </span>
+                <span className={`w-full truncate text-center text-[9px] leading-none ${done ? "text-slate-200" : "text-slate-500"}`}>{device.name}</span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-2 space-y-1.5 font-sans text-[10px]">
+          <p className={`flex items-center justify-between rounded border px-2 py-1 transition-all duration-500 ${step > total ? "border-[#a78bfa]/50 bg-[#915eff]/15 opacity-100" : "border-white/10 opacity-40"}`}>
+            <span className="font-semibold text-[#c4b5fd]">axe-core · WCAG 2.1 AA</span>
+            <span className={step > total ? "text-emerald-300" : "text-slate-500"}>{step > total ? "0 violations ✓" : "scanning…"}</span>
+          </p>
+          <p className={`flex items-center justify-between rounded border px-2 py-1 transition-all duration-500 ${step > total + 1 ? "border-[#22d3ee]/40 bg-[#22d3ee]/10 opacity-100" : "border-white/10 opacity-40"}`}>
+            <span className="font-semibold text-[#67e8f9]">HTML report + screenshots</span>
+            <span className={step > total + 1 ? "text-emerald-300" : "text-slate-500"}>{step > total + 1 ? `${total}/${total} green` : "…"}</span>
+          </p>
+        </div>
+      </Window>
+    </div>
+  );
+};
+
+/** The WhatsApp bot (example shop from the project): confirm an order with buttons, then an AI answer. */
+const CHAT: { from: "shop" | "bot" | "customer"; text: string; rtl?: boolean; buttons?: boolean; typing?: boolean }[] = [
+  { from: "shop", text: "New order · Montre X8 · 4500 DA · Oran" },
+  { from: "bot", text: "مرحبا Ali 👋 شكرا على طلبك: Montre X8 بسعر 4500 دج، التوصيل إلى Oran. هل تؤكد الطلب؟", rtl: true, buttons: true },
+  { from: "customer", text: "تأكيد ✅", rtl: true },
+  { from: "bot", text: "✅ تم تأكيد طلبك!", rtl: true },
+  { from: "customer", text: "chhal livraison l Oran?" },
+  { from: "bot", text: "Claude AI is typing…", typing: true },
+  { from: "bot", text: "🚚 التوصيل إلى وهران: 600-900 دج، خلال 24-72 ساعة", rtl: true },
+];
+
+const WhatsAppRun = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const step = useTicker(ref, CHAT.length + 4, 900);
+  const shown = CHAT.slice(0, Math.min(step + 1, CHAT.length))
+    // The "typing…" bubble disappears once the answer arrives.
+    .filter((m, i, list) => !(m.typing && i < list.length - 1));
+  const visible = shown.slice(-4);
+  const confirmed = step >= 2;
+  return (
+    <div ref={ref} className="h-full">
+      <Window address="WhatsApp · Order bot · Claude AI">
+        <div className="flex h-full flex-col justify-end gap-1.5 font-sans text-[11px] leading-snug">
+          {visible.map((m) =>
+            m.from === "shop" ? (
+              <p key={m.text} className="self-center rounded-full bg-white/10 px-2.5 py-0.5 text-[9.5px] text-slate-300">
+                🛒 {m.text}
+              </p>
+            ) : (
+              <div
+                key={m.text}
+                dir={m.rtl ? "rtl" : "ltr"}
+                className={`max-w-[85%] rounded-lg px-2.5 py-1.5 ${
+                  m.from === "customer"
+                    ? "self-end rounded-br-sm bg-[#1f7a5a] text-white"
+                    : "self-start rounded-bl-sm bg-[#1c1840] text-slate-100 ring-1 ring-white/10"
+                } ${m.typing ? "animate-pulse italic text-[#c4b5fd]" : ""}`}
+              >
+                {m.text}
+                {m.buttons && (
+                  <span className="mt-1.5 flex gap-1.5">
+                    <span className={`flex-1 rounded px-2 py-0.5 text-center text-[10px] font-semibold transition-colors ${confirmed ? "bg-emerald-500 text-white" : "bg-white/10 text-emerald-300"}`}>
+                      تأكيد ✅
+                    </span>
+                    <span className="flex-1 rounded bg-white/10 px-2 py-0.5 text-center text-[10px] font-semibold text-rose-300">إلغاء ❌</span>
+                  </span>
+                )}
+              </div>
+            )
+          )}
+        </div>
+      </Window>
+    </div>
+  );
+};
+
 const LiveDemo = ({ demo, label }: { demo: TDemo; label: string }) => (
   // One image for assistive technology; the moving text inside is decoration.
   <div role="img" aria-label={label} className="h-full w-full">
@@ -191,6 +298,8 @@ const LiveDemo = ({ demo, label }: { demo: TDemo; label: string }) => (
       {demo.kind === "tests" && <TestRun command={demo.command} tests={demo.tests} />}
       {demo.kind === "apply" && <ApplyRun />}
       {demo.kind === "seo" && <SeoRun />}
+      {demo.kind === "matrix" && <MatrixRun command={demo.command} devices={demo.devices} />}
+      {demo.kind === "whatsapp" && <WhatsAppRun />}
     </div>
   </div>
 );

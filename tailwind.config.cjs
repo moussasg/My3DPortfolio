@@ -35,6 +35,11 @@ module.exports = {
           "0%, 100%": { transform: "translateZ(60px) translateY(0)" },
           "50%": { transform: "translateZ(60px) translateY(-8px)" },
         },
+        // Phone hero cube: one slow turn, always tipped towards the visitor so its top shows.
+        "cube-turn": {
+          "0%": { transform: "rotateX(-22deg) rotateY(-30deg)" },
+          "100%": { transform: "rotateX(-22deg) rotateY(-390deg)" },
+        },
       },
       animation: {
         // Front-end project cards: scroll down the site, pause, scroll back up (distance set per card).
@@ -43,6 +48,7 @@ module.exports = {
         shine: "shine 3.5s ease-in-out infinite",
         "spin-slow": "spin 6s linear infinite",
         float: "float 6s ease-in-out infinite",
+        "cube-turn": "cube-turn 14s linear infinite",
       },
       screens: {
         xs: "450px",

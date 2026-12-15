@@ -84,7 +84,11 @@ export type TEducation = {
 export type TDemo =
   | { kind: "tests"; command: string; tests: string[] }
   | { kind: "apply" }
-  | { kind: "seo" };
+  | { kind: "seo" }
+  /** A grid of browsers and phones that turn green one by one, then the accessibility and report checks. */
+  | { kind: "matrix"; command: string; devices: { name: string; type: "desktop" | "phone" }[] }
+  /** A WhatsApp chat: order confirmation with buttons, then an AI answer to a customer question. */
+  | { kind: "whatsapp" };
 
 export type TQAProject = {
   /** Badge on the picture, for example "QA AUTOMATION". */
@@ -95,7 +99,8 @@ export type TQAProject = {
   url?: string;
   /** Why the project is not public (shown on hover / tap). */
   privateNote?: string;
-  image: string;
+  /** Picture shown when there is no `demo` (a project with a demo does not need one). */
+  image?: string;
   imageAlt: string;
   /** Plays an animated preview in place of the picture. */
   demo?: TDemo;

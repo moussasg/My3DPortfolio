@@ -5,6 +5,7 @@ import * as THREE from "three";
 
 import { config } from "../../constants/config";
 import { setCvRole, useCvRole } from "../../utils/cvRole";
+import { heroBurstElapsed } from "../../utils/heroBurst";
 import { CanvasErrorBoundary } from "./CanvasErrorBoundary";
 
 /**
@@ -190,6 +191,60 @@ const Orbit = ({ animate }: { animate: boolean }) => {
   );
 };
 
+/** How long the first-scroll burst lasts (logo spin and shockwaves), in milliseconds. */
+// Short on purpose: it starts on the very first scroll and is over before a fast scroller leaves the hero.
+const BURST_MS = 750;
+// Ease OUT: fastest on the very first frame, then it slows down to land. (An ease-in-out curve
+// starts slowly and looked like a delay: after 150 ms the logo had turned only about 7°.)
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+/** On the first scroll: the logo does a full turn with a pulse, while two rings of light ripple out of it. */
+const Burst = ({ children }: { children: React.ReactNode }) => {
+  const logo = useRef<THREE.Group>(null);
+  const waves = useRef<(THREE.Mesh | null)[]>([]);
+
+  useFrame(() => {
+    const elapsed = heroBurstElapsed();
+    if (!logo.current) return;
+    if (elapsed < 0 || elapsed > BURST_MS + 600) {
+      logo.current.rotation.y = 0;
+      logo.current.scale.setScalar(1);
+      waves.current.forEach((w) => w && (w.visible = false));
+      return;
+    }
+    const t = Math.min(elapsed / BURST_MS, 1);
+    logo.current.rotation.y = easeOutCubic(t) * Math.PI * 2;
+    logo.current.scale.setScalar(1 + Math.sin(Math.PI * t) * 0.18);
+
+    // Two shockwaves: the first one right away, the second 80 ms later.
+    waves.current.forEach((wave, i) => {
+      if (!wave) return;
+      const w = (elapsed - i * 80) / 550;
+      wave.visible = w > 0 && w < 1;
+      if (!wave.visible) return;
+      wave.scale.setScalar(0.6 + w * 3.2);
+      (wave.material as THREE.MeshBasicMaterial).opacity = (1 - w) * 0.9;
+    });
+  });
+
+  return (
+    <>
+      <group ref={logo}>{children}</group>
+      {[0, 1].map((i) => (
+        <mesh key={i} ref={(el) => (waves.current[i] = el)} visible={false}>
+          <torusGeometry args={[1, 0.025, 8, 96]} />
+          <meshBasicMaterial
+            color={i ? "#22d3ee" : "#a78bfa"}
+            transparent
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+          />
+        </mesh>
+      ))}
+    </>
+  );
+};
+
 /** The whole piece turns a little towards the mouse (no dragging needed). */
 const Scene = ({ animate }: { animate: boolean }) => {
   const group = useRef<THREE.Group>(null);
@@ -217,7 +272,13 @@ const Scene = ({ animate }: { animate: boolean }) => {
   return (
     <group ref={group}>
       <Float speed={animate ? 1.6 : 0} rotationIntensity={0.25} floatIntensity={0.6}>
-        <Logo />
+        {animate ? (
+          <Burst>
+            <Logo />
+          </Burst>
+        ) : (
+          <Logo />
+        )}
       </Float>
       <Orbit animate={animate} />
       {animate && <Sparkles count={36} scale={[6, 4.5, 3]} size={2.2} speed={0.35} color="#a78bfa" opacity={0.8} />}

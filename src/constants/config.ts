@@ -41,6 +41,8 @@ type TConfig = {
     pressSource: { publisher: string; url: string };
     location: string;
     availability: string;
+    /** Phones: the same, in fewer words. */
+    availabilityShort: string;
   };
   social: {
     github: string;
@@ -73,7 +75,8 @@ type TConfig = {
 
 export const config: TConfig = {
   html: {
-    title: "Moussa Souag | Software Engineer",
+    // Kept the same as the <title> in index.html (App.tsx sets it again after loading).
+    title: "Moussa Souag | Software Engineer · QA & AI Automation",
     fullName: "Moussa Souag",
     email: "moussaswag5@gmail.com",
   },
@@ -98,6 +101,7 @@ export const config: TConfig = {
     },
     location: "Algiers, Algeria",
     availability: "Open to worldwide remote & on-site roles (UAE, GCC)",
+    availabilityShort: "Remote & on-site (UAE, GCC)",
   },
   social: {
     github: "https://github.com/moussasg",

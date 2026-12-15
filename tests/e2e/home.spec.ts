@@ -6,7 +6,7 @@ test.describe('Home page', () => {
   });
 
   test('page has the right title', async ({ page }) => {
-    await expect(page).toHaveTitle('Moussa Souag | Software Engineer');
+    await expect(page).toHaveTitle('Moussa Souag | Software Engineer · QA & AI Automation');
   });
 
   test('hero shows my name, role and years in software', async ({ portfolio, page }) => {

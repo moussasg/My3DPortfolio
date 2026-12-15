@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion";
 
 import { ViewMyweb } from "../../assets";
 import { SectionWrapper } from "../../hoc";
-import { projects, qaProjects, seoProjects } from "../../constants";
+import { aiProjects, projects, qaProjects, seoProjects } from "../../constants";
 import { fadeIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
@@ -200,20 +200,28 @@ const Works = () => {
       <GroupTitle id="projects-qa" number="01" title="QA Automation" className="mt-10" />
       {/* Grids instead of wrapping rows: no lonely card with an empty gap beside it.
           grid-cols-1 (minmax(0, 1fr)) keeps the one-line demo text from widening a card past a phone screen. */}
-      <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3">
+      {/* Two QA projects: two columns, so no empty third slot on wide screens. */}
+      <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2">
         {qaProjects.map((project, index) => (
           <QAProjectCard key={project.title} index={index} {...project} />
         ))}
       </div>
 
-      <GroupTitle id="projects-seo" number="02" title="SEO" className="mt-16" />
+      <GroupTitle id="projects-ai" number="02" title="AI Automation" className="mt-16" />
+      <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2">
+        {aiProjects.map((project, index) => (
+          <QAProjectCard key={project.title} index={index} {...project} />
+        ))}
+      </div>
+
+      <GroupTitle id="projects-seo" number="03" title="SEO" className="mt-16" />
       <div className="mt-6 grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3">
         {seoProjects.map((project, index) => (
           <QAProjectCard key={project.title} index={index} {...project} />
         ))}
       </div>
 
-      <GroupTitle id="projects-frontend" number="03" title="Front-End Development" className="mt-16" />
+      <GroupTitle id="projects-frontend" number="04" title="Front-End Development" className="mt-16" />
       <div className="flex w-full">
         <motion.p
           variants={fadeIn("", "", 0.1, 1)}

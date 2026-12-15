@@ -1,26 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { styles } from "../constants/styles";
 import { sectionReveal } from "../utils/motion";
+import { useScroll3D } from "../utils/useScroll3D";
 
 interface Props {
   Component: React.ElementType;
   idName: string;
 }
-
-/** True on screens wide enough for the 3D tilt (phones get the plain fade-up only). */
-const useWideScreen = () => {
-  const [wide, setWide] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px)");
-    setWide(query.matches);
-    const onChange = (e: MediaQueryListEvent) => setWide(e.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-  return wide;
-};
 
 const SectionWrapper = (
   Component: Props["Component"],
@@ -29,16 +17,10 @@ const SectionWrapper = (
   function HOC() {
     const ref = useRef<HTMLDivElement>(null);
     const reduceMotion = useReducedMotion();
-    const wide = useWideScreen();
 
-    // 0 when the section's top enters the bottom of the screen, 1 when it reaches 30% from the top.
-    const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.3"] });
-    const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
-    // The section starts tipped back (its bottom further away) and rises flat as it arrives.
-    const rotateX = useTransform(progress, [0, 1], [-16, 0]);
-    const scale = useTransform(progress, [0, 1], [0.9, 1]);
-
-    const tilt = wide && !reduceMotion;
+    // Every block of the section swings in from the depth and sinks away again as the page scrolls.
+    // Phones get a smaller version; visitors who ask their device for less motion get a calmer one (never a flat page).
+    useScroll3D(ref, !!reduceMotion);
 
     return (
       <motion.section
@@ -54,16 +36,9 @@ const SectionWrapper = (
       >
         <span className="hash-span">&nbsp;</span>
 
-        <motion.div
-          ref={ref}
-          style={
-            tilt
-              ? { rotateX, scale, transformPerspective: 1400, transformOrigin: "50% 0%" }
-              : undefined
-          }
-        >
+        <div ref={ref}>
           <Component />
-        </motion.div>
+        </div>
       </motion.section>
     );
   };

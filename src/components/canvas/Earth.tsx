@@ -1,6 +1,7 @@
 import { Suspense, useMemo } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { Center, OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import type { Object3D } from "three";
 
 import CanvasLoader from "../layout/Loader";
 import { CanvasErrorBoundary } from "./CanvasErrorBoundary";
@@ -9,15 +10,21 @@ import WhenVisible from "./WhenVisible";
 const Earth = () => {
   const earth = useGLTF("./earth_hologram/scene.gltf");
   // Keep only the globe and its rings: the model's "holo room" walls showed as a black box on the page.
+  // They are removed (not just hidden), so <Center> below measures the globe alone.
   useMemo(() => {
+    const extras: Object3D[] = [];
     earth.scene.traverse((node) => {
       // three.js turns spaces in names into underscores ("holo room" → "holo_room").
-      if (/holo[ _]?room|boards/i.test(node.name)) node.visible = false;
+      if (/holo[ _]?room|boards/i.test(node.name)) extras.push(node);
     });
+    extras.forEach((node) => node.removeFromParent());
   }, [earth.scene]);
   return (
-    // Smaller now that the room is gone, so the rings fit inside the canvas instead of being cut off.
-    <primitive object={earth.scene} scale={1.7} position-y={0.4} rotation-y={0} />
+    // <Center> puts the middle of the globe on the point the camera looks at, so the Earth sits
+    // in the middle of its box: level with the middle of the contact form.
+    <Center>
+      <primitive object={earth.scene} scale={1.7} />
+    </Center>
   );
 };
 

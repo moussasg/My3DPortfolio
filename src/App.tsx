@@ -17,6 +17,8 @@ import { Tech } from "./components/sections/Tech";
 import Education from "./components/sections/Education";
 import SectionDivider from "./components/atoms/SectionDivider";
 import { ScrollBackground, ScrollProgress } from "./components/layout/ScrollEffects";
+import { WarpPortal } from "./components/layout/WarpPortal";
+import SoundEffects from "./components/layout/SoundEffects";
 import { DESKTOP_3D_QUERY, useMediaQuery } from "./utils/useMediaQuery";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,6 +56,10 @@ const App = () => {
       <ScrollProgress />
       {/* 3D shapes behind every section; the camera travels through them as the page scrolls. */}
       <ScrollBackground />
+      {/* Signature transition: glowing rings and light streaks fly at you between sections. */}
+      <WarpPortal />
+      {/* Soft click, scroll and section sounds (after the first click), with a mute button bottom-left. */}
+      <SoundEffects />
       {showScrollTop && (
         <button
           type="button"
