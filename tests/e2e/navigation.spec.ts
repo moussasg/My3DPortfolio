@@ -48,14 +48,20 @@ test.describe('Navigation', () => {
     }
   });
 
-  test('navbar shows the Facebook and TikTok pages, opening in a new tab', async ({ page }) => {
+  test('navbar shows the Facebook, TikTok and Instagram pages, opening in a new tab', async ({ portfolio, page, isMobile }) => {
     const nav = page.getByRole('navigation');
+    // The full name fits next to the buttons: it is not cut with "…".
+    const name = nav.getByText('Moussa Software', { exact: true });
+    expect(await name.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    // On phones the buttons are inside the menu, so the name has room in the bar.
+    if (isMobile) await portfolio.menuButton.click();
     for (const { name, href } of [
       { name: 'Facebook page (opens in a new tab)', href: /^https:\/\/www\.facebook\.com\/people\/Moussa-Software-.*\/61597434161115\/$/ },
       { name: 'TikTok page (opens in a new tab)', href: 'https://www.tiktok.com/@moussa.software' },
+      { name: 'Instagram page (opens in a new tab)', href: 'https://www.instagram.com/moussa.softwaredxb/' },
     ]) {
       const link = nav.getByRole('link', { name, exact: true });
-      await expect(link).toBeVisible(); // on phones too, next to the menu button
+      await expect(link).toBeVisible();
       await expect(link).toHaveAttribute('href', href);
       await expect(link).toHaveAttribute('target', '_blank');
     }

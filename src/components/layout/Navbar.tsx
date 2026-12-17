@@ -112,28 +112,31 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Desktop navigation, then the Facebook and TikTok buttons */}
-        {/* From 768 px: below that, the name, 5 links and 2 buttons do not fit on one line. */}
-        <div className="hidden shrink-0 items-center gap-4 md:flex lg:gap-8">
-          <ul className="flex list-none flex-row gap-4 lg:gap-10">
+        {/* Desktop navigation, then the Facebook, TikTok and Instagram buttons */}
+        {/* From 1024 px: below that, the full name, 5 links and 3 buttons do not fit on one line. */}
+        <div className="hidden shrink-0 items-center gap-8 lg:flex">
+          <ul className="flex list-none flex-row gap-10">
             {navLinks.map(nav => (
               <li
                 key={nav.id}
                 className={`${
                   active === nav.id ? 'text-white' : 'text-secondary'
-                } cursor-pointer text-[15px] font-medium hover:text-white lg:text-[18px]`}
+                } cursor-pointer text-[18px] font-medium hover:text-white`}
                 onClick={() => handleClick(nav.id)}
               >
                 <a href={`#${nav.id}`}>{nav.title}</a>
               </li>
             ))}
           </ul>
-          <NavSocials className="border-l border-white/15 pl-4 lg:pl-8" />
+          <NavSocials className="border-l border-white/15 pl-8" />
         </div>
 
-        {/* Mobile navigation: Facebook and TikTok buttons, then the menu button */}
-        <div className="flex shrink-0 items-center justify-end gap-2 md:hidden">
-          <NavSocials />
+        {/* Phones and tablets: the social buttons (from 640 px), then the menu button. */}
+        {/* On phones the buttons are inside the menu instead, so the name is never cut. */}
+        <div className="flex shrink-0 items-center justify-end gap-2 lg:hidden">
+          <div className="hidden sm:block">
+            <NavSocials />
+          </div>
           <button
             type="button"
             aria-label={toggle ? 'Close menu' : 'Open menu'}
@@ -236,6 +239,15 @@ const Navbar = () => {
                       );
                     })}
                   </ul>
+
+                  {/* Phones only: the social buttons, which do not fit next to the name in the bar. */}
+                  <motion.div
+                    variants={card}
+                    className="relative mt-2.5 flex items-center justify-between rounded-2xl bg-white/5 py-2.5 pl-4 pr-2.5 sm:hidden"
+                  >
+                    <span className="text-[14px] font-semibold text-secondary">Follow me</span>
+                    <NavSocials />
+                  </motion.div>
                 </motion.div>
               </>
             )}

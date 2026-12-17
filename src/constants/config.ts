@@ -50,6 +50,7 @@ type TConfig = {
     linkedin: string;
     facebook: string;
     tiktok: string;
+    instagram: string;
     /** WhatsApp number in international format, digits only (for wa.me links). */
     whatsapp: string;
   };
@@ -102,6 +103,7 @@ export const config: TConfig = {
     facebook: "https://www.facebook.com/people/Moussa-Software-%D9%85%D9%86-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D9%84%D8%AF%D8%A8%D9%8A/61597434161115/",
     // Without the share-tracking part (?_r=...&_t=...) of the copied link.
     tiktok: "https://www.tiktok.com/@moussa.software",
+    instagram: "https://www.instagram.com/moussa.softwaredxb/",
     whatsapp: "213553283176",
   },
   contact: {

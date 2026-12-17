@@ -5,7 +5,7 @@ import { SectionWrapper } from "../../hoc";
 import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
-import { FacebookIcon, TikTokIcon, WhatsAppIcon } from "../atoms/BrandIcons";
+import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "../atoms/BrandIcons";
 import { setCvRole, useCvRole } from "../../utils/cvRole";
 import { DESKTOP_3D_QUERY, useMediaQuery } from "../../utils/useMediaQuery";
 const Earthcanvas = lazy(() => import("../canvas/Earth"));
@@ -187,7 +187,7 @@ const Contact = () => {
         )}
       </div>
 
-      {/* Find me elsewhere: GitHub, LinkedIn, Facebook and TikTok. */}
+      {/* Find me elsewhere: GitHub, LinkedIn, Facebook, TikTok and Instagram. */}
       <ul className="mt-14 flex list-none items-center justify-center gap-x-4">
         <li>
           <a href={config.social.github} target="_blank" rel="noopener noreferrer" className="block transition hover:-translate-y-0.5">
@@ -219,6 +219,17 @@ const Contact = () => {
             className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white ring-1 ring-white/20 transition hover:-translate-y-0.5"
           >
             <TikTokIcon className="h-5 w-5 [filter:drop-shadow(-1.5px_-1px_0_#25f4ee)_drop-shadow(1.5px_1px_0_#fe2c55)]" />
+          </a>
+        </li>
+        <li>
+          <a
+            href={config.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label="Instagram"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)] text-white transition hover:-translate-y-0.5"
+          >
+            <InstagramIcon className="h-5 w-5" />
           </a>
         </li>
       </ul>

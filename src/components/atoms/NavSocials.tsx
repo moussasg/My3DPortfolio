@@ -1,5 +1,5 @@
 import { config } from "../../constants/config";
-import { FacebookIcon, TikTokIcon } from "./BrandIcons";
+import { FacebookIcon, InstagramIcon, TikTokIcon } from "./BrandIcons";
 
 const LINKS = [
   {
@@ -18,9 +18,17 @@ const LINKS = [
     hover: "hover:border-[#25f4ee] hover:bg-black focus-visible:bg-black hover:shadow-[-3px_0_14px_rgba(37,244,238,0.55),3px_0_14px_rgba(254,44,85,0.55)]",
     icon: "group-hover:[filter:drop-shadow(-1.5px_-1px_0_#25f4ee)_drop-shadow(1.5px_1px_0_#fe2c55)]",
   },
+  {
+    name: "Instagram",
+    href: config.social.instagram,
+    Icon: InstagramIcon,
+    // Instagram's yellow → pink → purple gradient when hovered or focused.
+    hover: "hover:border-[#d62976] hover:bg-[linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)] focus-visible:bg-[linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)] hover:shadow-[0_0_18px_rgba(214,41,118,0.6)]",
+    icon: "",
+  },
 ];
 
-/** Facebook and TikTok buttons for the navbar: small round icons that light up in their brand colours. */
+/** Facebook, TikTok and Instagram buttons for the navbar: small round icons that light up in their brand colours. */
 const NavSocials = ({ className = "" }: { className?: string }) => (
   <ul className={`flex list-none items-center gap-2 ${className}`}>
     {LINKS.map(({ name, href, Icon, hover, icon }) => (
