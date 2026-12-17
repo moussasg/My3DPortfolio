@@ -3,23 +3,6 @@
   <!-- The portfolio (one page) -->
   <url>
     <loc>https://moussasg.vercel.app/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <!-- The CVs, so a search for "Moussa Souag CV" can find them -->
-  <url>
-    <loc>https://moussasg.vercel.app/Software_Engineer_CV.pdf</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://moussasg.vercel.app/QA_Automation_CV.pdf</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://moussasg.vercel.app/Frontend_Developer_CV.pdf</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://moussasg.vercel.app/SEO_Specialist_CV.pdf</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

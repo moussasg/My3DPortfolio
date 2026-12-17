@@ -82,7 +82,7 @@ const TestRun = ({ command, tests }: { command: string; tests: string[] }) => {
 };
 
 const APPLY_FIELDS = [
-  ["Full name", "Moussa Souag"],
+  ["Full name", "Moussa"],
   ["Job title", "Software Engineer"],
   ["Experience", "3 years"],
   ["Location", "Dubai · Remote"],

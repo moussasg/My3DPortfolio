@@ -1,15 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
-import { isSoundRunning, setSoundEnabled, tap, unlock, useSoundEnabled, useSoundReady } from "../../utils/sound";
+import { hushWhileJumping, isSoundRunning, setSoundEnabled, unlock, useSoundEnabled, useSoundReady } from "../../utils/sound";
 
-/** What counts as "clickable" for the click sound. */
-const CLICKABLE = "a, button, label, summary, [role='button'], input, select, textarea";
+/** Links that move the page to a part of it ("#projects", "#contact", the logo back to "/"). */
+const JUMP_LINK = "a[href^='#'], a[href='/']";
 
 /**
- * Wires the sound effects to the page and shows the small mute button in the bottom-left corner.
- * Kept deliberately sparse: a click sound on buttons and links, and one soft tone when a new
- * section arrives. Scrolling itself makes no sound.
+ * Wires the sound to the page and shows the small mute button in the bottom-left corner.
+ * The only sound is the section circle, and only while the visitor scrolls themselves:
+ * clicks and taps are silent, and so are the jumps made by links.
  */
 const SoundEffects = () => {
   const on = useSoundEnabled();
@@ -20,19 +20,14 @@ const SoundEffects = () => {
   const playingAtStart = useRef(false);
 
   useEffect(() => {
-    // The audio engine may only start inside a real gesture. With a mouse that is the button going
-    // down; on a touch screen it is the finger coming UP (finger-down does not count, because it may
-    // be the start of a scroll). So: mouse clicks sound on pointerdown, finger taps on pointerup.
-    // A finger that scrolls gets "pointercancel" instead of "pointerup", so scrolling stays silent.
+    // The audio engine may only start inside a real gesture (a click, a tap or a key), so every
+    // gesture wakes it up. The gesture itself makes no sound.
     const onGesture = (e: Event) => {
       // Every click or tap begins with pointerdown, every key press with keydown.
       if (e.type === "pointerdown" || e.type === "keydown") playingAtStart.current = isSoundRunning();
       unlock();
-      if (!(e instanceof PointerEvent)) return;
-      const isMouse = e.pointerType === "mouse";
-      const soundNow = isMouse ? e.type === "pointerdown" : e.type === "pointerup";
-      const target = e.target as Element | null;
-      if (soundNow && target?.closest?.(CLICKABLE)) tap();
+      // A link that moves the page: no circle sounds on the way (only the visitor's own scroll has sound).
+      if (e.type === "click" && (e.target as Element | null)?.closest?.(JUMP_LINK)) hushWhileJumping();
     };
     // Every kind of tap and click: each browser accepts a different one to allow sound (Chrome
     // accepts the button going down; Safari, iPhones and Firefox only the full click or the finger

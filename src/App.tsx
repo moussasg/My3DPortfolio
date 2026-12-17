@@ -19,6 +19,7 @@ import SectionDivider from "./components/atoms/SectionDivider";
 import { ScrollBackground, ScrollProgress } from "./components/layout/ScrollEffects";
 import { WarpPortal } from "./components/layout/WarpPortal";
 import SoundEffects from "./components/layout/SoundEffects";
+import { hushWhileJumping } from "./utils/sound";
 import { DESKTOP_3D_QUERY, useMediaQuery } from "./utils/useMediaQuery";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,20 +46,25 @@ const App = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToTop = () =>
+  // No circle sounds on the way up: only the visitor's own scrolling has sound.
+  const scrollToTop = () => {
+    hushWhileJumping();
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
 
   return (
     <BrowserRouter>
       {/* Visitors who ask their OS to reduce motion get no sliding, bouncing or looping animations. */}
       <MotionConfig reducedMotion="user">
-      <div className="bg-primary relative z-0">
+      {/* overflow-clip: blocks tilted by the 3D scroll effect must not make the page taller than its
+          content (they left an empty strip under Contact). Unlike overflow-hidden, it keeps the page scrolling normally. */}
+      <div className="bg-primary relative z-0 overflow-clip">
       <ScrollProgress />
       {/* 3D shapes behind every section; the camera travels through them as the page scrolls. */}
       <ScrollBackground />
       {/* Signature transition: glowing rings and light streaks fly at you between sections. */}
       <WarpPortal />
-      {/* Soft click, scroll and section sounds (after the first click), with a mute button bottom-left. */}
+      {/* The section circle sound while the visitor scrolls (after the first click), with a mute button bottom-left. */}
       <SoundEffects />
       {showScrollTop && (
         <button

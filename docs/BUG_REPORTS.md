@@ -34,7 +34,7 @@ Defects found while testing this website (automated Playwright runs and manual c
 - **Expected:** A hamburger icon is shown; tapping it opens the navigation menu.
 - **Actual:** The icon is not shown. The navbar title ("Moussa | QA Automation Engineer – Playwright & TypeScript") takes the whole row, and the icon's container shrinks to **0 px** wide.
 - **Root cause:** `Navbar.tsx`: the menu container was `flex-1` and could shrink to zero, while the title could not wrap or truncate.
-- **Fix:** The menu container no longer shrinks, the title truncates if space runs out, and screens narrower than 1280 px show the short name "Moussa Souag". The icon is now a real `<button>` with `aria-label` and `aria-expanded`.
+- **Fix:** The menu container no longer shrinks, the title truncates if space runs out, and screens narrower than 1280 px show the short name. The icon is now a real `<button>` with `aria-label` and `aria-expanded`.
 
 ### BUG-02
 **Whole site goes blank if a 3D model fails to load**
@@ -117,7 +117,7 @@ Defects found while testing this website (automated Playwright runs and manual c
 **`<title>` in index.html differs from the runtime title**
 
 - **Severity:** Low (SEO / link previews)
-- **Actual:** `index.html` contained `" Moussa Souag| QA Automation Engineer – Playwright & TypeScript"`, while `config.ts` changed it at runtime to `"Moussa | QA Automation Engineer – Playwright & TypeScript"`.
+- **Actual:** `index.html` contained `" Moussa | QA Automation Engineer – Playwright & TypeScript"`, while `config.ts` changed it at runtime to `"Moussa | QA Automation Engineer – Playwright & TypeScript"`.
 - **Fix:** Same title in both places. Open Graph tags and a 1200×630 preview image were also added, so links shared on LinkedIn show a proper preview card.
 
 ### BUG-12

@@ -39,3 +39,6 @@ dist-e2e
 
 # Personal notes for Claude Code (not part of the project)
 CLAUDE.md
+
+# Local proof scans (private documents). The site links to the proofs PDF on Google Drive instead.
+public/proofs/

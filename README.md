@@ -2,8 +2,8 @@
 
 [![Playwright Tests](https://github.com/moussasg/My3DPortfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/moussasg/My3DPortfolio/actions/workflows/playwright.yml)
 
-**Moussa Souag, Software Engineer** · 3 years in software (QA Automation · Frontend · SEO)
-🌐 [Live site](https://moussasg.vercel.app/) · 📄 [CV](https://moussasg.vercel.app/Software_Engineer_CV.pdf) · 💼 [LinkedIn](https://www.linkedin.com/in/moussasouag) · 🐞 [Bug reports](docs/BUG_REPORTS.md)
+**Moussa, Software Engineer** (Moussa Software) · 3 years in software (QA Automation · Frontend · SEO)
+🌐 [Live site](https://moussasg.vercel.app/) · ✔ [Proofs (PDF)](https://drive.google.com/file/d/1eNst07bEEWhML7bP7p0_VqyDNj2nngit/view) · 📄 CV on request · 💼 [LinkedIn](https://www.linkedin.com/in/moussasouag) · 🐞 [Bug reports](docs/BUG_REPORTS.md)
 
 This repository contains my portfolio website **and a Playwright test suite** (TypeScript) that checks it on desktop browsers and on iOS and Android phones. GitHub Actions runs the tests automatically.
 
@@ -17,7 +17,7 @@ This repository contains my portfolio website **and a Playwright test suite** (T
 |---|---|
 | `e2e/home.spec.ts` | Page title, my name and role, every section is on the page, "Download CV" link |
 | `e2e/navigation.spec.ts` | Navbar links scroll to their sections (desktop), hamburger menu works (phones) |
-| `e2e/contact-form.spec.ts` | Empty form shows an error; a valid message is sent and confirmed (checks the ready-to-send `mailto:` email link) |
+| `e2e/contact.spec.ts` | Contact opens WhatsApp and email with the message already written: a CV request for the picked role by default, another text per topic |
 | `e2e/responsive.spec.ts` | No sideways scrolling, name and "Download CV" visible on the first screen |
 | `e2e/accessibility.spec.ts` | WCAG 2.1 AA scan with axe-core |
 | `api/api.spec.ts` | HTTP checks without a browser: home page, CV PDF, 3D model files |
@@ -93,7 +93,7 @@ The portfolio combines 3D elements, animations, responsive layouts, and modern f
 | Spline | Interactive 3D elements |
 | Tailwind CSS | Styling |
 | Framer Motion | Animations |
-| `mailto:` link | Contact form opens the visitor's email app (no email service needed) |
+| `wa.me` and `mailto:` links | Contact opens WhatsApp or the visitor's email app with the message already written (no email service needed) |
 | Vercel | Deployment |
 
 ## 📂 Project Structure
@@ -141,7 +141,7 @@ cd My3DPortfolio
 npm install
 ```
 
-The contact form needs no email service, key or `.env` file: after "Send", a link opens the visitor's own email app with the message ready to send.
+The Contact section needs no email service, key or `.env` file: the visitor picks a topic, then WhatsApp or their own email app opens with the message ready to send.
 
 ### 4. Start the development server
 

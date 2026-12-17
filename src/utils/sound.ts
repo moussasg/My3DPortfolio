@@ -1,11 +1,9 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Professional UI sounds, generated in code with the Web Audio API (no audio files, no music).
- * Short, quiet and dry, like a well-made desktop app, not a game:
- * - tap():    a crisp, muted click for buttons and links (a quality keyboard key / trackpad click);
- * - arrive(): one soft, low confirmation tone when the visitor enters a new section
- *   (scrolling itself is silent: no sound while the page moves).
+ * The page's only sound, generated in code with the Web Audio API (no audio files, no music):
+ * arrive(), one short tone when a section circle appears while the visitor scrolls.
+ * Clicks and taps make no sound, and neither do jumps made by a link or button (see hushWhileJumping).
  *
  * Browsers only allow sound after the visitor has clicked, tapped or pressed a key once, so the
  * audio engine starts at that first gesture. The visitor can mute it; the choice is remembered.
@@ -96,34 +94,6 @@ export const useSoundReady = () =>
     isSoundRunning
   );
 
-/** A very short band of noise: the "click" part of a physical button. */
-const transient = (ac: AudioContext, at: number, freq: number, gain: number, length: number) => {
-  const src = ac.createBufferSource();
-  src.buffer = noise;
-  const band = ac.createBiquadFilter();
-  band.type = "bandpass";
-  band.frequency.value = freq;
-  band.Q.value = 1.2;
-  const amp = ac.createGain();
-  amp.gain.setValueAtTime(gain, at);
-  amp.gain.exponentialRampToValueAtTime(0.0001, at + length);
-  src.connect(band).connect(amp).connect(master!);
-  src.start(at, 0, length + 0.01);
-};
-
-/** A low, soft sine "body" under a click, so it sounds solid instead of thin. */
-const body = (ac: AudioContext, at: number, freq: number, gain: number, length: number) => {
-  const osc = ac.createOscillator();
-  osc.type = "sine";
-  osc.frequency.value = freq;
-  const amp = ac.createGain();
-  amp.gain.setValueAtTime(gain, at);
-  amp.gain.exponentialRampToValueAtTime(0.0001, at + length);
-  osc.connect(amp).connect(master!);
-  osc.start(at);
-  osc.stop(at + length + 0.01);
-};
-
 /**
  * Runs `play` now if the engine is running, or right after it wakes up. On phones the engine is
  * still waking up during the first tap, and that tap used to make no sound at all.
@@ -155,14 +125,40 @@ if (typeof document !== "undefined") {
   window.addEventListener("focus", wake);
 }
 
-/** Crisp, muted click for buttons and links (about 30 ms). */
-export const tap = () =>
-  whenRunning((ac) => {
-    if (!noise) return;
-    const now = ac.currentTime;
-    transient(ac, now, 2600, 0.22, 0.018);
-    body(ac, now, 190, 0.12, 0.035);
-  });
+let hushed = false;
+let stopHush: (() => void) | null = null;
+
+/**
+ * Sound only when the visitor scrolls THEMSELVES. A link or button that moves the page ("Request CV",
+ * "View Projects", the menu, "back to top") slides it past section circles: those stay silent.
+ * The silence lasts until the page stops moving (no scroll for 250 ms), ends at once if the visitor
+ * takes over (wheel, finger or key), and lasts 5 seconds at most, whatever happens.
+ */
+export const hushWhileJumping = () => {
+  stopHush?.(); // a new jump replaces the one before
+  hushed = true;
+  let settle = setTimeout(() => stopHush?.(), 600); // the jump can start a moment after the click
+  const limit = setTimeout(() => stopHush?.(), 5000);
+  const moving = () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => stopHush?.(), 250);
+  };
+  const takeOver = () => stopHush?.();
+  stopHush = () => {
+    hushed = false;
+    stopHush = null;
+    clearTimeout(settle);
+    clearTimeout(limit);
+    window.removeEventListener("scroll", moving);
+    window.removeEventListener("wheel", takeOver);
+    window.removeEventListener("touchstart", takeOver);
+    window.removeEventListener("keydown", takeOver);
+  };
+  window.addEventListener("scroll", moving, { passive: true });
+  window.addEventListener("wheel", takeOver, { passive: true });
+  window.addEventListener("touchstart", takeOver, { passive: true });
+  window.addEventListener("keydown", takeOver);
+};
 
 /**
  * The portal rings between sections: a rising "air" swell while the rings fly towards the visitor,
@@ -170,6 +166,7 @@ export const tap = () =>
  * barely play low notes, and a bit louder than the click so it is always heard.
  */
 export const arrive = () =>
+  !hushed &&
   whenRunning((ac) => {
     const now = ac.currentTime;
     if (noise) {

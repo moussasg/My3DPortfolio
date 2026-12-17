@@ -27,6 +27,7 @@ test.describe('Navigation', () => {
       { role: 'SEO', link: 'View SEO Projects', group: '#projects-seo' },
       { role: 'Frontend', link: 'View Front-End Projects', group: '#projects-frontend' },
       { role: 'QA Automation', link: 'View QA Projects', group: '#projects-qa' },
+      { role: 'AI Automation', link: 'View AI Projects', group: '#projects-ai' },
     ];
     for (const { role, link, group } of roles) {
       await portfolio.goto();
@@ -44,6 +45,19 @@ test.describe('Navigation', () => {
       await portfolio.goto();
       await page.getByRole('link', { name: `View ${card} projects` }).click();
       await expect(page.locator(group)).toBeInViewport();
+    }
+  });
+
+  test('navbar shows the Facebook and TikTok pages, opening in a new tab', async ({ page }) => {
+    const nav = page.getByRole('navigation');
+    for (const { name, href } of [
+      { name: 'Facebook page (opens in a new tab)', href: /^https:\/\/www\.facebook\.com\/people\/Moussa-Software-.*\/61597434161115\/$/ },
+      { name: 'TikTok page (opens in a new tab)', href: 'https://www.tiktok.com/@moussa.software' },
+    ]) {
+      const link = nav.getByRole('link', { name, exact: true });
+      await expect(link).toBeVisible(); // on phones too, next to the menu button
+      await expect(link).toHaveAttribute('href', href);
+      await expect(link).toHaveAttribute('target', '_blank');
     }
   });
 

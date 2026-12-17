@@ -6,6 +6,7 @@ import { styles } from '../../constants/styles';
 import { navLinks } from '../../constants';
 import { logo } from '../../assets';
 import { config } from '../../constants/config';
+import NavSocials from '../atoms/NavSocials';
 
 /** What each card of the phone menu shows under its title. */
 const MENU_CARDS: Record<string, { icon: React.ElementType; subtitle: string; accent: string }> = {
@@ -86,7 +87,7 @@ const Navbar = () => {
         scrolled || toggle ? 'bg-primary' : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
         {/* min-w-0 + truncate let the title shrink, so it can never push the menu button off screen */}
         <Link
           to="/"
@@ -111,23 +112,28 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Desktop navigation */}
-        <ul className="hidden shrink-0 list-none flex-row gap-6 sm:flex lg:gap-10">
-          {navLinks.map(nav => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.id ? 'text-white' : 'text-secondary'
-              } cursor-pointer text-[18px] font-medium hover:text-white`}
-              onClick={() => handleClick(nav.id)}
-            >
-              <a href={`#${nav.id}`}>{nav.title}</a>
-            </li>
-          ))}
-        </ul>
+        {/* Desktop navigation, then the Facebook and TikTok buttons */}
+        {/* From 768 px: below that, the name, 5 links and 2 buttons do not fit on one line. */}
+        <div className="hidden shrink-0 items-center gap-4 md:flex lg:gap-8">
+          <ul className="flex list-none flex-row gap-4 lg:gap-10">
+            {navLinks.map(nav => (
+              <li
+                key={nav.id}
+                className={`${
+                  active === nav.id ? 'text-white' : 'text-secondary'
+                } cursor-pointer text-[15px] font-medium hover:text-white lg:text-[18px]`}
+                onClick={() => handleClick(nav.id)}
+              >
+                <a href={`#${nav.id}`}>{nav.title}</a>
+              </li>
+            ))}
+          </ul>
+          <NavSocials className="border-l border-white/15 pl-4 lg:pl-8" />
+        </div>
 
-        {/* Mobile navigation */}
-        <div className="flex shrink-0 items-center justify-end sm:hidden">
+        {/* Mobile navigation: Facebook and TikTok buttons, then the menu button */}
+        <div className="flex shrink-0 items-center justify-end gap-2 md:hidden">
+          <NavSocials />
           <button
             type="button"
             aria-label={toggle ? 'Close menu' : 'Open menu'}

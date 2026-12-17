@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown, BadgeCheck, Mail } from "lucide-react";
 import { config } from "../../constants/config";
 import { setCvRole, useCvRole } from "../../utils/cvRole";
 
 /**
- * One "Download CV" button for every role: the visitor picks a role, the button
- * downloads that role's CV. (Instead of four "Download CV" buttons in a row.)
+ * One "Request CV" button for every role: the visitor picks a role, the button goes to the Contact
+ * section, where WhatsApp and email open with a CV request for that role already written.
+ * The CVs are not public, because they show my full name: I send the right one myself.
  */
 /** Next to it, "View Projects" jumps to the projects of the same role (for example the SEO projects). */
 const CvPicker = () => {
@@ -51,8 +52,9 @@ const CvPicker = () => {
                     checked ? "text-white" : "text-secondary hover:text-white"
                   }`}
                 >
-                  <span className="xs:hidden">{cv.short}</span>
-                  <span className="hidden xs:inline">{cv.label}</span>
+                  {/* Short names up to 768 px wide: five full names only fit on one row on bigger screens. */}
+                  <span className="md:hidden">{cv.short}</span>
+                  <span className="hidden md:inline">{cv.label}</span>
                 </span>
               </label>
             );
@@ -62,15 +64,14 @@ const CvPicker = () => {
 
       <div className="flex flex-wrap items-center gap-3">
       <a
-        href={selected.url}
-        download
+        href="#contact"
         className="group relative inline-flex items-center gap-3 self-start overflow-hidden rounded-xl bg-[#7c3aed] px-4 py-3 text-white xs:px-5 xs:py-2.5 shadow-md shadow-[#7c3aed]/30 transition hover:-translate-y-0.5 hover:bg-[#6d28d9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
-        <Download aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-y-0.5" strokeWidth={2.5} />
+        <Mail aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-y-0.5" strokeWidth={2.5} />
         <span className="flex flex-col leading-tight">
-          <span className="text-[16px] font-bold">Download CV</span>
+          <span className="text-[16px] font-bold">Request CV</span>
           {/* Phones: the picked chip already says which CV, so this line is left out to keep both buttons on one row. */}
-          <span className="hidden text-[12px] font-medium text-white xs:block">{selected.role} · PDF</span>
+          <span className="hidden text-[12px] font-medium text-white xs:block">{selected.role} · by email</span>
         </span>
       </a>
       <a
@@ -84,6 +85,17 @@ const CvPicker = () => {
         <ArrowDown aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
       </a>
       </div>
+      {/* Every claim on this page, backed by a document: the press article, the work letters and the certificates (one PDF on Google Drive). */}
+      <a
+        href={config.proofs}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="See the proofs · الدلائل (PDF, opens in a new tab)"
+        className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3.5 py-1.5 text-[14px] font-semibold text-emerald-300 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <BadgeCheck aria-hidden="true" className="h-4 w-4" />
+        See the proofs · <span lang="ar">الدلائل</span>
+      </a>
     </div>
   );
 };

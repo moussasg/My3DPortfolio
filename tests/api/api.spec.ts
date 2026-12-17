@@ -9,11 +9,10 @@ test.describe('API', () => {
     expect(response.headers()['content-type']).toContain('text/html');
   });
 
-  test('every role CV is available as a PDF', async ({ request }) => {
+  test('the CVs are no longer public (they show the full name)', async ({ request }) => {
     for (const cv of ['/Software_Engineer_CV.pdf', '/QA_Automation_CV.pdf', '/Frontend_Developer_CV.pdf', '/SEO_Specialist_CV.pdf']) {
       const response = await request.get(cv);
-      expect(response.status(), cv).toBe(200);
-      expect(response.headers()['content-type'], cv).toContain('application/pdf');
+      expect(response.headers()['content-type'] ?? '', cv).not.toContain('application/pdf');
     }
   });
 

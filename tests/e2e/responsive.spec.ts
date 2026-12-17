@@ -14,8 +14,8 @@ test.describe('Responsive layout', () => {
     expect(pageWidth).toBeLessThanOrEqual(screenWidth);
   });
 
-  test('name and "Download CV" are visible on the first screen', async ({ portfolio }) => {
+  test('name and "Request CV" are visible on the first screen', async ({ portfolio }) => {
     await expect(portfolio.heroHeading).toBeInViewport();
-    await expect(portfolio.downloadCvButton).toBeInViewport();
+    await expect(portfolio.requestCvButton).toBeInViewport();
   });
 });

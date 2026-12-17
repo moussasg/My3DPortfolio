@@ -12,6 +12,13 @@
   color-scheme: dark;
 }
 
+/* The page's own dark blue behind everything, so the browser's grey never shows: not under the last
+   section, and not when a phone bounces past the top or bottom of the page. */
+html,
+body {
+  background-color: #050816; /* = "primary" in tailwind.config.cjs */
+}
+
 /* Smooth scrolling only for visitors who have not asked their OS to reduce motion. */
 @media (prefers-reduced-motion: no-preference) {
   html {

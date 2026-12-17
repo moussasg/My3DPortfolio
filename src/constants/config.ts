@@ -15,9 +15,8 @@ export type TCv = {
   label: string;
   /** Shorter label for phones, so the four chips fit on one row. */
   short: string;
-  /** Full role name, used in the download link's accessible name. */
+  /** Full role name, shown under "Request CV". */
   role: string;
-  url: string;
   /** Where "View Projects" goes for this role (a project group in the Projects section). */
   projects: { href: string; label: string };
 };
@@ -28,7 +27,9 @@ type TConfig = {
     fullName: string;
     email: string;
   };
-  /** One CV per role (PDFs in the /public folder). The first one is selected by default. */
+  /** My proofs (press article, work letters, certificates) as one PDF on Google Drive, open to anyone with the link. */
+  proofs: string;
+  /** One CV per role. The CVs are not public (they show my full name): visitors ask for one on WhatsApp or by email, in the Contact section. The first role is selected by default. */
   cvs: TCv[];
   hero: {
     name: string;
@@ -47,23 +48,12 @@ type TConfig = {
   social: {
     github: string;
     linkedin: string;
+    facebook: string;
+    tiktok: string;
+    /** WhatsApp number in international format, digits only (for wa.me links). */
+    whatsapp: string;
   };
-  contact: {
-    form: {
-      name: {
-        span: string;
-        placeholder: string;
-      };
-      email: {
-        span: string;
-        placeholder: string;
-      };
-      message: {
-        span: string;
-        placeholder: string;
-      };
-    };
-  } & TSection;
+  contact: TSection;
   sections: {
     about: TSection;
     experience: TSection;
@@ -76,19 +66,21 @@ type TConfig = {
 export const config: TConfig = {
   html: {
     // Kept the same as the <title> in index.html (App.tsx sets it again after loading).
-    title: "Moussa Souag | Software Engineer · QA & AI Automation",
-    fullName: "Moussa Souag",
-    email: "moussaswag5@gmail.com",
+    title: "Moussa Software | Software Engineer · QA & AI Automation",
+    fullName: "Moussa Software",
+    email: "moussasouagqa@gmail.com",
   },
+  proofs: "https://drive.google.com/file/d/1eNst07bEEWhML7bP7p0_VqyDNj2nngit/view",
   cvs: [
-    { id: "software", label: "Software Engineer", short: "Software", role: "Software Engineer", url: "/Software_Engineer_CV.pdf", projects: { href: "#projects", label: "View Projects" } },
-    { id: "qa", label: "QA Automation", short: "QA", role: "QA Automation Engineer", url: "/QA_Automation_CV.pdf", projects: { href: "#projects-qa", label: "View QA Projects" } },
-    { id: "frontend", label: "Frontend", short: "Frontend", role: "Frontend Developer", url: "/Frontend_Developer_CV.pdf", projects: { href: "#projects-frontend", label: "View Front-End Projects" } },
-    { id: "seo", label: "SEO", short: "SEO", role: "SEO Specialist", url: "/SEO_Specialist_CV.pdf", projects: { href: "#projects-seo", label: "View SEO Projects" } },
+    { id: "software", label: "Software Engineer", short: "Software", role: "Software Engineer", projects: { href: "#projects", label: "View Projects" } },
+    { id: "qa", label: "QA Automation", short: "QA", role: "QA Automation Engineer", projects: { href: "#projects-qa", label: "View QA Projects" } },
+    { id: "ai", label: "AI Automation", short: "AI", role: "AI Automation Engineer", projects: { href: "#projects-ai", label: "View AI Projects" } },
+    { id: "frontend", label: "Frontend", short: "Frontend", role: "Frontend Developer", projects: { href: "#projects-frontend", label: "View Front-End Projects" } },
+    { id: "seo", label: "SEO", short: "SEO", role: "SEO Specialist", projects: { href: "#projects-seo", label: "View SEO Projects" } },
   ],
-  // Kept in line with the CVs in /public.
+  // Kept in line with the CVs.
   hero: {
-    name: "Moussa Souag",
+    name: "Moussa",
     role: "Software Engineer",
     experience: { value: 3, label: "Years in Software" },
     claim: "Almost 2 years at MENA's first digital-native storytelling hub: 6 billion views in its first year.",
@@ -106,21 +98,15 @@ export const config: TConfig = {
   social: {
     github: "https://github.com/moussasg",
     linkedin: "https://www.linkedin.com/in/moussasouag",
+    // "Moussa Software من الجزائر لدبي" page.
+    facebook: "https://www.facebook.com/people/Moussa-Software-%D9%85%D9%86-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D9%84%D8%AF%D8%A8%D9%8A/61597434161115/",
+    // Without the share-tracking part (?_r=...&_t=...) of the copied link.
+    tiktok: "https://www.tiktok.com/@moussa.software",
+    whatsapp: "213553283176",
   },
   contact: {
     p: "Get in touch",
     h2: "Contact.",
-    form: {
-      name: {
-        span: "Your Name",
-        placeholder: "What's your name?",
-      },
-      email: { span: "Your Email", placeholder: "What's your email?" },
-      message: {
-        span: "Your Message",
-        placeholder: "What do you want to say?",
-      },
-    },
   },
   sections: { // configs.sections.content
     about: {
