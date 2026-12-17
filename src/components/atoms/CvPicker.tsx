@@ -94,7 +94,7 @@ const CvPicker = () => {
         className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3.5 py-1.5 text-[14px] font-semibold text-emerald-300 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         <BadgeCheck aria-hidden="true" className="h-4 w-4" />
-        See the proofs · <span lang="ar">الدلائل</span>
+        See the proofs · <span lang="ar">الأدلة</span>
       </a>
     </div>
   );
