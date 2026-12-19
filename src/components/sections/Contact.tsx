@@ -5,7 +5,7 @@ import { SectionWrapper } from "../../hoc";
 import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
-import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "../atoms/BrandIcons";
+import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from "../atoms/BrandIcons";
 import { setCvRole, useCvRole } from "../../utils/cvRole";
 import { DESKTOP_3D_QUERY, useMediaQuery } from "../../utils/useMediaQuery";
 const Earthcanvas = lazy(() => import("../canvas/Earth"));
@@ -187,7 +187,7 @@ const Contact = () => {
         )}
       </div>
 
-      {/* Find me elsewhere: GitHub, LinkedIn, Facebook, TikTok and Instagram. */}
+      {/* Find me elsewhere: GitHub, LinkedIn, Facebook, TikTok, Instagram and YouTube. */}
       <ul className="mt-14 flex list-none items-center justify-center gap-x-4">
         <li>
           <a href={config.social.github} target="_blank" rel="noopener noreferrer" className="block transition hover:-translate-y-0.5">
@@ -230,6 +230,17 @@ const Contact = () => {
             className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)] text-white transition hover:-translate-y-0.5"
           >
             <InstagramIcon className="h-5 w-5" />
+          </a>
+        </li>
+        <li>
+          <a
+            href={config.social.youtube}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label="YouTube"
+            className="group flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-white ring-1 ring-white/20 transition hover:-translate-y-0.5 hover:bg-white/10 hover:ring-[#ff0000]"
+          >
+            <YouTubeIcon className="h-6 w-6 transition-colors group-hover:text-[#ff0000]" />
           </a>
         </li>
       </ul>

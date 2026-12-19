@@ -112,8 +112,8 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Desktop navigation, then the Facebook, TikTok and Instagram buttons */}
-        {/* From 1024 px: below that, the full name, 5 links and 3 buttons do not fit on one line. */}
+        {/* Desktop navigation, then the Facebook, TikTok, Instagram and YouTube buttons */}
+        {/* From 1024 px: below that, the full name, 5 links and 4 buttons do not fit on one line. */}
         <div className="hidden shrink-0 items-center gap-8 lg:flex">
           <ul className="flex list-none flex-row gap-10">
             {navLinks.map(nav => (

@@ -1,5 +1,5 @@
 import { config } from "../../constants/config";
-import { FacebookIcon, InstagramIcon, TikTokIcon } from "./BrandIcons";
+import { FacebookIcon, InstagramIcon, TikTokIcon, YouTubeIcon } from "./BrandIcons";
 
 const LINKS = [
   {
@@ -26,9 +26,17 @@ const LINKS = [
     hover: "hover:border-[#d62976] hover:bg-[linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)] focus-visible:bg-[linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)] hover:shadow-[0_0_18px_rgba(214,41,118,0.6)]",
     icon: "",
   },
+  {
+    name: "YouTube",
+    href: config.social.youtube,
+    Icon: YouTubeIcon,
+    // Keep the icon white by default and turn it YouTube red on hover or focus.
+    hover: "hover:border-[#ff0000] hover:text-[#ff0000] focus-visible:border-[#ff0000] focus-visible:text-[#ff0000] hover:shadow-[0_0_18px_rgba(255,0,0,0.45)]",
+    icon: "",
+  },
 ];
 
-/** Facebook, TikTok and Instagram buttons for the navbar: small round icons that light up in their brand colours. */
+/** Facebook, TikTok, Instagram and YouTube buttons for the navbar: small round icons that light up in their brand colours. */
 const NavSocials = ({ className = "" }: { className?: string }) => (
   <ul className={`flex list-none items-center gap-2 ${className}`}>
     {LINKS.map(({ name, href, Icon, hover, icon }) => (

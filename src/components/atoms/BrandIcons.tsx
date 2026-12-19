@@ -22,6 +22,14 @@ export const InstagramIcon = ({ className = "" }: TIcon) => (
   </svg>
 );
 
+/** YouTube play button inside a rounded rectangle. */
+export const YouTubeIcon = ({ className = "" }: TIcon) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="2">
+    <rect x="3" y="5.5" width="18" height="13" rx="4" />
+    <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" />
+  </svg>
+);
+
 /** Speech bubble with a phone: the WhatsApp mark. */
 export const WhatsAppIcon = ({ className = "" }: TIcon) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
