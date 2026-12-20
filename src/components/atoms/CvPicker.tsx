@@ -1,7 +1,10 @@
-import { motion } from "framer-motion";
-import { ArrowDown, BadgeCheck, Mail } from "lucide-react";
-import { config } from "../../constants/config";
-import { setCvRole, useCvRole } from "../../utils/cvRole";
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, BadgeCheck, Mail } from 'lucide-react';
+import { config } from '../../constants/config';
+import { getCvRole, useCvRole } from '../../utils/cvRole';
+import { translatePortfolioText, usePortfolioLanguage } from '../../utils/translator';
+import { DESKTOP_3D_QUERY, useMediaQuery } from '../../utils/useMediaQuery';
+import CvRoleSelector from './CvRoleSelector';
 
 /**
  * One "Request CV" button for every role: the visitor picks a role, the button goes to the Contact
@@ -12,90 +15,179 @@ import { setCvRole, useCvRole } from "../../utils/cvRole";
 const CvPicker = () => {
   // Shared with the 3D logo in the hero, which swings the picked role to the front.
   const selectedId = useCvRole();
-  const selected = config.cvs.find((cv) => cv.id === selectedId) ?? config.cvs[0];
+  const selected = getCvRole(selectedId);
+  const language = usePortfolioLanguage();
+  const reduceMotion = useReducedMotion();
+  const isDesktop = useMediaQuery(DESKTOP_3D_QUERY);
 
   return (
-    <div className="pointer-events-auto flex flex-col gap-3 self-start">
-      <fieldset>
-        {/* Bright and bold with a pulsing dot: the first thing a recruiter should do on this screen. */}
-        <legend className="mb-2.5 flex items-center gap-2 text-[14px] font-semibold text-white sm:text-[15px]">
-          <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22d3ee] opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee]" />
-          </span>
-          Pick the CV for your role
-        </legend>
-        <div className="inline-flex max-w-full gap-0.5 rounded-full border border-white/10 xs:gap-1 bg-primary/80 p-1 sm:bg-primary/60 sm:backdrop-blur-sm">
-          {config.cvs.map((cv) => {
-            const checked = cv.id === selectedId;
-            return (
-              <label key={cv.id} className="relative cursor-pointer">
-                <input
-                  type="radio"
-                  name="cv-role"
-                  value={cv.id}
-                  aria-label={cv.label}
-                  checked={checked}
-                  onChange={() => setCvRole(cv.id)}
-                  className="peer sr-only"
-                />
-                {/* The highlight slides from chip to chip. */}
-                {checked && (
-                  <motion.span
-                    layoutId="cv-chip"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#0891b2]"
-                  />
-                )}
-                <span
-                  className={`relative block whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-medium xs:px-3 transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white ${
-                    checked ? "text-white" : "text-secondary hover:text-white"
-                  }`}
-                >
-                  {/* Short names up to 768 px wide: five full names only fit on one row on bigger screens. */}
-                  <span className="md:hidden">{cv.short}</span>
-                  <span className="hidden md:inline">{cv.label}</span>
-                </span>
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
-
-      <div className="flex flex-wrap items-center gap-3">
-      <a
-        href="#contact"
-        className="group relative inline-flex items-center gap-3 self-start overflow-hidden rounded-xl bg-[#7c3aed] px-4 py-3 text-white xs:px-5 xs:py-2.5 shadow-md shadow-[#7c3aed]/30 transition hover:-translate-y-0.5 hover:bg-[#6d28d9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-      >
-        <Mail aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-y-0.5" strokeWidth={2.5} />
-        <span className="flex flex-col leading-tight">
-          <span className="text-[16px] font-bold">Request CV</span>
-          {/* Phones: the picked chip already says which CV, so this line is left out to keep both buttons on one row. */}
-          <span className="hidden text-[12px] font-medium text-white xs:block">{selected.role} · by email</span>
-        </span>
-      </a>
-      <a
-        href={selected.projects.href}
-        // Phones show just "Projects"; the full name ("View SEO Projects") stays for screen readers.
-        aria-label={selected.projects.label}
-        className="group inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#7c3aed] xs:px-5 sm:backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        <span className="xs:hidden">Projects</span>
-        <span className="hidden xs:inline">{selected.projects.label}</span>
-        <ArrowDown aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-      </a>
+    <div className="pointer-events-auto grid w-full max-w-2xl grid-cols-2 gap-1.5 self-start sm:gap-2">
+      <div className="flex flex-col items-center">
+        <ArrowDown
+          aria-hidden="true"
+          className="mb-1 h-4 w-4 text-[#67e8f9] drop-shadow-[0_0_6px_#22d3ee] sm:h-5 sm:w-5"
+          strokeWidth={3}
+        />
+        <motion.section
+          data-audience="client"
+          initial={
+            reduceMotion
+              ? { opacity: 0, y: 4 }
+              : { opacity: 0, x: isDesktop ? -120 : -64, y: isDesktop ? 0 : 32 }
+          }
+          animate={{ opacity: 1, x: 0, y: 0 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.985, transition: { duration: 0.12 } }}
+          whileHover={
+            reduceMotion ? undefined : { y: -5, boxShadow: '0 0 24px rgba(34, 211, 238, 0.28)' }
+          }
+          transition={{
+            duration: reduceMotion ? 0.35 : 1,
+            delay: reduceMotion ? 0 : 0.15,
+            ease: 'easeOut',
+          }}
+          onClick={event => {
+            if (event.target instanceof Element && event.target.closest('a, button, input, label'))
+              return;
+            window.location.hash = '#projects';
+          }}
+          className="flex min-w-0 w-full flex-1 cursor-pointer flex-col justify-between rounded-xl border border-[#22d3ee]/45 bg-[#22d3ee]/[0.07] p-1.5 sm:p-2.5"
+        >
+          <div>
+            <h3 className="flex min-w-0 items-center gap-1.5 text-[12px] font-bold leading-tight text-white sm:gap-2 sm:text-[15px]">
+              <span
+                aria-hidden="true"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#22d3ee]/15 text-[11px] text-[#67e8f9]"
+              >
+                1
+              </span>
+              <span className="min-w-0 break-words">
+                {translatePortfolioText('Client', language)}
+              </span>
+            </h3>
+            <p className="mt-1 text-[11px] leading-snug text-secondary sm:mt-1.5 sm:text-[13px] sm:leading-relaxed">
+              {translatePortfolioText('Explore my projects or contact me.', language)}
+            </p>
+          </div>
+          <div className="mt-1.5 flex flex-wrap gap-1 sm:mt-2 sm:gap-2">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center rounded-lg bg-[#22d3ee]/15 px-2 py-2 text-[11px] font-semibold text-[#67e8f9] transition-colors hover:bg-[#22d3ee]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-[13px]"
+            >
+              {translatePortfolioText('Explore projects', language)}
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/5 px-2 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-[13px]"
+            >
+              {translatePortfolioText('Contact me', language)}
+            </a>
+          </div>
+          <a
+            href={config.proofs}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="See the proofs · الأدلة (PDF, opens in a new tab)"
+            className="mt-1.5 inline-flex max-w-full items-center gap-1.5 self-start rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-1.5 text-[10px] font-semibold leading-tight text-emerald-300 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2 sm:px-3 sm:text-[12px]"
+          >
+            <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+            <span className="min-w-0 break-words">
+              See the proofs · <span lang="ar">الأدلة</span>
+            </span>
+          </a>
+        </motion.section>
       </div>
-      {/* Every claim on this page, backed by a document: the press article, the work letters and the certificates (one PDF on Google Drive). */}
-      <a
-        href={config.proofs}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="See the proofs · الدلائل (PDF, opens in a new tab)"
-        className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3.5 py-1.5 text-[14px] font-semibold text-emerald-300 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        <BadgeCheck aria-hidden="true" className="h-4 w-4" />
-        See the proofs · <span lang="ar">الأدلة</span>
-      </a>
+
+      <div className="flex flex-col items-center">
+        <ArrowDown
+          aria-hidden="true"
+          className="mb-1 h-4 w-4 text-[#c4b5fd] drop-shadow-[0_0_6px_#915eff] sm:h-5 sm:w-5"
+          strokeWidth={3}
+        />
+        <motion.section
+          data-audience="company"
+          initial={
+            reduceMotion
+              ? { opacity: 0, y: 4 }
+              : { opacity: 0, x: isDesktop ? 120 : 64, y: isDesktop ? 0 : 32 }
+          }
+          animate={{ opacity: 1, x: 0, y: 0 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.985, transition: { duration: 0.12 } }}
+          whileHover={
+            reduceMotion ? undefined : { y: -5, boxShadow: '0 0 24px rgba(145, 94, 255, 0.3)' }
+          }
+          transition={{
+            duration: reduceMotion ? 0.35 : 1,
+            delay: reduceMotion ? 0 : 0.4,
+            ease: 'easeOut',
+          }}
+          onClick={event => {
+            if (event.target instanceof Element && event.target.closest('a, button, input, label'))
+              return;
+            window.location.hash = '#contact';
+          }}
+          className="flex min-w-0 w-full flex-1 cursor-pointer flex-col justify-between rounded-xl border border-[#915eff]/45 bg-[#915eff]/[0.09] p-1.5 sm:p-2.5"
+        >
+          <h3 className="flex min-w-0 items-center gap-1.5 text-[12px] font-bold leading-tight text-white sm:gap-2 sm:text-[15px]">
+            <span
+              aria-hidden="true"
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#915eff]/20 text-[11px] text-[#c4b5fd]"
+            >
+              2
+            </span>
+            <span className="min-w-0 break-words">
+              {translatePortfolioText('Company / recruiter', language)}
+            </span>
+          </h3>
+          <div className="mt-1.5 min-w-0 sm:mt-2">
+            <CvRoleSelector context="hero" />
+          </div>
+
+          <div className="mt-1.5 flex flex-wrap items-center gap-1 sm:mt-2 sm:gap-2">
+            <a
+              href="#contact"
+              className="group relative inline-flex items-center gap-1.5 self-start overflow-hidden rounded-xl bg-[#7c3aed] px-2 py-2 text-white shadow-md shadow-[#7c3aed]/30 transition hover:-translate-y-0.5 hover:bg-[#6d28d9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:gap-2 sm:px-3 sm:py-2.5"
+            >
+              <Mail
+                aria-hidden="true"
+                className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-y-0.5 sm:h-4 sm:w-4"
+                strokeWidth={2.5}
+              />
+              <span className="flex flex-col leading-tight">
+                <span className="text-[12px] font-bold sm:text-[14px]">Request CV</span>
+                <span className="hidden text-[11px] font-medium text-white xs:block">
+                  {translatePortfolioText(selected.role, language)} ·{' '}
+                  {translatePortfolioText('by email', language)}
+                </span>
+              </span>
+            </a>
+            <a
+              href={selected.projects.href}
+              aria-label={selected.projects.label}
+              className="group inline-flex items-center gap-1 rounded-xl border border-white/20 bg-white/5 px-2 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#7c3aed] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-1.5 sm:px-3 sm:py-2.5 sm:text-[13px]"
+            >
+              <span className="xs:hidden">Projects</span>
+              <span className="hidden xs:inline">{selected.projects.label}</span>
+              <ArrowDown
+                aria-hidden="true"
+                className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-y-0.5 sm:h-4 sm:w-4"
+              />
+            </a>
+          </div>
+
+          <a
+            href={config.proofs}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="See the proofs · الأدلة (PDF, opens in a new tab)"
+            className="mt-1.5 inline-flex max-w-full items-center gap-1.5 self-start rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-1.5 text-[10px] font-semibold leading-tight text-emerald-300 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2 sm:px-3 sm:text-[12px]"
+          >
+            <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+            <span className="min-w-0 break-words">
+              See the proofs · <span lang="ar">الأدلة</span>
+            </span>
+          </a>
+        </motion.section>
+      </div>
     </div>
   );
 };

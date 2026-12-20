@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { Check, Loader2, Monitor, Smartphone } from "lucide-react";
 import { TDemo } from "../../types";
+import { usePortfolioLanguage } from "../../utils/translator";
 
 /**
  * Animated "screen recordings" for the QA and SEO project cards, drawn in code (light, sharp at
@@ -248,6 +249,7 @@ const CHAT: { from: "shop" | "bot" | "customer"; text: string; rtl?: boolean; bu
 
 const WhatsAppRun = () => {
   const ref = useRef<HTMLDivElement>(null);
+  const language = usePortfolioLanguage();
   const step = useTicker(ref, CHAT.length + 4, 900);
   const shown = CHAT.slice(0, Math.min(step + 1, CHAT.length))
     // The "typing…" bubble disappears once the answer arrives.
@@ -266,7 +268,7 @@ const WhatsAppRun = () => {
             ) : (
               <div
                 key={m.text}
-                dir={m.rtl ? "rtl" : "ltr"}
+                dir={language === "ar" && m.rtl ? "rtl" : "ltr"}
                 className={`max-w-[85%] rounded-lg px-2.5 py-1.5 ${
                   m.from === "customer"
                     ? "self-end rounded-br-sm bg-[#1f7a5a] text-white"

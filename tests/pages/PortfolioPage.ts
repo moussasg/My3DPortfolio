@@ -40,24 +40,29 @@ export class PortfolioPage {
     this.messagePreview = page.locator('#contact blockquote');
   }
 
-  /** A "What is it about?" chip in the Contact section, for example "Job opportunity". */
-  contactTopic(name: string): Locator {
-    return this.page.getByRole('group', { name: 'What is it about?' }).getByRole('button', { name, exact: true });
+  /** The audience choice in the Contact section. */
+  contactAudience(audience: 'client' | 'company'): Locator {
+    return this.page.locator(`#contact [data-contact-audience="${audience}"]`).getByRole('button');
   }
 
-  /** A "Which CV?" chip in the Contact section, for example "SEO Specialist". */
-  contactCv(name: string): Locator {
-    return this.page.getByRole('group', { name: 'Which CV?' }).getByRole('button', { name, exact: true });
-  }
-
-  /** The radio button behind a role chip in the CV picker, for example "SEO". */
+  /** The hero's radio button behind a CV role chip, for example "SEO". */
   cvRole(name: string): Locator {
-    return this.page.getByRole('radio', { name, exact: true });
+    return this.page.locator('[data-cv-role-picker="hero"]').getByRole('radio', { name, exact: true });
   }
 
-  /** The visible chip (the radio's label) that a visitor clicks. */
+  /** The visible hero chip (the radio's label) that a visitor clicks. */
   cvRoleChip(name: string): Locator {
-    return this.page.locator('label').filter({ has: this.cvRole(name) });
+    return this.cvRole(name).locator('xpath=..');
+  }
+
+  /** A contact-section CV role radio button. */
+  contactCvRole(name: string): Locator {
+    return this.page.locator('[data-cv-role-picker="contact"]').getByRole('radio', { name, exact: true });
+  }
+
+  /** The visible contact CV role chip. */
+  contactCvRoleChip(name: string): Locator {
+    return this.contactCvRole(name).locator('xpath=..');
   }
 
   async goto() {

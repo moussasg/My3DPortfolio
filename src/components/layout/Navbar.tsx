@@ -1,37 +1,90 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, Variants } from 'framer-motion';
-import { ArrowUpRight, BriefcaseBusiness, Cpu, Menu, Rocket, Send, UserRound, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Cpu,
+  Menu,
+  Rocket,
+  Send,
+  UserRound,
+  X,
+} from 'lucide-react';
 import { styles } from '../../constants/styles';
 import { navLinks } from '../../constants';
 import { logo } from '../../assets';
 import { config } from '../../constants/config';
 import NavSocials from '../atoms/NavSocials';
+import { applyPortfolioLanguage, PortfolioLanguage } from '../../utils/translator';
 
 /** What each card of the phone menu shows under its title. */
 const MENU_CARDS: Record<string, { icon: React.ElementType; subtitle: string; accent: string }> = {
-  about: { icon: UserRound, subtitle: '3 years in software', accent: 'from-[#915eff] to-[#22d3ee]' },
-  work: { icon: BriefcaseBusiness, subtitle: 'Blinx · Avidhilda', accent: 'from-[#f59e0b] to-[#ec4899]' },
-  skills: { icon: Cpu, subtitle: 'Playwright · React', accent: 'from-[#22d3ee] to-[#3b82f6]' },
-  projects: { icon: Rocket, subtitle: 'QA · SEO · Front-end', accent: 'from-[#34d399] to-[#915eff]' },
+  about: {
+    icon: UserRound,
+    subtitle: '3 years in software',
+    accent: 'from-[#915eff] to-[#22d3ee]',
+  },
+  work: {
+    icon: BriefcaseBusiness,
+    subtitle: 'Blinx · Avidhilda',
+    accent: 'from-[#f59e0b] to-[#ec4899]',
+  },
+  skills: {
+    icon: Cpu,
+    subtitle: 'AI Automation · QA · SEO',
+    accent: 'from-[#22d3ee] to-[#3b82f6]',
+  },
+  projects: {
+    icon: Rocket,
+    subtitle: 'QA · SEO · Front-end',
+    accent: 'from-[#34d399] to-[#915eff]',
+  },
   contact: { icon: Send, subtitle: "Let's work together", accent: 'from-[#7c3aed] to-[#0891b2]' },
 };
 
 const panel: Variants = {
   hidden: { opacity: 0, y: -16, scale: 0.96 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', damping: 22, stiffness: 260, staggerChildren: 0.05, delayChildren: 0.05 } },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: 'spring',
+      damping: 22,
+      stiffness: 260,
+      staggerChildren: 0.05,
+      delayChildren: 0.05,
+    },
+  },
   exit: { opacity: 0, y: -12, scale: 0.97, transition: { duration: 0.15 } },
 };
 
 const card: Variants = {
   hidden: { opacity: 0, y: 14, rotateX: -25 },
-  show: { opacity: 1, y: 0, rotateX: 0, transition: { type: 'spring', damping: 18, stiffness: 220 } },
+  show: {
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transition: { type: 'spring', damping: 18, stiffness: 220 },
+  },
 };
 
 const Navbar = () => {
   const [active, setActive] = useState<string | null>(null);
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [language, setLanguage] = useState<PortfolioLanguage>('en');
+
+  useEffect(() => {
+    applyPortfolioLanguage('en');
+  }, []);
+
+  const changeLanguage = (next: PortfolioLanguage) => {
+    const selected = language === next ? 'en' : next;
+    setLanguage(selected);
+    applyPortfolioLanguage(selected);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,8 +104,7 @@ const Navbar = () => {
       sections.forEach(current => {
         const sectionId = current.getAttribute('id');
         const sectionHeight = current.offsetHeight;
-        const sectionTop =
-          current.getBoundingClientRect().top - sectionHeight * 0.2;
+        const sectionTop = current.getBoundingClientRect().top - sectionHeight * 0.2;
 
         if (sectionTop < 0 && sectionTop + sectionHeight > 0) {
           setActive(sectionId);
@@ -87,26 +139,26 @@ const Navbar = () => {
         scrolled || toggle ? 'bg-primary' : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-1 xs:gap-4">
         {/* min-w-0 + truncate let the title shrink, so it can never push the menu button off screen */}
         <Link
           to="/"
-          className="group flex min-w-0 items-center gap-3"
+          className="group flex min-w-0 items-center gap-1 xs:gap-3"
           onClick={() => window.scrollTo(0, 0)}
         >
           {/* ‹M› monogram: the code brackets and the gradient match the rest of the site. */}
           <img
             src={logo}
             alt=""
-            className="h-10 w-10 shrink-0 object-contain drop-shadow-[0_0_10px_rgba(145,94,255,0.45)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
+            className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_0_10px_rgba(145,94,255,0.45)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 xs:h-10 xs:w-10"
           />
           {/* Two-line wordmark: name, then the role in the logo's gradient. */}
           {/* Its visible words are also the link's name for screen readers. */}
           <span className="flex min-w-0 flex-col leading-none">
-            <span className="truncate text-[17px] font-extrabold tracking-tight text-white sm:text-[18px]">
+            <span className="truncate text-[14px] font-extrabold tracking-tight text-white xs:text-[17px] sm:text-[18px]">
               {config.html.fullName}
             </span>
-            <span className="mt-1 truncate bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-[10px] font-semibold uppercase tracking-[0.22em] text-transparent sm:text-[11px]">
+            <span className="mt-1 truncate bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-[8px] font-semibold uppercase tracking-[0.16em] text-transparent xs:text-[10px] sm:text-[11px] sm:tracking-[0.22em]">
               {config.hero.role}
             </span>
           </span>
@@ -115,7 +167,7 @@ const Navbar = () => {
         {/* Desktop navigation, then the Facebook, TikTok, Instagram and YouTube buttons */}
         {/* From 1024 px: below that, the full name, 5 links and 4 buttons do not fit on one line. */}
         <div className="hidden shrink-0 items-center gap-8 lg:flex">
-          <ul className="flex list-none flex-row gap-10">
+          <ul className="flex list-none flex-row gap-5 xl:gap-10">
             {navLinks.map(nav => (
               <li
                 key={nav.id}
@@ -128,14 +180,64 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
+          <div
+            data-no-translate="true"
+            className="flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 p-1"
+            aria-label="Website language"
+          >
+            <button
+              type="button"
+              onClick={() => changeLanguage('ar')}
+              aria-label="Arabic"
+              aria-pressed={language === 'ar'}
+              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-bold transition ${language === 'ar' ? 'bg-[#915eff] text-white' : 'text-secondary hover:text-white'}`}
+            >
+              <span className="xl:hidden">AR</span>
+              <span className="hidden xl:inline">Arabic</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => changeLanguage('fr')}
+              aria-label="French"
+              aria-pressed={language === 'fr'}
+              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-bold transition ${language === 'fr' ? 'bg-[#915eff] text-white' : 'text-secondary hover:text-white'}`}
+            >
+              <span className="xl:hidden">FR</span>
+              <span className="hidden xl:inline">French</span>
+            </button>
+          </div>
           <NavSocials className="border-l border-white/15 pl-8" />
         </div>
 
         {/* Phones and tablets: the social buttons (from 640 px), then the menu button. */}
         {/* On phones the buttons are inside the menu instead, so the name is never cut. */}
-        <div className="flex shrink-0 items-center justify-end gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center justify-end gap-1 xs:gap-2 lg:hidden">
           <div className="hidden sm:block">
             <NavSocials />
+          </div>
+          <div
+            data-no-translate="true"
+            className="flex items-center gap-0.5 rounded-full border border-white/15 bg-white/5 p-0.5 xs:gap-1 xs:p-1"
+            aria-label="Website language"
+          >
+            <button
+              type="button"
+              onClick={() => changeLanguage('ar')}
+              aria-label="Arabic"
+              aria-pressed={language === 'ar'}
+              className={`rounded-full px-1.5 py-1 text-[10px] font-bold transition xs:px-2 xs:text-[11px] ${language === 'ar' ? 'bg-[#915eff] text-white' : 'text-secondary'}`}
+            >
+              AR
+            </button>
+            <button
+              type="button"
+              onClick={() => changeLanguage('fr')}
+              aria-label="French"
+              aria-pressed={language === 'fr'}
+              className={`rounded-full px-1.5 py-1 text-[10px] font-bold transition xs:px-2 xs:text-[11px] ${language === 'fr' ? 'bg-[#915eff] text-white' : 'text-secondary'}`}
+            >
+              FR
+            </button>
           </div>
           <button
             type="button"
@@ -143,7 +245,7 @@ const Navbar = () => {
             aria-expanded={toggle}
             aria-controls="mobile-menu"
             onClick={() => setToggle(!toggle)}
-            className={`relative z-30 flex h-11 w-11 items-center justify-center rounded-2xl border text-white transition-colors ${
+            className={`relative z-30 flex h-10 w-10 items-center justify-center rounded-2xl border text-white transition-colors xs:h-11 xs:w-11 ${
               toggle ? 'border-[#915eff] bg-[#915eff]/20' : 'border-white/15 bg-white/5'
             }`}
           >
@@ -156,7 +258,11 @@ const Navbar = () => {
                 transition={{ duration: 0.18 }}
                 className="flex"
               >
-                {toggle ? <X aria-hidden="true" className="h-6 w-6" /> : <Menu aria-hidden="true" className="h-6 w-6" />}
+                {toggle ? (
+                  <X aria-hidden="true" className="h-5 w-5 xs:h-6 xs:w-6" />
+                ) : (
+                  <Menu aria-hidden="true" className="h-5 w-5 xs:h-6 xs:w-6" />
+                )}
               </motion.span>
             </AnimatePresence>
           </button>
@@ -185,7 +291,10 @@ const Navbar = () => {
                   className="fixed inset-x-3 top-[84px] z-20 origin-top-right overflow-hidden rounded-3xl border border-white/10 bg-[#0b0a24] p-3 shadow-2xl shadow-[#915eff]/20 [perspective:900px]"
                 >
                   {/* A soft glow in the corner of the panel */}
-                  <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#915eff]/25 blur-3xl" />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#915eff]/25 blur-3xl"
+                  />
 
                   <ul className="relative grid list-none grid-cols-2 gap-2.5">
                     {navLinks.map((nav, index) => {
@@ -194,7 +303,11 @@ const Navbar = () => {
                       const isActive = active === nav.id;
                       const isLast = index === navLinks.length - 1; // Contact: a full-width call to action
                       return (
-                        <motion.li key={nav.id} variants={card} className={isLast ? 'col-span-2' : ''}>
+                        <motion.li
+                          key={nav.id}
+                          variants={card}
+                          className={isLast ? 'col-span-2' : ''}
+                        >
                           {/* The link's name is just the title ("Contact"); number and subtitle are decoration. */}
                           <a
                             href={`#${nav.id}`}
@@ -203,12 +316,16 @@ const Navbar = () => {
                               handleClick(nav.id);
                             }}
                             className={`group relative flex h-full overflow-hidden rounded-2xl p-[1.5px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                              isActive || isLast ? `bg-gradient-to-br ${item?.accent}` : 'bg-white/10'
+                              isActive || isLast
+                                ? `bg-gradient-to-br ${item?.accent}`
+                                : 'bg-white/10'
                             }`}
                           >
                             <span
                               className={`relative flex w-full gap-3 rounded-[15px] p-3.5 ${
-                                isLast ? 'flex-row items-center bg-gradient-to-r from-[#7c3aed] to-[#0e7490]' : 'flex-col bg-[#14112f]'
+                                isLast
+                                  ? 'flex-row items-center bg-gradient-to-r from-[#7c3aed] to-[#0e7490]'
+                                  : 'flex-col bg-[#14112f]'
                               }`}
                             >
                               <span
@@ -216,11 +333,20 @@ const Navbar = () => {
                                   isLast ? 'bg-white/20' : `bg-gradient-to-br ${item?.accent}`
                                 } shadow-lg`}
                               >
-                                <Icon aria-hidden="true" className="h-5 w-5 text-white" strokeWidth={2.2} />
+                                <Icon
+                                  aria-hidden="true"
+                                  className="h-5 w-5 text-white"
+                                  strokeWidth={2.2}
+                                />
                               </span>
                               <span className="flex min-w-0 flex-1 flex-col">
-                                <span className="text-[16px] font-bold leading-tight text-white">{nav.title}</span>
-                                <span aria-hidden="true" className={`mt-0.5 text-[12px] leading-snug ${isLast ? 'text-white' : 'text-secondary'}`}>
+                                <span className="text-[16px] font-bold leading-tight text-white">
+                                  {nav.title}
+                                </span>
+                                <span
+                                  aria-hidden="true"
+                                  className={`mt-0.5 text-[12px] leading-snug ${isLast ? 'text-white' : 'text-secondary'}`}
+                                >
                                   {item?.subtitle}
                                 </span>
                               </span>
@@ -231,7 +357,10 @@ const Navbar = () => {
                                 0{index + 1}
                               </span>
                               {isLast && (
-                                <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 text-white transition-transform group-active:translate-x-0.5" />
+                                <ArrowUpRight
+                                  aria-hidden="true"
+                                  className="h-5 w-5 shrink-0 text-white transition-transform group-active:translate-x-0.5"
+                                />
                               )}
                             </span>
                           </a>

@@ -6,8 +6,10 @@ import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from "../atoms/BrandIcons";
-import { setCvRole, useCvRole } from "../../utils/cvRole";
+import { getCvRole, useCvRole } from "../../utils/cvRole";
+import CvRoleSelector from "../atoms/CvRoleSelector";
 import { DESKTOP_3D_QUERY, useMediaQuery } from "../../utils/useMediaQuery";
+import { translatePortfolioText, usePortfolioLanguage } from "../../utils/translator";
 const Earthcanvas = lazy(() => import("../canvas/Earth"));
 import github from "../../assets/github.png";
 import linckedin from "../../assets/in.png";
@@ -15,53 +17,62 @@ import linckedin from "../../assets/in.png";
 /**
  * Direct contact instead of a form (a form needs a mail service to really send anything).
  * The visitor picks what it is about; WhatsApp and email then open with the message already
- * written, so they only press send. A CV request names the role picked in the hero.
+ * written, so they only press send. Job messages include a CV request for the role picked in the hero.
  */
-const TOPICS = [
-  { id: "cv", label: "Request your CV" },
-  { id: "job", label: "Job opportunity" },
-  { id: "project", label: "Freelance project" },
-  { id: "hi", label: "Just say hi" },
-] as const;
-type TTopic = (typeof TOPICS)[number]["id"];
+type TTopic = "job" | "project";
 
 /** The ready-written message (WhatsApp and email body) and the email subject for each topic. */
-const draft = (topic: TTopic, role: string) => {
+const draft = (topic: TTopic, role: string, language: "en" | "ar" | "fr") => {
+  const translatedRole = translatePortfolioText(role, language);
+  if (language === "ar") {
+    switch (topic) {
+      case "job":
+        return { subject: "فرصة عمل", text: `مرحباً موسى، اطلعت على معرض أعمالك ولدي فرصة عمل أود مناقشتها معك. هل يمكنك إرسال سيرتك الذاتية في مجال ${translatedRole}؟` };
+      case "project":
+        return { subject: "استفسار عن مشروع", text: "مرحباً موسى، اطلعت على معرض أعمالك ولدي مشروع أود الاستعانة بك فيه." };
+      default:
+        return { subject: "استفسار عن مشروع", text: "مرحباً موسى، اطلعت على معرض أعمالك ولدي مشروع أود الاستعانة بك فيه." };
+    }
+  }
+  if (language === "fr") {
+    switch (topic) {
+      case "job":
+        return { subject: "Opportunité d’emploi", text: `Bonjour Moussa, j’ai consulté votre portfolio et j’ai une opportunité professionnelle à vous proposer. Pourriez-vous m’envoyer votre CV de ${translatedRole} ?` };
+      case "project":
+        return { subject: "Demande de projet", text: "Bonjour Moussa, j’ai consulté votre portfolio et j’aimerais faire appel à votre aide pour un projet." };
+      default:
+        return { subject: "Demande de projet", text: "Bonjour Moussa, j’ai consulté votre portfolio et j’aimerais faire appel à votre aide pour un projet." };
+    }
+  }
   switch (topic) {
-    case "cv":
-      return { subject: `CV request: ${role}`, text: `Hi Moussa, I saw your portfolio. Could you send me your ${role} CV?` };
     case "job":
-      return { subject: "Job opportunity", text: "Hi Moussa, I saw your portfolio and I have a job opportunity to discuss with you." };
+      return { subject: "Job opportunity", text: `Hi Moussa, I saw your portfolio and I have a job opportunity to discuss with you. Could you send me your ${role} CV?` };
     case "project":
       return { subject: "Project inquiry", text: "Hi Moussa, I saw your portfolio and I have a project I would like your help with." };
     default:
-      return { subject: "Hello from your portfolio", text: "Hi Moussa, I saw your portfolio and wanted to say hello!" };
+      return { subject: "Project inquiry", text: "Hi Moussa, I saw your portfolio and I have a project I would like your help with." };
   }
 };
 
 /** "213553283176" -> "+213 553 28 31 76" */
 const prettyPhone = (n: string) => `+${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6, 8)} ${n.slice(8, 10)} ${n.slice(10)}`;
 
-const chip = (on: boolean) =>
-  `rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-    on ? "bg-gradient-to-r from-[#7c3aed] to-[#0891b2] text-white" : "border border-white/15 bg-white/5 text-secondary hover:text-white"
-  }`;
-
 const Contact = () => {
-  const [topic, setTopic] = useState<TTopic>("cv");
+  const [topic, setTopic] = useState<TTopic>("job");
   const [copied, setCopied] = useState(false);
   const roleId = useCvRole(); // shared with the hero's CV picker
-  const role = (config.cvs.find((cv) => cv.id === roleId) ?? config.cvs[0]).role;
+  const role = getCvRole(roleId).role;
+  const language = usePortfolioLanguage();
   const show3D = useMediaQuery(DESKTOP_3D_QUERY);
 
-  // "Request CV" in the hero lands here: show the CV request (with the role picked there).
+  // "Request CV" in the hero lands here: show the job message with the selected role's CV request.
   useEffect(() => {
-    const onHash = () => window.location.hash === "#contact" && setTopic("cv");
+    const onHash = () => window.location.hash === "#contact" && setTopic("job");
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const { subject, text } = draft(topic, role);
+  const { subject, text } = draft(topic, role, language);
   const whatsappHref = `https://wa.me/${config.social.whatsapp}?text=${encodeURIComponent(text)}`;
   const mailHref = `mailto:${config.html.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
 
@@ -81,38 +92,70 @@ const Contact = () => {
       <div className="flex flex-col-reverse gap-10 overflow-hidden xl:flex-row">
         <motion.div
           variants={slideIn("left", "tween", 0.2, 1)}
-          className="bg-black-100 flex-[0.75] rounded-2xl border border-white/10 p-5 sm:p-8"
+          className="bg-black-100 flex-[0.75] rounded-2xl border border-white/10 p-5 sm:p-8 xl:flex-1"
         >
           <Header useMotion={false} {...config.contact} />
           <p className="text-secondary mt-4 max-w-xl text-[16px] leading-relaxed">
-            The fastest way to reach me is a direct message. Pick what it is about and your message is written for you.
+            {translatePortfolioText("Choose Client or Company / recruiter to prepare your message.", language)}
           </p>
 
-          {/* 1. What is it about? */}
+          {/* Choose a client or company path before preparing the message. */}
           <div role="group" aria-labelledby="contact-topic" className="mt-8">
-            <p id="contact-topic" className="mb-3 font-medium text-white">What is it about?</p>
-            <div className="flex flex-wrap gap-2">
-              {TOPICS.map((t) => (
-                <button key={t.id} type="button" aria-pressed={topic === t.id} onClick={() => setTopic(t.id)} className={chip(topic === t.id)}>
-                  {t.label}
+            <p id="contact-topic" className="mb-3 font-medium text-white">
+              {translatePortfolioText("Who are you?", language)}
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <section
+                data-contact-audience="client"
+                onClick={() => setTopic("project")}
+                className={`rounded-xl border p-3 transition-colors ${
+                  topic === "project"
+                    ? "border-[#22d3ee]/60 bg-[#22d3ee]/[0.08]"
+                    : "border-white/10 bg-white/[0.03]"
+                } cursor-pointer`}
+              >
+                <button
+                  type="button"
+                  aria-pressed={topic === "project"}
+                  onClick={() => setTopic("project")}
+                  className="w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span className="flex items-center gap-2 text-[15px] font-bold text-white">
+                    <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#22d3ee]/15 text-[12px] text-[#67e8f9]">1</span>
+                    {translatePortfolioText("Client", language)}
+                  </span>
+                  <span className="mt-2 block text-[13px] leading-relaxed text-secondary">
+                    {translatePortfolioText("Explore my projects or contact me.", language)}
+                  </span>
                 </button>
-              ))}
+              </section>
+
+              <section
+                data-contact-audience="company"
+                onClick={() => setTopic("job")}
+                className={`rounded-xl border p-3 transition-colors ${
+                  topic === "job"
+                    ? "border-[#915eff]/60 bg-[#915eff]/[0.08]"
+                    : "border-white/10 bg-white/[0.03]"
+                } cursor-pointer`}
+              >
+                <button
+                  type="button"
+                  aria-pressed={topic === "job"}
+                  onClick={() => setTopic("job")}
+                  className="w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span className="flex items-center gap-2 text-[15px] font-bold text-white">
+                    <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#915eff]/20 text-[12px] text-[#c4b5fd]">2</span>
+                    {translatePortfolioText("Company / recruiter", language)}
+                  </span>
+                </button>
+                <div className="mt-3">
+                  <CvRoleSelector context="contact" onRoleSelect={() => setTopic("job")} />
+                </div>
+              </section>
             </div>
           </div>
-
-          {/* 2. Which CV? (only for a CV request; already set by the picker in the hero) */}
-          {topic === "cv" && (
-            <div role="group" aria-labelledby="contact-cv" className="mt-5">
-              <p id="contact-cv" className="mb-3 font-medium text-white">Which CV?</p>
-              <div className="flex flex-wrap gap-2">
-                {config.cvs.map((cv) => (
-                  <button key={cv.id} type="button" aria-pressed={roleId === cv.id} onClick={() => setCvRole(cv.id)} className={chip(roleId === cv.id)}>
-                    {cv.role}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* The message they will send, so nothing is a surprise. */}
           <figure className="mt-6 rounded-xl border border-white/10 bg-tertiary/60 p-4">
@@ -188,7 +231,7 @@ const Contact = () => {
       </div>
 
       {/* Find me elsewhere: GitHub, LinkedIn, Facebook, TikTok, Instagram and YouTube. */}
-      <ul className="mt-14 flex list-none items-center justify-center gap-x-4">
+      <ul data-no-scroll-3d="true" className="mt-14 flex list-none items-center justify-center gap-x-4">
         <li>
           <a href={config.social.github} target="_blank" rel="noopener noreferrer" className="block transition hover:-translate-y-0.5">
             <img src={github} alt="GitHub" className="h-10 w-10" />

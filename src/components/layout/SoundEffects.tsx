@@ -7,7 +7,7 @@ import { hushWhileJumping, isSoundRunning, setSoundEnabled, unlock, useSoundEnab
 const JUMP_LINK = "a[href^='#'], a[href='/']";
 
 /**
- * Wires the sound to the page and shows the small mute button in the bottom-left corner.
+ * Wires the sound to the page and shows a small mute button in a bottom corner.
  * The only sound is the section circle, and only while the visitor scrolls themselves:
  * clicks and taps are silent, and so are the jumps made by links.
  */
@@ -47,7 +47,7 @@ const SoundEffects = () => {
   const waiting = on && !ready;
 
   return (
-    <div className="fixed bottom-4 left-2 z-40 flex items-center gap-2 sm:bottom-8 sm:left-8">
+    <div className="fixed bottom-4 right-2 z-40 flex items-center gap-2 sm:bottom-8 sm:left-8 sm:right-auto">
       {/* After every page load (also a refresh) the browser mutes the page again until the visitor
           taps once. A soft pulse around the button draws the eye to the hint until then. */}
       {waiting && (
@@ -74,10 +74,9 @@ const SoundEffects = () => {
       {waiting && (
         <span
           aria-hidden="true"
-          className="pointer-events-none whitespace-nowrap rounded-full bg-[#120e2e]/90 px-3 py-1.5 text-[12px] font-semibold text-white ring-1 ring-[#7c3aed]/70"
+          className="pointer-events-none hidden whitespace-nowrap rounded-full bg-[#120e2e]/90 px-3 py-1.5 text-[12px] font-semibold text-white ring-1 ring-[#7c3aed]/70 sm:inline-block"
         >
-          <span className="sm:hidden">Tap anywhere for sound</span>
-          <span className="hidden sm:inline">Click anywhere for sound</span>
+          Click anywhere for sound
         </span>
       )}
     </div>

@@ -157,7 +157,7 @@ const skillGroups: TSkillGroup[] = [
 const experiences: TExperience[] = [
   {
     title: "QA Engineer (Manual + Automation)",
-    companyName: "Blinx — UAE (#1 digital storytelling media company)",
+    companyName: "Blinx — Dubai, UAE (#1 digital storytelling media company)",
     icon: Blinx,
     iconBg: "#383E56",
     date: "Apr 2025 - Nov 2026",
@@ -172,7 +172,7 @@ const experiences: TExperience[] = [
   },
   {
     title: "SEO Specialist",
-    companyName: "Blinx — UAE",
+    companyName: "Blinx — Dubai, UAE",
     icon: Blinx,
     iconBg: "#383E56",
     date: "May 2024 - Apr 2025",
@@ -196,7 +196,7 @@ const experiences: TExperience[] = [
   },
   {
     title: "Data Quality Assurance",
-    companyName: " the world's second-largest oilfield services company (Oil & Gas) — Algeria",
+    companyName: "the world's second-largest oilfield services company (Oil & Gas) — Algeria",
     icon: Halliburton,
     iconBg: "#E6DEDD",
     date: "Feb 2023 - Aug 2023",

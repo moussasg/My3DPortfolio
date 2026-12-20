@@ -69,7 +69,7 @@ const pageOffset = (el: HTMLElement) => {
 /** The blocks to animate: the children of `root`, going one level deeper for very tall ones (grids, timelines). */
 const collect = (root: HTMLElement, vh: number, depth = 0, out: HTMLElement[] = []) => {
   for (const child of Array.from(root.children)) {
-    if (!(child instanceof HTMLElement) || child.offsetHeight === 0) continue;
+    if (!(child instanceof HTMLElement) || child.offsetHeight === 0 || child.hasAttribute("data-no-scroll-3d")) continue;
     if (child.offsetHeight > vh * SPLIT_HEIGHT && child.children.length > 1 && depth < 3) {
       collect(child, vh, depth + 1, out);
     } else {
