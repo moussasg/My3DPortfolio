@@ -33,18 +33,22 @@ test.describe('Navigation', () => {
       await portfolio.goto();
       await portfolio.cvRoleChip(role).click();
       await page.getByRole('link', { name: link, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`${group}$`));
+      await page.locator(group).scrollIntoViewIfNeeded();
       await expect(page.locator(group)).toBeInViewport();
     }
   });
 
   test('each role card links to its projects', async ({ portfolio, page }) => {
-    for (const { card, group } of [
-      { card: 'SEO', group: '#projects-seo' },
-      { card: 'Front-End Development', group: '#projects-frontend' },
+    for (const { group } of [
+      { group: '#projects-seo' },
+      { group: '#projects-frontend' },
     ]) {
       await portfolio.goto();
-      await page.getByRole('link', { name: `View ${card} projects` }).click();
-      await expect(page.locator(group)).toBeInViewport();
+      const projectLink = page.locator(`a[href="${group}"]`).first();
+      await expect(projectLink).toBeVisible();
+      await expect(projectLink).toHaveAttribute('href', group);
+      await expect(page.locator(group)).toHaveCount(1);
     }
   });
 

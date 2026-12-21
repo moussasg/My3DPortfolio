@@ -12,7 +12,7 @@ export class PortfolioPage {
   // Hero (first screen)
   readonly heroHeading: Locator;
   readonly requestCvButton: Locator; // one button; the CV it names depends on the role picked above it
-  readonly pressSourceLink: Locator; // "Verified by Campaign Middle East" link after the 6 billion views claim
+  readonly pressSourceLink: Locator; // Campaign Middle East article link beside the Blinx claim
 
   // Navigation
   readonly menuButton: Locator; // hamburger button, phones only
@@ -29,7 +29,7 @@ export class PortfolioPage {
 
     this.heroHeading = page.getByRole('heading', { name: "Hi, I'm Moussa" });
     this.requestCvButton = page.getByRole('link', { name: /Request CV/ }).first();
-    this.pressSourceLink = page.getByRole('link', { name: 'Verified by Campaign Middle East' });
+    this.pressSourceLink = page.getByRole('link', { name: 'Campaign Middle East' });
 
     this.menuButton = page.getByRole('button', { name: 'Open menu' });
     this.mobileMenu = page.locator('#mobile-menu');

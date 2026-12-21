@@ -59,37 +59,6 @@ const SitePreview = ({ src, alt }: { src: string; alt: string }) => {
   );
 };
 
-/** A short screen recording of the site: muted, looping, and only playing while the card is on screen. */
-const SiteVideo = ({ src, poster, label }: { src: string; poster: string; label: string }) => {
-  const video = useRef<HTMLVideoElement>(null);
-  const inView = useInView(video, { amount: 0.4 });
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    if (inView) v.play().catch(() => {}); // a blocked autoplay just leaves the poster showing
-    else v.pause();
-  }, [inView]);
-  return (
-    <div className="h-full w-full overflow-hidden rounded-2xl bg-black-100">
-      <video
-        ref={video}
-        src={src}
-        poster={poster}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-label={label}
-        className="h-full w-full object-cover"
-      />
-      <span className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white ring-1 ring-white/15">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22d3ee] shadow-[0_0_6px_#22d3ee]" />
-        Live preview
-      </span>
-    </div>
-  );
-};
-
 const ProjectCard: React.FC<{ index: number } & TProject> = ({
   index,
   name,
@@ -102,6 +71,19 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
 }) => {
   const touch = useMediaQuery(TOUCH_QUERY);
   const language = usePortfolioLanguage();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoInView = useInView(videoRef, { amount: 0.35 });
+
+  useEffect(() => {
+    const element = videoRef.current;
+    if (!element) return;
+    if (videoInView) {
+      void element.play().catch(() => undefined);
+    } else {
+      element.pause();
+    }
+  }, [videoInView]);
+
   const translatedDescription = translatePortfolioText(description, language);
   const emphasisPhrases = [
     "Designed by me, developed from scratch by me, from concept to final implementation.",
@@ -130,7 +112,17 @@ const ProjectCard: React.FC<{ index: number } & TProject> = ({
         <div className="bg-tertiary h-full w-full rounded-2xl border border-white/10 p-5 transition-colors duration-300 hover:border-[#915eff]/60">
           <div className="group/preview relative h-[230px] w-full">
             {video ? (
-              <SiteVideo src={video} poster={image} label={`${name} website, screen recording`} />
+              <video
+                ref={videoRef}
+                src={video}
+                poster={image}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-label={`${name} website preview`}
+                className="h-full w-full rounded-2xl object-cover"
+              />
             ) : preview ? (
               <SitePreview src={preview} alt={name} />
             ) : (

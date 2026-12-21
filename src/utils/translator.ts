@@ -207,7 +207,9 @@ const translations: Record<Exclude<PortfolioLanguage, 'en'>, Record<string, stri
     'The fastest way to reach me is a direct message. Pick what it is about and your message is written for you.':
       'أسهل وأسرع طريقة للتواصل معي هي إرسال رسالة مباشرة. اختر موضوع التواصل وسيتم كتابة الرسالة لك.',
     'Pick the CV for your role': 'اختر السيرة الذاتية حسب تخصصك',
+    'Pick CV': 'اختر السيرة الذاتية',
     'Request CV': 'طلب السيرة الذاتية',
+    'See the proofs': 'عرض الأدلة',
     'View Projects': 'عرض المشاريع',
     'View QA Projects': 'عرض مشاريع ضمان الجودة',
     'View AI Projects': 'عرض مشاريع الذكاء الاصطناعي',
@@ -514,7 +516,9 @@ const translations: Record<Exclude<PortfolioLanguage, 'en'>, Record<string, stri
     'The fastest way to reach me is a direct message. Pick what it is about and your message is written for you.':
       'Le moyen le plus rapide de me contacter est un message direct. Choisissez le sujet et votre message sera préparé pour vous.',
     'Pick the CV for your role': 'Choisissez le CV correspondant',
+    'Pick CV': 'Choisir un CV',
     'Request CV': 'Demander le CV',
+    'See the proofs': 'Voir les preuves',
     'View Projects': 'Voir les projets',
     'View QA Projects': 'Voir les projets QA',
     'View AI Projects': 'Voir les projets IA',

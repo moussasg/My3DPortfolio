@@ -47,8 +47,9 @@ test.describe('Contact', () => {
     await expect(portfolio.messagePreview).not.toContainText('Could you send me your Software Engineer CV?');
   });
 
-  test('the hero CV request link opens the job message', async ({ portfolio }) => {
+  test('the hero CV request link opens the job message', async ({ portfolio, page, isMobile }) => {
     await portfolio.contactAudience('client').click();
+    if (isMobile) await page.getByRole('button', { name: 'Pick CV' }).click();
     await portfolio.requestCvButton.click();
 
     await expect(portfolio.contactAudience('company')).toHaveAttribute('aria-pressed', 'true');

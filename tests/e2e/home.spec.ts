@@ -9,10 +9,11 @@ test.describe('Home page', () => {
     await expect(page).toHaveTitle('Moussa Software | Software Engineer · QA & AI Automation');
   });
 
-  test('hero shows my name, role and years in software', async ({ portfolio, page }) => {
+  test('hero shows my name, experience summary and work proof', async ({ portfolio, page }) => {
     await expect(portfolio.heroHeading).toBeVisible();
-    await expect(page.getByText('Software Engineer', { exact: true }).first()).toBeVisible();
-    await expect(page.getByText('3 Years in Software', { exact: true })).toBeAttached();
+    await expect(page.getByText('3 years', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Almost 2 years at MENA/)).toBeVisible();
+    await expect(page.getByText(/5,000\+ defects verified/)).toBeVisible();
   });
 
   test('mobile hero hides the cube and keeps the English greeting on one line', async ({
@@ -33,43 +34,17 @@ test.describe('Home page', () => {
     await expect(page.getByRole('link', { name: /Scroll Down/ })).toBeInViewport({ ratio: 1 });
   });
 
-  test('scroll down cue is visible before scrolling on a phone', async ({ page }) => {
+  test('scroll down cue is hidden on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 667 });
-    const scrollCue = page.getByRole('link', { name: /Scroll Down/ });
-    const location = page.locator('p').filter({ hasText: 'Algiers, Algeria' });
-    await expect(scrollCue).toBeInViewport({ ratio: 1 });
-
-    const cueBox = await scrollCue.boundingBox();
-    const companyBox = await page.locator('[data-audience="company"]').boundingBox();
-    const locationBox = await location.boundingBox();
-    expect(cueBox).not.toBeNull();
-    expect(companyBox).not.toBeNull();
-    expect(locationBox).not.toBeNull();
-    if (cueBox && companyBox && locationBox) {
-      expect(cueBox.y).toBeGreaterThan(companyBox.y + companyBox.height);
-      expect(cueBox.y).toBeGreaterThan(locationBox.y + locationBox.height);
-    }
+    await expect(page.getByRole('link', { name: /Scroll Down/ })).toHaveCount(0);
   });
 
-  test('mobile sound control does not cover the Company card proof link', async ({ page }) => {
+  test('mobile has no sound control and shows one shared proofs link', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    const soundToggle = page.locator('button[aria-label$="sound effects"]');
-    const companyProofLink = page.locator('[data-audience="company"] a[target="_blank"]');
-    await expect(soundToggle).toBeVisible();
+    await expect(page.locator('button[aria-label$="sound effects"]')).toHaveCount(0);
     await expect(page.getByText('Tap anywhere for sound')).toHaveCount(0);
-
-    const soundBox = await soundToggle.boundingBox();
-    const proofBox = await companyProofLink.boundingBox();
-    expect(soundBox).not.toBeNull();
-    expect(proofBox).not.toBeNull();
-    if (soundBox && proofBox) {
-      const overlaps =
-        soundBox.x < proofBox.x + proofBox.width &&
-        soundBox.x + soundBox.width > proofBox.x &&
-        soundBox.y < proofBox.y + proofBox.height &&
-        soundBox.y + soundBox.height > proofBox.y;
-      expect(overlaps).toBe(false);
-    }
+    await expect(page.getByRole('link', { name: /See the proofs/ })).toHaveCount(1);
+    await expect(page.getByRole('link', { name: /See the proofs/ })).toBeVisible();
   });
 
   test('mobile Skills menu highlights AI automation, QA and SEO in each language', async ({
@@ -96,7 +71,7 @@ test.describe('Home page', () => {
     await expect(skillCard).toContainText('Automatisation IA · QA · SEO');
   });
 
-  test('client and company paths appear side by side on desktop and phones', async ({ page }) => {
+  test('client and company paths use the responsive layout with one shared proofs link', async ({ page }) => {
     const clientCard = page.locator('[data-audience="client"]');
     const companyCard = page.locator('[data-audience="company"]');
     const chooserHeading = page.getByText('Choose Client or Company', { exact: true });
@@ -123,11 +98,9 @@ test.describe('Home page', () => {
       'href',
       '#contact'
     );
-    await expect(clientCard.getByRole('link', { name: /See the proofs/ })).toHaveAttribute(
-      'href',
-      'https://drive.google.com/file/d/1eNst07bEEWhML7bP7p0_VqyDNj2nngit/view'
-    );
-    await expect(companyCard.getByRole('link', { name: /See the proofs/ })).toHaveAttribute(
+    const proofsLink = page.getByRole('link', { name: /See the proofs/ });
+    await expect(proofsLink).toHaveCount(1);
+    await expect(proofsLink).toHaveAttribute(
       'href',
       'https://drive.google.com/file/d/1eNst07bEEWhML7bP7p0_VqyDNj2nngit/view'
     );
@@ -149,8 +122,7 @@ test.describe('Home page', () => {
     expect(mobileClient).not.toBeNull();
     expect(mobileCompany).not.toBeNull();
     if (mobileClient && mobileCompany) {
-      expect(mobileClient.x).toBeLessThan(mobileCompany.x);
-      expect(Math.abs(mobileClient.y - mobileCompany.y)).toBeLessThan(1);
+      expect(mobileCompany.y).toBeGreaterThan(mobileClient.y + mobileClient.height);
       expect(mobileCompany.x + mobileCompany.width).toBeLessThanOrEqual(390);
     }
 
@@ -160,24 +132,23 @@ test.describe('Home page', () => {
     expect(narrowClient).not.toBeNull();
     expect(narrowCompany).not.toBeNull();
     if (narrowClient && narrowCompany) {
-      expect(narrowClient.x).toBeLessThan(narrowCompany.x);
-      expect(Math.abs(narrowClient.y - narrowCompany.y)).toBeLessThan(1);
+      expect(narrowCompany.y).toBeGreaterThan(narrowClient.y + narrowClient.height);
       expect(narrowCompany.x + narrowCompany.width).toBeLessThanOrEqual(320);
     }
     expect(await clientCard.evaluate(card => card.scrollWidth <= card.clientWidth)).toBe(true);
     expect(await companyCard.evaluate(card => card.scrollWidth <= card.clientWidth)).toBe(true);
   });
 
-  test('clicking an audience card outside its controls follows its main path', async ({
+  test('clicking an audience card outside its controls does not navigate', async ({
     page,
     portfolio,
   }) => {
     await page.locator('[data-audience="client"]').click({ position: { x: 4, y: 4 } });
-    await expect(page).toHaveURL(/#projects$/);
+    await expect(page).toHaveURL(/\/$/);
 
     await portfolio.goto();
     await page.locator('[data-audience="company"]').click({ position: { x: 4, y: 4 } });
-    await expect(page).toHaveURL(/#contact$/);
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('every section is on the page', async ({ portfolio }) => {
@@ -196,11 +167,15 @@ test.describe('Home page', () => {
 
   test('"Request CV" goes to the Contact section (the CVs are not public)', async ({
     portfolio,
+    page,
+    isMobile,
   }) => {
+    if (isMobile) await page.getByRole('button', { name: 'Pick CV' }).click();
     await expect(portfolio.requestCvButton).toHaveAttribute('href', '#contact');
   });
 
-  test('picking a role changes the CV named under "Request CV"', async ({ portfolio }) => {
+  test('picking a role changes the CV named under "Request CV"', async ({ portfolio, page, isMobile }) => {
+    if (isMobile) await page.getByRole('button', { name: 'Pick CV' }).click();
     const roles = [
       { role: 'QA Automation', full: 'QA Automation Engineer' },
       { role: 'AI Automation', full: 'AI Automation Engineer' },
@@ -224,15 +199,14 @@ test.describe('Home page', () => {
     await expect(page).not.toHaveTitle(/souag/i);
   });
 
-  test('hero links to the proofs PDF on Google Drive, in a new tab', async ({ page }) => {
-    for (const audience of ['client', 'company']) {
-      const proofs = page.locator(`[data-audience="${audience}"] a[target="_blank"]`);
-      await expect(proofs).toHaveAttribute(
-        'href',
-        'https://drive.google.com/file/d/1eNst07bEEWhML7bP7p0_VqyDNj2nngit/view'
-      );
-      await expect(proofs).toHaveAttribute('target', '_blank');
-    }
+  test('hero has one shared proofs PDF link that opens in a new tab', async ({ page }) => {
+    const proofs = page.getByRole('link', { name: /See the proofs/ });
+    await expect(proofs).toHaveCount(1);
+    await expect(proofs).toHaveAttribute(
+      'href',
+      'https://drive.google.com/file/d/1eNst07bEEWhML7bP7p0_VqyDNj2nngit/view'
+    );
+    await expect(proofs).toHaveAttribute('target', '_blank');
   });
 
   test('hero links to the press article that proves the 6 billion views', async ({ portfolio }) => {
@@ -422,7 +396,8 @@ test.describe('Home page', () => {
       await expect(heading).toHaveCSS('font-family', englishHeadingStyles[index].fontFamily);
       await expect(heading).toHaveCSS('line-height', englishHeadingStyles[index].lineHeight);
     }
-    await expect(page.locator('h1')).toHaveCSS('font-size', englishHeroSize);
+    await expect(page.locator('h1')).toHaveCSS('white-space', 'nowrap');
+    await expect(page.locator('h1 bdi')).toHaveCSS('color', 'rgb(145, 94, 255)');
     await expect(page.getByRole('heading', { name: 'Compétences techniques' })).toBeVisible();
     await expect(page.getByRole('heading', { name: /04 Développement Front-End/ })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Formation & certifications.' })).toBeVisible();

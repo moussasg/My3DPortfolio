@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Copy, Mail } from "lucide-react";
 import { SectionWrapper } from "../../hoc";
@@ -8,9 +8,7 @@ import { Header } from "../atoms/Header";
 import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon, YouTubeIcon } from "../atoms/BrandIcons";
 import { getCvRole, useCvRole } from "../../utils/cvRole";
 import CvRoleSelector from "../atoms/CvRoleSelector";
-import { DESKTOP_3D_QUERY, useMediaQuery } from "../../utils/useMediaQuery";
 import { translatePortfolioText, usePortfolioLanguage } from "../../utils/translator";
-const Earthcanvas = lazy(() => import("../canvas/Earth"));
 import github from "../../assets/github.png";
 import linckedin from "../../assets/in.png";
 
@@ -63,7 +61,6 @@ const Contact = () => {
   const roleId = useCvRole(); // shared with the hero's CV picker
   const role = getCvRole(roleId).role;
   const language = usePortfolioLanguage();
-  const show3D = useMediaQuery(DESKTOP_3D_QUERY);
 
   // "Request CV" in the hero lands here: show the job message with the selected role's CV request.
   useEffect(() => {
@@ -219,15 +216,6 @@ const Contact = () => {
             {copied && "Email address copied"}
           </p>
         </motion.div>
-
-        {/* The 3D earth (6 MB) is for bigger screens only. */}
-        {show3D && (
-          <motion.div variants={slideIn("right", "tween", 0.2, 1)} className="h-[550px] xl:h-auto xl:flex-1">
-            <Suspense fallback={null}>
-              <Earthcanvas />
-            </Suspense>
-          </motion.div>
-        )}
       </div>
 
       {/* Find me elsewhere: GitHub, LinkedIn, Facebook, TikTok, Instagram and YouTube. */}

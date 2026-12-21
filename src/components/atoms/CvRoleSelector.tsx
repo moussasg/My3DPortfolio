@@ -20,7 +20,6 @@ const CvRoleSelector = ({ context, onRoleSelect }: Props) => {
         }`}
       >
         <span aria-hidden="true" className="relative flex h-2 w-2 shrink-0">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22d3ee] opacity-75" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee]" />
         </span>
         {translatePortfolioText('Pick the CV for your role', language)}

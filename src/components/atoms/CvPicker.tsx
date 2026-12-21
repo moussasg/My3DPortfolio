@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, BadgeCheck, Mail } from 'lucide-react';
 import { config } from '../../constants/config';
@@ -19,15 +20,12 @@ const CvPicker = () => {
   const language = usePortfolioLanguage();
   const reduceMotion = useReducedMotion();
   const isDesktop = useMediaQuery(DESKTOP_3D_QUERY);
+  const [showMobileRequest, setShowMobileRequest] = useState(false);
 
   return (
-    <div className="pointer-events-auto grid w-full max-w-2xl grid-cols-2 gap-1.5 self-start sm:gap-2">
+    <div className="pointer-events-auto w-full">
+      <div className="grid w-full max-w-2xl grid-cols-1 gap-2 self-start sm:grid-cols-2 sm:gap-2 lg:max-xl:max-w-full">
       <div className="flex flex-col items-center">
-        <ArrowDown
-          aria-hidden="true"
-          className="mb-1 h-4 w-4 text-[#67e8f9] drop-shadow-[0_0_6px_#22d3ee] sm:h-5 sm:w-5"
-          strokeWidth={3}
-        />
         <motion.section
           data-audience="client"
           initial={
@@ -36,21 +34,24 @@ const CvPicker = () => {
               : { opacity: 0, x: isDesktop ? -120 : -64, y: isDesktop ? 0 : 32 }
           }
           animate={{ opacity: 1, x: 0, y: 0 }}
-          whileTap={reduceMotion ? undefined : { scale: 0.985, transition: { duration: 0.12 } }}
-          whileHover={
-            reduceMotion ? undefined : { y: -5, boxShadow: '0 0 24px rgba(34, 211, 238, 0.28)' }
-          }
+          whileTap={{
+            scale: reduceMotion ? 1 : 0.985,
+            backgroundColor: '#164651',
+            borderColor: 'rgba(34, 211, 238, 0.85)',
+            transition: { duration: 0.12 },
+          }}
+          whileHover={{
+            y: reduceMotion ? 0 : -5,
+            backgroundColor: '#123943',
+            borderColor: 'rgba(34, 211, 238, 0.7)',
+            boxShadow: '0 0 24px rgba(34, 211, 238, 0.28)',
+          }}
           transition={{
             duration: reduceMotion ? 0.35 : 1,
             delay: reduceMotion ? 0 : 0.15,
             ease: 'easeOut',
           }}
-          onClick={event => {
-            if (event.target instanceof Element && event.target.closest('a, button, input, label'))
-              return;
-            window.location.hash = '#projects';
-          }}
-          className="flex min-w-0 w-full flex-1 cursor-pointer flex-col justify-between rounded-xl border border-[#22d3ee]/45 bg-[#22d3ee]/[0.07] p-1.5 sm:p-2.5"
+          className="flex min-w-0 w-full flex-1 flex-col justify-between rounded-xl border border-[#22d3ee]/45 bg-[#101827] p-1.5 sm:p-2.5"
         >
           <div>
             <h3 className="flex min-w-0 items-center gap-1.5 text-[12px] font-bold leading-tight text-white sm:gap-2 sm:text-[15px]">
@@ -68,7 +69,7 @@ const CvPicker = () => {
               {translatePortfolioText('Explore my projects or contact me.', language)}
             </p>
           </div>
-          <div className="mt-1.5 flex flex-wrap gap-1 sm:mt-2 sm:gap-2">
+          <div className="mt-1.5 flex flex-1 flex-col items-center justify-center gap-1 sm:mt-2 sm:gap-2">
             <a
               href="#projects"
               className="inline-flex items-center justify-center rounded-lg bg-[#22d3ee]/15 px-2 py-2 text-[11px] font-semibold text-[#67e8f9] transition-colors hover:bg-[#22d3ee]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3 sm:text-[13px]"
@@ -87,7 +88,7 @@ const CvPicker = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="See the proofs · الأدلة (PDF, opens in a new tab)"
-            className="mt-1.5 inline-flex max-w-full items-center gap-1.5 self-start rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-1.5 text-[10px] font-semibold leading-tight text-emerald-300 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2 sm:px-3 sm:text-[12px]"
+            className="hidden"
           >
             <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
             <span className="min-w-0 break-words">
@@ -98,11 +99,6 @@ const CvPicker = () => {
       </div>
 
       <div className="flex flex-col items-center">
-        <ArrowDown
-          aria-hidden="true"
-          className="mb-1 h-4 w-4 text-[#c4b5fd] drop-shadow-[0_0_6px_#915eff] sm:h-5 sm:w-5"
-          strokeWidth={3}
-        />
         <motion.section
           data-audience="company"
           initial={
@@ -111,21 +107,24 @@ const CvPicker = () => {
               : { opacity: 0, x: isDesktop ? 120 : 64, y: isDesktop ? 0 : 32 }
           }
           animate={{ opacity: 1, x: 0, y: 0 }}
-          whileTap={reduceMotion ? undefined : { scale: 0.985, transition: { duration: 0.12 } }}
-          whileHover={
-            reduceMotion ? undefined : { y: -5, boxShadow: '0 0 24px rgba(145, 94, 255, 0.3)' }
-          }
+          whileTap={{
+            scale: reduceMotion ? 1 : 0.985,
+            backgroundColor: '#164651',
+            borderColor: 'rgba(34, 211, 238, 0.85)',
+            transition: { duration: 0.12 },
+          }}
+          whileHover={{
+            y: reduceMotion ? 0 : -5,
+            backgroundColor: '#123943',
+            borderColor: 'rgba(34, 211, 238, 0.7)',
+            boxShadow: '0 0 24px rgba(34, 211, 238, 0.28)',
+          }}
           transition={{
             duration: reduceMotion ? 0.35 : 1,
             delay: reduceMotion ? 0 : 0.4,
             ease: 'easeOut',
           }}
-          onClick={event => {
-            if (event.target instanceof Element && event.target.closest('a, button, input, label'))
-              return;
-            window.location.hash = '#contact';
-          }}
-          className="flex min-w-0 w-full flex-1 cursor-pointer flex-col justify-between rounded-xl border border-[#915eff]/45 bg-[#915eff]/[0.09] p-1.5 sm:p-2.5"
+          className="flex min-w-0 w-full flex-1 flex-col justify-between rounded-xl border border-[#22d3ee]/45 bg-[#101827] p-1.5 sm:p-2.5"
         >
           <h3 className="flex min-w-0 items-center gap-1.5 text-[12px] font-bold leading-tight text-white sm:gap-2 sm:text-[15px]">
             <span
@@ -143,9 +142,17 @@ const CvPicker = () => {
           </div>
 
           <div className="mt-1.5 flex flex-wrap items-center gap-1 sm:mt-2 sm:gap-2">
+            <button
+              type="button"
+              aria-expanded={showMobileRequest}
+              onClick={() => setShowMobileRequest(true)}
+              className="inline-flex items-center rounded-xl border border-[#7c3aed]/60 bg-[#7c3aed]/15 px-2 py-2 text-[11px] font-semibold text-[#c4b5fd] transition-colors hover:bg-[#7c3aed]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:hidden"
+            >
+              {translatePortfolioText('Pick CV', language)}
+            </button>
             <a
               href="#contact"
-              className="group relative inline-flex items-center gap-1.5 self-start overflow-hidden rounded-xl bg-[#7c3aed] px-2 py-2 text-white shadow-md shadow-[#7c3aed]/30 transition hover:-translate-y-0.5 hover:bg-[#6d28d9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:gap-2 sm:px-3 sm:py-2.5"
+              className={`group relative ${showMobileRequest ? 'inline-flex' : 'hidden'} items-center gap-1.5 self-start overflow-hidden rounded-xl bg-[#7c3aed] px-2 py-2 text-white shadow-md shadow-[#7c3aed]/30 transition hover:-translate-y-0.5 hover:bg-[#6d28d9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:inline-flex sm:gap-2 sm:px-3 sm:py-2.5`}
             >
               <Mail
                 aria-hidden="true"
@@ -179,7 +186,7 @@ const CvPicker = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="See the proofs · الأدلة (PDF, opens in a new tab)"
-            className="mt-1.5 inline-flex max-w-full items-center gap-1.5 self-start rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-1.5 text-[10px] font-semibold leading-tight text-emerald-300 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2 sm:px-3 sm:text-[12px]"
+            className="hidden"
           >
             <BadgeCheck aria-hidden="true" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
             <span className="min-w-0 break-words">
@@ -188,6 +195,17 @@ const CvPicker = () => {
           </a>
         </motion.section>
       </div>
+      </div>
+      <a
+        href={config.proofs}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${translatePortfolioText('See the proofs', language)} (PDF, opens in a new tab)`}
+        className="mx-auto mt-3 flex w-fit max-w-full items-center justify-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-2 text-[11px] font-semibold leading-tight text-emerald-300 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[12px]"
+      >
+        <BadgeCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
+        <span>{translatePortfolioText('See the proofs', language)}</span>
+      </a>
     </div>
   );
 };

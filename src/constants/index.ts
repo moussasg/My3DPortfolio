@@ -13,6 +13,8 @@ import portfolioTestReport from "../assets/portfolio-test-report.png";
 import qaAutomated from "../assets/qa-automated.jpeg";
 import aiJobAutomation from "../assets/projects/ai-job-automation.svg";
 import seoMetadata from "../assets/projects/seo-metadata.svg";
+import universalCoutureVideo from "../assets/projects/scroll/ucfashion.mp4";
+import magazineVideo from "../assets/projects/scroll/magazine.mp4";
 
 import {
   javascript,
@@ -38,9 +40,7 @@ import {
   oiltradingScroll,
   damacScroll,
   gogovillageScroll,
-  ucfashionVideo,
   ucfashionPoster,
-  magazineVideo,
   magazinePoster,
   katalon,
   docker,
@@ -420,7 +420,7 @@ const projects: TProject[] = [
       },
     ],
     image: ucfashionPoster,
-    video: ucfashionVideo,
+    video: universalCoutureVideo,
     url: "https://ucfashion.vercel.app",
   },
   {
