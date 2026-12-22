@@ -148,7 +148,10 @@ const Hero = () => {
               </h1>
               <MobileHeroCube className="hidden md:flex md:mr-8 md:scale-125 xl:hidden" />
             </div>
-            <p className="max-w-2xl text-[15px] font-medium leading-relaxed text-secondary sm:text-[18px]">
+            <p
+              dir={language === 'ar' ? 'rtl' : 'ltr'}
+              className="max-w-2xl text-[15px] font-medium leading-relaxed text-secondary sm:text-[18px]"
+            >
               <span className="bg-gradient-to-r from-[#c4b5fd] via-[#22d3ee] to-[#c4b5fd] bg-clip-text font-bold text-transparent">
                 {translatePortfolioText('3 years', language)}
               </span>{' '}
