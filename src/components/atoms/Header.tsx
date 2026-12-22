@@ -54,6 +54,7 @@ export const Header: React.FC<IHeader> = ({ p, h2 }) => {
       dir={isArabic ? "rtl" : undefined}
       lang={isArabic ? "ar" : undefined}
       className={`${styles.sectionHeadText} [perspective:800px] ${isArabic ? "arabic-font" : ""}`}
+      style={{ color: "#fff", fontWeight: 900 }}
       variants={line}
       initial="hidden"
       whileInView="show"
@@ -64,7 +65,8 @@ export const Header: React.FC<IHeader> = ({ p, h2 }) => {
           variants={letter}
           initial="hidden"
           animate="show"
-          className="inline-block text-[inherit] font-[inherit] leading-[inherit] tracking-[inherit] text-white"
+          className="inline-block text-[inherit] font-[inherit] leading-[inherit] tracking-[inherit] text-inherit"
+          style={{ color: "inherit", fontWeight: "inherit" }}
         >
           {translatedHeading}
         </motion.span>
