@@ -152,7 +152,10 @@ const Hero = () => {
               dir={language === 'ar' ? 'rtl' : 'ltr'}
               className="max-w-2xl text-[15px] font-medium leading-relaxed text-secondary sm:text-[18px]"
             >
-              <span className="bg-gradient-to-r from-[#c4b5fd] via-[#22d3ee] to-[#c4b5fd] bg-clip-text font-bold text-transparent">
+              <span
+                dir={language === 'ar' ? 'rtl' : 'ltr'}
+                className="bg-gradient-to-r from-[#c4b5fd] via-[#22d3ee] to-[#c4b5fd] bg-clip-text font-bold text-transparent"
+              >
                 {translatePortfolioText('3 years', language)}
               </span>{' '}
               {translatePortfolioText(
