@@ -81,9 +81,9 @@ const Navbar = () => {
   }, []);
 
   const changeLanguage = (next: PortfolioLanguage) => {
-    const selected = language === next ? 'en' : next;
-    setLanguage(selected);
-    applyPortfolioLanguage(selected);
+    if (language === next) return;
+    setLanguage(next);
+    applyPortfolioLanguage(next);
   };
 
   useEffect(() => {
