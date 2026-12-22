@@ -187,6 +187,16 @@ const Navbar = () => {
           >
             <button
               type="button"
+              onClick={() => changeLanguage('en')}
+              aria-label="English"
+              aria-pressed={language === 'en'}
+              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-bold transition ${language === 'en' ? 'bg-[#915eff] text-white' : 'text-secondary hover:text-white'}`}
+            >
+              <span className="xl:hidden">EN</span>
+              <span className="hidden xl:inline">English</span>
+            </button>
+            <button
+              type="button"
               onClick={() => changeLanguage('ar')}
               aria-label="Arabic"
               aria-pressed={language === 'ar'}
@@ -220,6 +230,15 @@ const Navbar = () => {
             className="flex items-center gap-0.5 rounded-full border border-white/15 bg-white/5 p-0.5 xs:gap-1 xs:p-1"
             aria-label="Website language"
           >
+            <button
+              type="button"
+              onClick={() => changeLanguage('en')}
+              aria-label="English"
+              aria-pressed={language === 'en'}
+              className={`rounded-full px-1.5 py-1 text-[10px] font-bold transition xs:px-2 xs:text-[11px] ${language === 'en' ? 'bg-[#915eff] text-white' : 'text-secondary'}`}
+            >
+              EN
+            </button>
             <button
               type="button"
               onClick={() => changeLanguage('ar')}
