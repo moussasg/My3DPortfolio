@@ -150,9 +150,12 @@ const Hero = () => {
             </div>
             <p className="max-w-2xl text-[15px] font-medium leading-relaxed text-secondary sm:text-[18px]">
               <span className="bg-gradient-to-r from-[#c4b5fd] via-[#22d3ee] to-[#c4b5fd] bg-clip-text font-bold text-transparent">
-                3 years
+                {translatePortfolioText('3 years', language)}
               </span>{' '}
-              turning complex challenges into dependable software.
+              {translatePortfolioText(
+                'turning complex challenges into dependable software.',
+                language
+              )}
             </p>
             <p className="max-w-2xl text-[13px] leading-relaxed text-secondary sm:text-[15px]">
               {translatePortfolioText(config.hero.claim, language)}{' '}

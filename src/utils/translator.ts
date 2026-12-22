@@ -27,6 +27,9 @@ const translations: Record<Exclude<PortfolioLanguage, 'en'>, Record<string, stri
     'Scroll Down': 'مرر للأسفل',
     'Verified by': 'تحقّق منه',
     '3 years in software': '3 سنوات في البرمجيات',
+    '3 years': '3 سنوات',
+    'turning complex challenges into dependable software.':
+      'أحوّل التحديات المعقدة إلى برمجيات موثوقة.',
     Years: 'سنوات',
     'in Software': 'في البرمجيات',
     'SEO Specialist': 'متخصص تحسين محركات البحث',
@@ -328,6 +331,9 @@ const translations: Record<Exclude<PortfolioLanguage, 'en'>, Record<string, stri
     'Scroll Down': 'Défiler vers le bas',
     'Verified by': 'Vérifié par',
     '3 years in software': '3 ans dans le logiciel',
+    '3 years': '3 ans',
+    'turning complex challenges into dependable software.':
+      'Je transforme des défis complexes en logiciels fiables.',
     'QA Engineer (Manual + Automation)': 'Ingénieur QA (manuel et automatisation)',
     'Data Quality Assurance': 'Assurance qualité des données',
     'Blinx — Dubai, UAE (#1 digital storytelling media company)':
