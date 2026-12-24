@@ -15,6 +15,7 @@ const translations: Record<Exclude<PortfolioLanguage, 'en'>, Record<string, stri
     'Back to top': 'العودة إلى الأعلى',
     "Hi, I'm Moussa": 'مرحباً، أنا موسى',
     "Hi, I'm": 'مرحباً، أنا',
+    Moussa: 'موسى',
     'Software Engineer': 'مهندس برمجيات',
     'QA Automation Engineer': 'مهندس أتمتة ضمان الجودة',
     'AI Automation Engineer': 'مهندس أتمتة الذكاء الاصطناعي',

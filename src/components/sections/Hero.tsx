@@ -137,11 +137,11 @@ const Hero = () => {
                   <>
                     {translatePortfolioText("Hi, I'm", language)}{' '}
                     <bdi
-                      dir="ltr"
+                      dir={language === 'ar' ? 'rtl' : 'ltr'}
                       className="text-[inherit] leading-[inherit]"
                       style={{ color: '#915eff' }}
                     >
-                      Moussa
+                      {translatePortfolioText('Moussa', language)}
                     </bdi>
                   </>
                 )}

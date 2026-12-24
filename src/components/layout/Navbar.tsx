@@ -81,7 +81,6 @@ const Navbar = () => {
   }, []);
 
   const changeLanguage = (next: PortfolioLanguage) => {
-    if (language === next) return;
     setLanguage(next);
     applyPortfolioLanguage(next);
   };
@@ -144,7 +143,11 @@ const Navbar = () => {
         <Link
           to="/"
           className="group flex min-w-0 items-center gap-1 xs:gap-3"
-          onClick={() => window.scrollTo(0, 0)}
+          onClick={() => {
+            changeLanguage('en');
+            setToggle(false);
+            window.scrollTo(0, 0);
+          }}
         >
           {/* ‹M› monogram: the code brackets and the gradient match the rest of the site. */}
           <img
@@ -158,7 +161,13 @@ const Navbar = () => {
             <span className="truncate text-[14px] font-extrabold tracking-tight text-white xs:text-[17px] sm:text-[18px]">
               {config.html.fullName}
             </span>
-            <span className="mt-1 truncate bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-[8px] font-semibold uppercase tracking-[0.16em] text-transparent xs:text-[10px] sm:text-[11px] sm:tracking-[0.22em]">
+            <span
+              className={`mt-1 truncate bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text font-semibold text-transparent ${
+                language === 'fr'
+                  ? 'text-[9px] tracking-normal xs:text-[10px]'
+                  : 'text-[8px] uppercase tracking-[0.16em] xs:text-[10px] sm:text-[11px] sm:tracking-[0.22em]'
+              }`}
+            >
               {config.hero.role}
             </span>
           </span>

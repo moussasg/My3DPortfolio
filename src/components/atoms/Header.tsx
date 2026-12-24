@@ -1,5 +1,5 @@
-import React from "react";
-import { motion, Variants } from "framer-motion";
+import type { FC } from "react";
+import { motion } from "framer-motion";
 
 import { styles } from "../../constants/styles";
 import { translatePortfolioText, usePortfolioLanguage } from "../../utils/translator";
@@ -11,27 +11,11 @@ interface IHeader {
   h2: string;
 }
 
-const line: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.035 } },
-};
-
-/** Each letter flips up from below in 3D, like a split-flap board. */
-const letter: Variants = {
-  hidden: { opacity: 0, rotateX: -90, y: 24 },
-  show: {
-    opacity: 1,
-    rotateX: 0,
-    y: 0,
-    transition: { type: "spring", damping: 14, stiffness: 160 },
-  },
-};
-
 /**
  * Section title. The letters are decoration only: the heading's accessible name comes from
- * aria-label, so screen readers (and tests) read the plain title, not one letter at a time.
+ * aria-label, so screen readers (and tests) read the plain title.
  */
-export const Header: React.FC<IHeader> = ({ p, h2 }) => {
+export const Header: FC<IHeader> = ({ p, h2 }) => {
   const language = usePortfolioLanguage();
   const translatedSubtitle = translatePortfolioText(p, language);
   const translatedHeading = translatePortfolioText(h2, language);
@@ -55,37 +39,12 @@ export const Header: React.FC<IHeader> = ({ p, h2 }) => {
       lang={isArabic ? "ar" : undefined}
       className={`${styles.sectionHeadText} [perspective:800px] ${isArabic ? "arabic-font" : ""}`}
       style={{ color: "#fff", fontWeight: 900 }}
-      variants={line}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      // Keep the heading visible through language rerenders. The in-view state can
+      // reset after the translated layout changes, leaving the title at opacity 0.
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      {language !== "en" ? (
-        <motion.span
-          variants={letter}
-          initial="hidden"
-          animate="show"
-          className="inline-block text-[inherit] font-[inherit] leading-[inherit] tracking-[inherit] text-inherit"
-          style={{ color: "inherit", fontWeight: "inherit" }}
-        >
-          {translatedHeading}
-        </motion.span>
-      ) : translatedHeading.split(" ").map((word, w) => (
-        <React.Fragment key={`${word}-${w}`}>
-          {w > 0 && " "}
-          <span aria-hidden="true" className="inline-block whitespace-nowrap">
-            {word.split("").map((char, c) => (
-              <motion.span
-                key={c}
-                variants={letter}
-                className="inline-block origin-bottom text-[inherit] leading-[inherit] tracking-[inherit] [backface-visibility:hidden]"
-              >
-                {char}
-              </motion.span>
-            ))}
-          </span>
-        </React.Fragment>
-      ))}
+      {translatedHeading}
     </motion.h2>
   </div>
   );
