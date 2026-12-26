@@ -248,7 +248,27 @@ const Burst = ({ children }: { children: React.ReactNode }) => {
 /** The whole piece turns a little towards the mouse (no dragging needed). */
 const Scene = ({ animate }: { animate: boolean }) => {
   const group = useRef<THREE.Group>(null);
+  const pointerTarget = useRef(new THREE.Vector2());
   const { camera, size } = useThree();
+
+  // Track the visitor from the first movement, even when the pointer starts outside the canvas.
+  // Touch movement is included for touch-enabled large screens.
+  useEffect(() => {
+    const updatePointer = (x: number, y: number) => {
+      pointerTarget.current.set((x / window.innerWidth) * 2 - 1, 1 - (y / window.innerHeight) * 2);
+    };
+    const onPointerMove = (event: PointerEvent) => updatePointer(event.clientX, event.clientY);
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (touch) updatePointer(touch.clientX, touch.clientY);
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('touchmove', onTouchMove);
+    };
+  }, []);
 
   // Back the camera off until the logo and its orbit fit the canvas, whatever its shape.
   useEffect(() => {
@@ -260,13 +280,15 @@ const Scene = ({ animate }: { animate: boolean }) => {
     cam.updateProjectionMatrix();
   }, [camera, size]);
 
-  useFrame(({ pointer, clock }, delta) => {
+  useFrame(({ clock }, delta) => {
     if (!group.current) return;
     const idle = animate ? Math.sin(clock.elapsedTime * 0.6) * 0.08 : 0;
-    const x = animate ? pointer.x : 0;
-    const y = animate ? pointer.y : 0;
-    group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, x * 0.4 + idle - 0.12, 3, delta);
-    group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, -y * 0.22, 3, delta);
+    const x = animate ? pointerTarget.current.x : 0;
+    const y = animate ? pointerTarget.current.y : 0;
+    group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, x * 0.62 + idle - 0.12, 3.5, delta);
+    group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, -y * 0.34, 3.5, delta);
+    group.current.position.x = THREE.MathUtils.damp(group.current.position.x, x * 0.12, 3, delta);
+    group.current.position.y = THREE.MathUtils.damp(group.current.position.y, y * 0.08, 3, delta);
   });
 
   return (

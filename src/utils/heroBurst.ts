@@ -1,15 +1,15 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * The hero "burst": fired once, on the visitor's first scroll. The 3D logo (three.js) and the
- * stat cards (React) both listen to it, so they play one show together.
+ * The hero "burst": fired once on first pointer/touch movement or scroll. The 3D logo (three.js)
+ * and the stat cards (React) both listen to it, so they play one show together.
  */
 
 let startedAt = -1; // performance.now() when the burst fired, -1 before
 const listeners = new Set<() => void>();
 
 export const triggerHeroBurst = () => {
-  if (startedAt >= 0) return; // only the first scroll
+  if (startedAt >= 0) return; // only the first interaction
   startedAt = performance.now();
   listeners.forEach((listener) => listener());
 };

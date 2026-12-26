@@ -134,11 +134,18 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`${styles.paddingX} fixed top-0 z-20 flex w-full items-center py-5 ${
-        scrolled || toggle ? 'bg-primary' : 'bg-transparent'
+      className={`${styles.paddingX} nav-ambient fixed top-0 z-50 flex w-full items-center border-b border-white/[0.06] bg-[#07091b]/90 py-5 shadow-[0_8px_32px_rgba(2,4,15,0.24)] backdrop-blur-xl transition-[background-color,box-shadow] duration-300 ${
+        scrolled || toggle ? 'bg-[#07091b]/[0.97] shadow-[0_10px_36px_rgba(2,4,15,0.42)]' : ''
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-1 xs:gap-4">
+      <div className="nav-ambient__art" aria-hidden="true">
+        <i className="nav-ambient__trace nav-ambient__trace--one" />
+        <i className="nav-ambient__trace nav-ambient__trace--two" />
+        <i className="nav-ambient__point nav-ambient__point--one" />
+        <i className="nav-ambient__point nav-ambient__point--two" />
+        <i className="nav-ambient__point nav-ambient__point--three" />
+      </div>
+      <div className="relative z-[1] mx-auto flex w-full max-w-7xl items-center justify-between gap-1 xs:gap-4">
         {/* min-w-0 + truncate let the title shrink, so it can never push the menu button off screen */}
         <Link
           to="/"

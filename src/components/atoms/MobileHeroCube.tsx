@@ -1,4 +1,5 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import type { PointerEvent } from 'react';
 
 import { logo } from '../../assets';
 import { stats } from '../../constants';
@@ -45,13 +46,31 @@ const MobileHeroCube = ({ className = '' }: { className?: string }) => {
   const { scrollY } = useScroll();
   const scrollTurn = useTransform(scrollY, [0, 300], [0, reduceMotion ? 180 : 360]);
   const scrollTip = useTransform(scrollY, [0, 300], [0, reduceMotion ? 10 : 25]);
+  const pointerX = useSpring(useMotionValue(0), { stiffness: 180, damping: 24 });
+  const pointerY = useSpring(useMotionValue(0), { stiffness: 180, damping: 24 });
+
+  const trackPointer = (event: PointerEvent<HTMLDivElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    pointerX.set(-y * 22);
+    pointerY.set(x * 28);
+  };
+
+  const resetPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   return (
-    <div
+    <motion.div
       data-mobile-hero-cube
       aria-hidden="true"
       className={`relative flex shrink-0 items-center justify-center ${className}`}
-      style={{ width: SIZE * 1.45, height: SIZE * 1.5, perspective: 600 }}
+      style={{ width: SIZE * 1.45, height: SIZE * 1.5, perspective: 600, rotateX: pointerX, rotateY: pointerY, touchAction: 'none' }}
+      onPointerMove={trackPointer}
+      onPointerLeave={resetPointer}
+      onPointerUp={resetPointer}
     >
       {/* A soft glow on the "floor" under the cube. */}
       <span className="absolute bottom-0 left-1/2 h-5 w-24 -translate-x-1/2 rounded-full bg-[#915eff]/45 blur-xl" />
@@ -122,7 +141,7 @@ const MobileHeroCube = ({ className = '' }: { className?: string }) => {
           </div>
         </motion.div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -219,18 +219,18 @@ const Contact = () => {
       </div>
 
       {/* Find me elsewhere: GitHub, LinkedIn, Facebook, TikTok, Instagram and YouTube. */}
-      <ul data-no-scroll-3d="true" className="mt-14 flex list-none items-center justify-center gap-x-4">
-        <li>
-          <a href={config.social.github} target="_blank" rel="noopener noreferrer" className="block transition hover:-translate-y-0.5">
-            <img src={github} alt="GitHub" className="h-10 w-10" />
+      <ul data-no-scroll-3d="true" className="mt-14 flex list-none items-center justify-center gap-x-2 sm:gap-x-4">
+        <li className="shrink-0">
+          <a href={config.social.github} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 shrink-0 items-center justify-center transition hover:-translate-y-0.5">
+            <img src={github} alt="GitHub" className="h-10 w-10 max-w-none shrink-0" />
           </a>
         </li>
-        <li>
-          <a href={config.social.linkedin} target="_blank" rel="noopener noreferrer" className="block transition hover:-translate-y-0.5">
-            <img src={linckedin} alt="LinkedIn" className="h-10 w-10" />
+        <li className="shrink-0">
+          <a href={config.social.linkedin} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 shrink-0 items-center justify-center transition hover:-translate-y-0.5">
+            <img src={linckedin} alt="LinkedIn" className="h-10 w-10 max-w-none shrink-0" />
           </a>
         </li>
-        <li>
+        <li className="shrink-0">
           <a
             href={config.social.facebook}
             target="_blank"
@@ -241,7 +241,7 @@ const Contact = () => {
             <FacebookIcon className="h-6 w-6" />
           </a>
         </li>
-        <li>
+        <li className="shrink-0">
           <a
             href={config.social.tiktok}
             target="_blank"
@@ -252,7 +252,7 @@ const Contact = () => {
             <TikTokIcon className="h-5 w-5 [filter:drop-shadow(-1.5px_-1px_0_#25f4ee)_drop-shadow(1.5px_1px_0_#fe2c55)]" />
           </a>
         </li>
-        <li>
+        <li className="shrink-0">
           <a
             href={config.social.instagram}
             target="_blank"
@@ -263,7 +263,7 @@ const Contact = () => {
             <InstagramIcon className="h-5 w-5" />
           </a>
         </li>
-        <li>
+        <li className="shrink-0">
           <a
             href={config.social.youtube}
             target="_blank"

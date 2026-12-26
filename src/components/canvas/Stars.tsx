@@ -37,11 +37,11 @@ const Stars = (props: any) => { //fdsfds
 
 const StarsCanvas = () => {
   return (
-    <div className="absolute inset-0 z-[-1] h-auto w-full">
-      {/* Behind the Contact section: only created when the visitor scrolls near it. */}
+    <div className="pointer-events-none fixed inset-0 z-0 h-screen w-full overflow-hidden" aria-hidden="true">
+      {/* One ambient field stays behind the full portfolio as visitors move between sections. */}
       <WhenVisible className="h-full w-full">
         <CanvasErrorBoundary>
-          <Canvas camera={{ position: [0, 0, 1] }} dpr={[1, 1.5]}>
+          <Canvas camera={{ position: [0, 0, 1] }} dpr={[1, 1.5]} gl={{ alpha: true, powerPreference: "low-power" }}>
             <Suspense fallback={null}>
               <Stars />
             </Suspense>

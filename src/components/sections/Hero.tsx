@@ -47,15 +47,20 @@ const Hero = () => {
     const onKey = (event: KeyboardEvent) => {
       if (scrollKeys.includes(event.key)) triggerHeroBurst();
     };
+    const onPointerMove = () => triggerHeroBurst();
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('wheel', onWheel, { passive: true });
     window.addEventListener('touchmove', triggerHeroBurst, { passive: true });
+    window.addEventListener('touchstart', triggerHeroBurst, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('touchmove', triggerHeroBurst);
+      window.removeEventListener('touchstart', triggerHeroBurst);
+      window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -64,8 +69,16 @@ const Hero = () => {
     // min-h-screen with the text in normal flow: on short screens the hero grows instead of overlapping.
     <section
       ref={sectionRef}
-      className="relative mx-auto min-h-[75svh] w-full overflow-hidden lg:min-h-screen"
+      className="relative mx-auto min-h-[75svh] w-full overflow-hidden lg:min-h-[82svh] xl:min-h-screen"
     >
+      {/* A quiet perspective field gives the hero depth before the 3D mark loads. */}
+      <div className="hero-depth absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="hero-depth__glow" />
+        <div className="hero-depth__grid" />
+        <div className="hero-depth__orbit hero-depth__orbit--outer" />
+        <div className="hero-depth__orbit hero-depth__orbit--inner" />
+        <div className="hero-depth__core" />
+      </div>
       <motion.div
         className="absolute inset-y-0 right-0 hidden w-[42%] pt-[72px] xl:block xl:w-[44%]"
         style={
@@ -146,23 +159,25 @@ const Hero = () => {
                   </>
                 )}
               </h1>
-              <MobileHeroCube className="hidden md:flex md:mr-8 md:scale-125 xl:hidden" />
             </div>
-            <p
-              dir={language === 'ar' ? 'rtl' : 'ltr'}
-              className="max-w-2xl text-[15px] font-medium leading-relaxed text-secondary sm:text-[18px]"
-            >
-              <span
+            <div className="flex items-center justify-between gap-4">
+              <p
                 dir={language === 'ar' ? 'rtl' : 'ltr'}
-                className="bg-gradient-to-r from-[#c4b5fd] via-[#22d3ee] to-[#c4b5fd] bg-clip-text font-bold text-transparent"
+                className="max-w-2xl text-[15px] font-medium leading-relaxed text-secondary sm:text-[18px]"
               >
-                {translatePortfolioText('3 years', language)}
-              </span>{' '}
-              {translatePortfolioText(
-                'turning complex challenges into dependable software.',
-                language
-              )}
-            </p>
+                <span
+                  dir={language === 'ar' ? 'rtl' : 'ltr'}
+                  className="bg-gradient-to-r from-[#c4b5fd] via-[#22d3ee] to-[#c4b5fd] bg-clip-text font-bold text-transparent"
+                >
+                  {translatePortfolioText('3 years', language)}
+                </span>{' '}
+                {translatePortfolioText(
+                  'turning complex challenges into dependable software.',
+                  language
+                )}
+              </p>
+              <MobileHeroCube className="hidden shrink-0 md:flex md:scale-110 xl:hidden" />
+            </div>
             <p className="max-w-2xl text-[13px] leading-relaxed text-secondary sm:text-[15px]">
               {translatePortfolioText(config.hero.claim, language)}{' '}
               <a
@@ -190,6 +205,7 @@ const Hero = () => {
               <span className="lg:hidden">{config.hero.availabilityShort}</span>
               <span className="hidden lg:inline">{config.hero.availability}</span>
             </p>
+            <MobileHeroCube className="mx-auto mt-1 scale-75 sm:hidden" />
           </div>
         </motion.div>
       </motion.div>

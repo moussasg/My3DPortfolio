@@ -269,3 +269,143 @@ body {
     overflow-x: clip;
   }
 }
+
+/* Atmospheric 3D field for the portfolio hero. */
+.hero-depth {
+  z-index: 0;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 42%, rgba(27, 38, 88, 0.26), transparent 48%),
+    linear-gradient(115deg, #050816 4%, rgba(5, 8, 22, 0.96) 45%, rgba(7, 10, 29, 0.82) 100%);
+}
+.hero-depth__glow {
+  position: absolute;
+  width: min(62vw, 860px);
+  aspect-ratio: 1;
+  top: 2%;
+  right: -13%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(145, 94, 255, 0.17), rgba(34, 211, 238, 0.06) 35%, transparent 68%);
+  filter: blur(18px);
+}
+.hero-depth__grid {
+  position: absolute;
+  width: 100%;
+  height: 62%;
+  left: 0;
+  bottom: -12%;
+  opacity: 0.25;
+  transform: perspective(520px) rotateX(62deg) scale(1.45);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(rgba(130, 151, 218, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 151, 218, 0.19) 1px, transparent 1px);
+  background-size: 54px 44px;
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 70%, transparent);
+}
+.hero-depth__orbit {
+  position: absolute;
+  right: 9%;
+  top: 43%;
+  width: min(42vw, 590px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(167, 139, 250, 0.13);
+  border-radius: 50%;
+  transform: translateY(-50%) rotate(-24deg) scaleY(0.42);
+  box-shadow: 0 0 36px rgba(145, 94, 255, 0.06), inset 0 0 32px rgba(34, 211, 238, 0.025);
+}
+.hero-depth__orbit--inner {
+  right: 16%;
+  width: min(28vw, 390px);
+  border-color: rgba(34, 211, 238, 0.16);
+  transform: translateY(-50%) rotate(26deg) scaleY(0.46);
+}
+.hero-depth__core {
+  position: absolute;
+  right: calc(9% + min(21vw, 295px));
+  top: 43%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 12px 3px rgba(167, 139, 250, 0.8), 0 0 42px 12px rgba(34, 211, 238, 0.16);
+}
+@media (max-width: 1279px) {
+  .hero-depth__glow { right: -36%; top: 5%; opacity: 0.7; }
+  .hero-depth__orbit { right: -12%; top: 30%; opacity: 0.55; }
+  .hero-depth__orbit--inner { right: -4%; }
+  .hero-depth__core { right: 9%; top: 30%; }
+  .hero-depth__grid { opacity: 0.16; }
+}
+@media (max-width: 640px) {
+  .hero-depth { background: linear-gradient(145deg, #050816 10%, #080a20 68%, #070b1c); }
+  .hero-depth__glow { width: 105vw; right: -52%; top: 8%; opacity: 0.55; }
+  .hero-depth__orbit { width: 76vw; right: -39%; top: 28%; opacity: 0.42; }
+  .hero-depth__orbit--inner { width: 52vw; right: -24%; }
+  .hero-depth__core { right: 8%; top: 28%; }
+  .hero-depth__grid { height: 48%; bottom: -7%; background-size: 42px 38px; opacity: 0.12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-depth *, .hero-depth *::before, .hero-depth *::after { animation: none !important; }
+}
+
+/* Small, slow light details keep the fixed navbar distinct without distracting from its links. */
+.nav-ambient {
+  isolation: isolate;
+}
+.nav-ambient__art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(145, 94, 255, 0.12), transparent 32%),
+    radial-gradient(ellipse at 82% 100%, rgba(34, 211, 238, 0.075), transparent 28%);
+}
+.nav-ambient__trace {
+  position: absolute;
+  display: block;
+  height: 1px;
+  width: 150px;
+  opacity: 0.45;
+  transform: rotate(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.7), rgba(34, 211, 238, 0.45), transparent);
+  filter: drop-shadow(0 0 5px rgba(145, 94, 255, 0.45));
+  animation: navTraceDrift 11s ease-in-out infinite alternate;
+}
+.nav-ambient__trace--one { left: 7%; top: 72%; }
+.nav-ambient__trace--two { right: 18%; top: 22%; width: 92px; animation-delay: -5s; opacity: 0.28; }
+.nav-ambient__point {
+  position: absolute;
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 9px 2px rgba(167, 139, 250, 0.58);
+  animation: navPointPulse 4.8s ease-in-out infinite;
+}
+.nav-ambient__point--one { left: 29%; top: 20%; }
+.nav-ambient__point--two { left: 67%; top: 78%; background: #67e8f9; box-shadow: 0 0 9px 2px rgba(34, 211, 238, 0.48); animation-delay: -1.7s; }
+.nav-ambient__point--three { right: 8%; top: 26%; width: 2px; height: 2px; animation-delay: -3.1s; }
+@keyframes navTraceDrift {
+  from { translate: -8px 2px; opacity: 0.2; }
+  to { translate: 12px -2px; opacity: 0.55; }
+}
+@keyframes navPointPulse {
+  0%, 100% { opacity: 0.28; scale: 0.75; }
+  50% { opacity: 0.9; scale: 1.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-ambient__trace, .nav-ambient__point { animation: none; }
+}
+
+/* Bring Contact closer to the Languages panel while preserving the spacing between other sections. */
+#education { padding-bottom: 1.25rem; }
+#contact { padding-top: 1.25rem; }
+@media (min-width: 640px) {
+  #education { padding-bottom: 2rem; }
+  #contact { padding-top: 2rem; }
+}
